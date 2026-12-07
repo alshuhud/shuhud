@@ -1,0 +1,53 @@
+name: Piece pages
+# Free GitHub job (no Claude): rebuilds p/<id>.html, p/index.html and sitemap.xml whenever pieces change.
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/pieces.json
+      - data/pieces-gh.json
+      - data/species.json
+      - data/reserves.json
+      - data/reserves-db.json
+      - data/extinct.json
+      - data/extinct-db.json
+      - data/partners.json
+      - data/partners-gh.json
+      - scripts/social_icons.json
+      - scripts/pages.py
+      - scripts/tags.py
+      - scripts/indexnow.py
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: data-writes
+  cancel-in-progress: false
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow
+      - run: python3 scripts/pages.py
+      - name: Commit if changed
+        run: |
+          git config user.name "shuhud-bot"
+          git config user.email "shuhud-bot@users.noreply.github.com"
+          git add -A p r x en og tag privacy sitemap.xml data/tags.json data/wiki-img.json data/short-ids.json data/og-img.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Piece pages: rebuild"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
+      - name: Tell Bing (IndexNow)
+        # a hiccup here (Bing busy, a push race) must not mark the pages run as failed: the next run sends what was missed
+        continue-on-error: true
+        run: |
+          sleep 120
+          python3 scripts/indexnow.py
+          [ -f data/indexnow-sent.json ] || exit 0
+          git add data/indexnow-sent.json
+          git diff --cached --quiet && exit 0
+          git commit -m "IndexNow: record sent URLs"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          echo "IndexNow record not pushed this time; the next run will send again"

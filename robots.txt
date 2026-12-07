@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alshuhud.org/sitemap.xml

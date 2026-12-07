@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><body style="background:#111;color:#eee;font:16px monospace;padding:12px"><h3>Network test</h3><pre id=o></pre><script>
+const o=document.getElementById("o");const L=[];const set=(i,t)=>{L[i]=t;o.textContent=L.join("\n")};
+const files=["../local.js","../sw.js","stm.json","v_5ba6d22.js","../data/pieces.json"];
+files.forEach(async(f,i)=>{set(i,f+": start");const t0=Date.now();try{const r=await fetch(f+(f.includes("?")?"&":"?")+"n="+t0,{cache:"no-store"});const tot=+r.headers.get("content-length")||0;const rd=r.body.getReader();let n=0;for(;;){const {done,value}=await rd.read();if(done)break;n+=value.length;set(i,f+": "+r.status+" "+(n/1024|0)+"KB"+(tot?" of "+(tot/1024|0)+"KB(gz)":"")+" "+((Date.now()-t0)/1000).toFixed(1)+"s")}set(i,f+": DONE "+(n/1024|0)+"KB "+((Date.now()-t0)/1000).toFixed(1)+"s")}catch(e){set(i,f+": FAIL "+e)}});
+</script>
