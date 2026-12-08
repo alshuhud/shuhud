@@ -1256,8 +1256,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796726796"</script>
-<script src="local.js?v=1796726796"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796727132"</script>
+<script src="local.js?v=1796727132"></script>
 <script>
 window.__m="start";const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
@@ -2433,14 +2433,15 @@ function cineSlides(i,W,H,target,forCover=false){const u=Math.min(W,H)/1080,/* l
     return{measure:meas,draw:y=>{const c=pic();CTX.drawImage(c,0,y-c._top)},gap:o.gap||0,a:o.a}};
   let CTX=null;const S1=(o)=>({...o,draw:(ctx,p)=>{CTX=ctx;o.paint(ctx,p)}});
   /* 1 hook */
-  const hk=ov("hook",i.headline||"")||i.headline||"",hookP=stNarr||stPhoto;S.push(S1({key:"cover",photo:hookP,noShift:1,d:dur(hk)+.6,paint:(ctx,p)=>{shade(ctx,.85);
-    const nd=(forCover?190:150)*u,withN=false;/* the narrating animal fills the cover (Kamal, 2 Dec 2026), no small circle */
-    block(ctx,p,[...(withN?[{measure:()=>nd+26*u,a:0,draw:y=>{const cx=MX(W-pad-nd/2),cy=y+nd/2,im=stNarr,s=Math.max(nd/im.width,nd/im.height);
-      ctx.save();ctx.beginPath();ctx.arc(cx,cy,nd/2,0,Math.PI*2);ctx.clip();ctx.drawImage(im,cx-im.width*s/2,cy-im.height*s/2,im.width*s,im.height*s);ctx.restore();
-      ctx.beginPath();ctx.arc(cx,cy,nd/2,0,Math.PI*2);ctx.lineWidth=5*u;ctx.strokeStyle="rgba(255,252,240,.92)";ctx.stroke();
+  /* the first shot holds both the place of the event and the narrator (Kamal, 8 Dec 2026): the event photo fills it and the narrator sits in a circle above the headline;
+     with one photo only, that photo fills it; with none, a scene photo Kamal added */
+  const hk=ov("hook",i.headline||"")||i.headline||"",both=!!(stPhoto&&stNarr),hookP=both?stPhoto:(stNarr||stPhoto||Object.values(sceneImgs).find(Boolean)||null);S.push(S1({key:"cover",photo:hookP,noShift:1,d:dur(hk)+.6,paint:(ctx,p)=>{shade(ctx,.85);
+    const nd=(W>H?230:forCover?250:220)*u,withN=both;
+    block(ctx,p,[...(withN?[{measure:()=>nd+26*u,a:0,draw:y=>{const cx=MX(W-pad-nd/2),cy=y+nd/2;ctx.save();ctx.shadowColor="rgba(0,0,0,.55)";ctx.shadowBlur=24*u;ctx.beginPath();ctx.arc(cx,cy,nd/2,0,Math.PI*2);ctx.fillStyle="#24302a";ctx.fill();ctx.restore();
+      proCircle(ctx,stNarr,cx,cy,nd/2,u);ctx.lineWidth=6*u;ctx.strokeStyle="#F4EFE2";ctx.beginPath();ctx.arc(cx,cy,nd/2,0,Math.PI*2);ctx.stroke();ctx.lineWidth=3*u;ctx.strokeStyle=PP.acc;ctx.beginPath();ctx.arc(cx,cy,nd/2+7*u,0,Math.PI*2);ctx.stroke();
       if(r.n){ctx.font=proFont(500,30*u);ctx.fillStyle="rgba(255,255,255,.88)";ctx.direction=DIR();ctx.textAlign=AL("right");ctx.fillText((en?"Narrator: ":"الراوي: ")+r.n,MX(W-pad-nd-24*u),cy+10*u)}}}]:[]),
       {measure:()=>50*u,draw:y=>kick(ctx,[en?(CAT_EN[i.category]||""):i.category,place.split(/[،,]/)[0]].filter(Boolean).join(" · "),y+30*u),a:0},T1(hk,(forCover?100:sz?84:76)*u*(en?.9:1),{gap:10*u,a:.08})]);
-    if(hookP&&(hookP===stPhoto?i.imageCredit:i.__narrCredit)){ctx.font=proFont(400,18*u);ctx.fillStyle="rgba(255,255,255,.65)";ctx.direction="ltr";ctx.textAlign=AL("left");let c=hookP===stPhoto?i.imageCredit:i.__narrCredit;if(en)c=c.replace(/صورة أرشيفية/g,"Archive photo").replace(/،/g,",");ctx.fillText("📷 "+(c.length>70?c.split("·").slice(-2).join("·").trim():c),MX(sz?sz.e:pad),bottom+40*u)}}}));
+    if(hookP&&(hookP===stPhoto?i.imageCredit:i.__narrCredit)){ctx.font=proFont(400,18*u);ctx.fillStyle="rgba(255,255,255,.65)";ctx.direction="ltr";ctx.textAlign=AL("left");let c=hookP===stPhoto?i.imageCredit:i.__narrCredit;if(en)c=c.replace(/صورة أرشيفية/g,"Archive photo").replace(/،/g,",");/* the author, licence and «archive photo» only, kept inside the text column (8 Dec 2026) */const pt=c.split("·").map(x=>x.trim()).filter(x=>x&&!/^(صورة الراوي|Narrator photo)/.test(x)&&!(en&&/[\u0600-\u06FF]/.test(x)));let t="📷 "+(pt.length>2?pt.slice(1).join(" · "):pt.join(" · "));const full=t;ctx.direction=DIR();ctx.textAlign=AL("right");while(ctx.measureText(t).width>cw&&t.length>8)t=t.slice(0,-2);ctx.fillText(t===full?t:t+"…",MX(W-pad),bottom+40*u)}}}));
   /* 2 creature and place */
   const nm=ov("name",r.n||""),pl=ov("place",place),who=[nm,pl].filter(Boolean).join(" · ");if(nm)S.push(S1({key:"who",photo:narr,noShift:1,d:dur(who),paint:(ctx,p)=>{shade(ctx);
     block(ctx,p,[{measure:()=>50*u,draw:y=>kick(ctx,en?"The witness":"الشاهد",y+30*u),a:0},T1(nm,70*u,{gap:10*u}),...(pl?[T1(pl,40*u,{font:proFont(500,40*u),color:"rgba(255,255,255,.82)",gap:16*u})]:[])])}}));
@@ -3316,7 +3317,10 @@ function loadImg(src){const ext=/^https?:\/\//.test(src)&&!String(src).startsWit
   const once=cors=>tmo(new Promise((ok,no)=>{const im=new Image();if(cors)im.crossOrigin="anonymous";im.onload=()=>ok(im);im.onerror=no;im.src=src}),src);
   /* never fall back to a non-CORS copy: it taints the canvas and the export hangs (20 Nov 2026: NASA images-assets has no CORS).
      Try a public image relay that adds CORS; if that fails too, the studio simply goes on without this photo */
-  return ext?once(true).catch(()=>tmo(new Promise((ok,no)=>{const im=new Image();im.crossOrigin="anonymous";im.onload=()=>ok(im);im.onerror=no;im.src="https://wsrv.nl/?url="+encodeURIComponent(src.replace(/^https?:\/\//,""))}),"https://wsrv.nl/")):once(false)}
+  const relay="https://wsrv.nl/?url="+encodeURIComponent(src.replace(/^https?:\/\//,""));
+  /* third way (8 Dec 2026, Kamal's studio drew the cover with no photo): fetch the bytes and show them from a local blob, which never taints the canvas */
+  const viaFetch=u=>tmo(fetch(u,{mode:"cors"}).then(r=>{if(!r.ok)throw new Error("img "+r.status);return r.blob()}).then(b=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=URL.createObjectURL(b)})),u);
+  return ext?once(true).catch(()=>tmo(new Promise((ok,no)=>{const im=new Image();im.crossOrigin="anonymous";im.onload=()=>ok(im);im.onerror=no;im.src=relay}),"https://wsrv.nl/")).catch(()=>viaFetch(src)).catch(()=>viaFetch(relay)):once(false)}
 function drawCoverImg(ctx,img,x,y,w,h){const ir=img.width/img.height,r=w/h;let sw,sh,sx,sy;if(ir>r){sh=img.height;sw=sh*r;sx=(img.width-sw)/2;sy=0}else{sw=img.width;sh=sw/r;sx=0;sy=(img.height-sh)*.35}ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h)}
 function photoBox(ctx,x,y,w,h,rad,credit,u){ctx.save();rrect(ctx,x,y,w,h,rad);ctx.clip();if(MOTION&&stItem)animatePhoto(ctx,fitted(stPhoto,w,h),x,y,w,h,MOTION.t,motionFor(stItem,"cover"),MOTION.pp,"cover");else drawCoverImg(ctx,stPhoto,x,y,w,h);
   const g=ctx.createLinearGradient(0,y+h*.45,0,y+h);g.addColorStop(0,"rgba(7,18,13,0)");g.addColorStop(1,"rgba(7,18,13,.88)");ctx.fillStyle=g;ctx.fillRect(x,y,w,h);ctx.restore();
