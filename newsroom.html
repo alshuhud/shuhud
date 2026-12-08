@@ -1256,8 +1256,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796727366"</script>
-<script src="local.js?v=1796727366"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796727757"</script>
+<script src="local.js?v=1796727757"></script>
 <script>
 window.__m="start";const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
@@ -3708,12 +3708,19 @@ function capTexts(raw,lg){const en=lg==="en"&&raw.en,i=en?{...raw,...raw.en}:raw
   L4.push("",en?`📖 Read the full testimony on Shuhud, with every source: ${link}`:`📖 الشهادة كاملة بمصادرها على «شهود»: ${link}`);
   if(crs.length)L4.push("",(en?"📷 Photos: ":"📷 الصور: ")+crs.join(" · "));
   L4.push("",en?"Shuhud: human crises, as the other species live them. alshuhud.org":"«شهود»: أزمات البشر كما تعيشها الكائنات الأخرى. alshuhud.org");
-  return {short:shortT,long:L2.join("\n"),link,ytTitle:ytT,ytDesc:L3.join("\n"),ssTitle:ssT,ssSub:ssS,ssBody:L4.join("\n")}}
+  /* WhatsApp and Telegram (8 Dec 2026, Kamal): short, no hashtags (they do nothing there); WhatsApp reads *bold*, Telegram **bold**;
+     Telegram also carries one number with its source. The link last, so a bare message shows its preview card */
+  const fl=f?`📊 ${f.value}${f.label?": "+f.label:""}${f.source?` (${f.source})`:""}`:"";
+  const waT=[`*${head}*`,"",ang,"",en?`🐾 Full testimony: ${link}`:`🐾 الشهادة كاملة: ${link}`].join("\n");
+  const tgT=[`**${head}**`,"",ang,...(fl?["",fl]:[]),...(nar?["",en?`🐾 Told by: ${nar}`:`🐾 يرويها: ${nar}`]:[]),"",en?`📖 Full testimony, with its sources: ${link}`:`📖 الشهادة كاملة بمصادرها: ${link}`].join("\n");
+  return {short:shortT,long:L2.join("\n"),wa:waT,tg:tgT,link,ytTitle:ytT,ytDesc:L3.join("\n"),ssTitle:ssT,ssSub:ssS,ssBody:L4.join("\n")}}
 function renderCap(){const box=document.getElementById("st-cap");if(!box)return;if(!stItem||stItem.id==="draft"){box.innerHTML="";return}
   const lg=capLang||(isEn()&&stItem.en?"en":"ar"),t=capTexts(stItem,lg),en=isEn();
   box.innerHTML=`<div class="cap-box"><div class="cap-h"><b>${T("capH")}</b><span class="cap-lg"><button type="button" class="chip" data-caplg="ar" aria-pressed="${lg==="ar"}">عربي</button>${stItem.en?`<button type="button" class="chip" data-caplg="en" aria-pressed="${lg==="en"}">English</button>`:""}</span></div>
     <div class="cap-row"><div class="cap-l">${T("capShort")} <span class="cap-n">${t.short.length-t.link.length+23}/280</span></div><textarea readonly dir="${lg==="en"?"ltr":"rtl"}" rows="5">${esc(t.short)}</textarea><button type="button" class="btn" data-capcp="short">${T("capCopy")}</button></div>
     <div class="cap-row"><div class="cap-l">${T("capLong")}</div><textarea readonly dir="${lg==="en"?"ltr":"rtl"}" rows="10">${esc(t.long)}</textarea><button type="button" class="btn" data-capcp="long">${T("capCopy")}</button></div>
+    <div class="cap-row"><div class="cap-l">${en?"WhatsApp · chats and status (bold title, no hashtags)":"واتساب · المحادثات والحالة (العنوان عريض، بلا وسوم)"}</div><textarea readonly dir="${lg==="en"?"ltr":"rtl"}" rows="6">${esc(t.wa)}</textarea><button type="button" class="btn" data-capcp="wa">${T("capCopy")}</button></div>
+    <div class="cap-row"><div class="cap-l">${en?"Telegram · channel and groups (with one number)":"تيليغرام · القناة والمجموعات (مع رقم واحد)"}</div><textarea readonly dir="${lg==="en"?"ltr":"rtl"}" rows="8">${esc(t.tg)}</textarea><button type="button" class="btn" data-capcp="tg">${T("capCopy")}</button></div>
     <div class="cap-row"><div class="cap-l">${en?"YouTube · title":"يوتيوب · العنوان"} <span class="cap-n">${t.ytTitle.length}/100</span></div><textarea readonly dir="${lg==="en"?"ltr":"rtl"}" rows="2">${esc(t.ytTitle)}</textarea><button type="button" class="btn" data-capcp="ytTitle">${T("capCopy")}</button></div>
     <div class="cap-row"><div class="cap-l">${en?"YouTube · description":"يوتيوب · الوصف"}</div><textarea readonly dir="${lg==="en"?"ltr":"rtl"}" rows="10">${esc(t.ytDesc)}</textarea><button type="button" class="btn" data-capcp="ytDesc">${T("capCopy")}</button></div>
     ${ssCapHTML()}</div>`}
