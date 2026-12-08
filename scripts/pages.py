@@ -73,6 +73,7 @@ def image_of(p):
 def narr_of(p):
     """the narrator's own photo, shown in a small circle when the piece has a photo of the event"""
     if not str(p.get("imageUrl") or ""): return ""
+    if str(p.get("narrImg") or "").startswith("http"): return p["narrImg"]  # set on the piece itself (8 Dec 2026)
     s = species.get(p.get("animal"))
     if s and str(s.get("extImg") or "").startswith("http"): return s["extImg"]
     en = p.get("en") if isinstance(p.get("en"), dict) else {}

@@ -1255,8 +1255,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796713406"</script>
-<script src="local.js?v=1796713406"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796714936"</script>
+<script src="local.js?v=1796714936"></script>
 <script>
 window.__m="start";const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
@@ -1708,7 +1708,7 @@ function imgFail(el){
   /* the event photo would not load: the narrator's photo takes the whole frame */
   const nr=el.parentNode&&el.parentNode.querySelector("img.narr");if(nr&&nr!==el){el.dataset.fb=nr.getAttribute("src");el.src=nr.dataset.full||nr.src;nr.remove();return}const w=el.closest(".tz-img");if(w){w.classList.add("noimg");el.remove()}else{const a=el.closest(".att-wrap");if(a)a.hidden=true}}
 /* the narrator's own photo: its card photo, its reference photo, or Wikipedia (never another piece's event photo) */
-window.__m=3;function narrImg(raw){let k="",d={};try{k=spKey(raw);d=spDocs[k]||{}}catch(e){}
+window.__m=3;function narrImg(raw){if(raw&&raw.narrImg)return {img:raw.narrImg,credit:raw.narrCredit||""};/* a narrator photo set on the piece itself (8 Dec 2026) */let k="",d={};try{k=spKey(raw);d=spDocs[k]||{}}catch(e){}
   const own=pubImg(d.imageUrl)||d.extImg;if(own)return {img:own,credit:d.credit||""};
   const n=raw.en&&raw.en.animalName;if(n&&WIKIIMG[n])return {img:WIKIIMG[n],credit:"Wikipedia"};
   try{const s=spInfo(k);const w=spWiki[k];if(w&&w.img)return {img:w.img,credit:"Wikipedia"};if(s.img&&s.img!==pieceImg(raw.imageUrl)&&!items.some(x=>x.id!==raw.id&&pieceImg(x.imageUrl)===s.img))return {img:s.img,credit:s.credit||""}}catch(e){}
