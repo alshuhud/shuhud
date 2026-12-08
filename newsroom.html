@@ -255,9 +255,9 @@ section[id^="v-"]:not([hidden]){animation:vfade .32s ease both}
 .ed-hint{font-size:12px;color:var(--dim)}.sp-src{font-size:12px;color:var(--faint);margin:6px 0 0}.sp-src a{color:var(--dim)}.sp .ed select.ed-i{appearance:auto}
 .att-wrap{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0d1a14;margin-bottom:12px}
 .att-wrap .att-bg{display:none}
-/* the narrator's circle shows the whole creature when its photo is long or tall (Kamal, 16 Nov 2026) */
-.tz-img img.narr.fit,.att-wrap img.narr.fit{object-fit:contain;background:#f4efe2;padding:2%;box-sizing:border-box}
-.tz-img img.narr,.att-wrap img.narr{position:absolute;inset-inline-start:12px;bottom:12px;width:20%;max-width:104px;min-width:52px;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #f4efe2;box-shadow:0 4px 16px rgba(0,0,0,.55);z-index:2}
+/* the narrator photo fills its circle, centred crop (Kamal, 8 Dec 2026; replaces the 16 Nov "whole creature" fit) */
+.tz-img img.narr.fit,.att-wrap img.narr.fit{object-fit:cover;padding:0}
+.tz-img img.narr,.att-wrap img.narr{display:block;padding:0;gap:0;margin:0;background:#f4efe2;position:absolute;object-position:center;inset-inline-start:12px;bottom:12px;width:20%;max-width:104px;min-width:52px;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #f4efe2;box-shadow:0 4px 16px rgba(0,0,0,.55);z-index:2}
 .card .att-wrap img.att{width:100%;height:100%;max-height:none;max-width:none;object-fit:cover;object-position:50% 40%;border-radius:0}
 .card img.att{display:block;width:auto;height:auto;max-width:100%;max-height:520px;border-radius:12px}
 .fact{border-inline-start:3px solid var(--leaf);padding:8px 12px;background:rgba(156,199,122,.07);border-radius:4px 10px 10px 4px;font-size:13.5px;color:var(--dim)}
@@ -1255,8 +1255,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796713027"</script>
-<script src="local.js?v=1796713027"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796713406"</script>
+<script src="local.js?v=1796713406"></script>
 <script>
 window.__m="start";const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
@@ -3057,8 +3057,8 @@ function proPhoto(ctx,W,H,img,key,pp,alpha=1,strength=1){ctx.save();ctx.globalAl
   else{g.addColorStop(.5,`rgba(5,8,12,${.35*strength})`);g.addColorStop(1,`rgba(5,8,12,${.94*strength})`)}
   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore()}
 function proCircle(ctx,img,cx,cy,r,u){ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.closePath();ctx.clip();
-  const ar=img.width/img.height;if(ar>1.55||ar<.66){ctx.fillStyle="#f4efe2";ctx.fillRect(cx-r,cy-r,2*r,2*r);const m=r*1.9,w=ar>1?m:m*ar,h=ar>1?m/ar:m;ctx.drawImage(img,cx-w/2,cy-h/2,w,h)}
-  else drawCoverImg(ctx,img,cx-r,cy-r,2*r,2*r);ctx.restore();
+  /* the photo fills the circle (Kamal, 8 Dec 2026) */
+  drawCoverImg(ctx,img,cx-r,cy-r,2*r,2*r);ctx.restore();
   ctx.lineWidth=4*u;ctx.strokeStyle="#F4EFE2";ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke()}
 /* the narrator's signature: small photo (or nothing) + «شهادة: …» */
 function proSign(ctx,W,y,u,r,onPhoto){const pad=SZ?SZ.s:80*u,R=40*u;let x=W-pad;
