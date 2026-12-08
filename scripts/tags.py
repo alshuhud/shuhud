@@ -1,4 +1,4 @@
-# Topic tags for the static pages (5 Dec 2026, Kamal): every piece gets its tags from what it already holds,
+# Topic tags for the static pages (5 Dec 2026, the editor): every piece gets its tags from what it already holds,
 # with no Claude and no new field: its category, the countries and regions in its place, and its narrator's group.
 # A tag gets a page (tag/<slug>.html and en/tag/<slug>.html) only when MIN pieces share it, so Google sees no thin pages.
 import re

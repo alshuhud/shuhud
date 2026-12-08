@@ -40,7 +40,7 @@ def href(x):
     if x.get("platform") == "email" and not u.lower().startswith("mailto:"): return "mailto:" + u
     return u if re.match(r"^(https?:|mailto:)", u, re.I) else "https://" + u
 
-e = lambda s: html.escape(str(s or "").replace("\u064B\u0627", "\u0627\u064B"), quote=True)  # tanween on the alif («صباحاً»), Kamal 19 Nov 2026
+e = lambda s: html.escape(str(s or "").replace("\u064B\u0627", "\u0627\u064B"), quote=True)  # tanween on the alif («صباحاً»), the editor 19 Nov 2026
 SAFE = re.compile(r"^[A-Za-z0-9_-]{1,120}$")
 
 def date_of(p):
@@ -363,7 +363,7 @@ for p in items:
             fh.write("\n".join(body))
         files.add(name)
     built.add(pid)
-    # English page (17 Nov 2026, Kamal): its own address, title, description and language, linked to the Arabic one
+    # English page (17 Nov 2026, the editor): its own address, title, description and language, linked to the Arabic one
     if en.get("headline"):
         en_full = {**en, "figures": en.get("figures") or [], "sources": en.get("sources") or p.get("sources")}
         t_en = f'{en["headline"]} | Shuhud'
@@ -415,7 +415,7 @@ with open("p/index.html", "w", encoding="utf8") as fh:
 # reserves: one page per reserve (r/<name>.html) from data/reserves.json (written by build.py from the page's RESERVES list)
 RS_SLUG = {"ahwar": "iraq-marshes", "wadirum": "wadi-rum", "rasmohammed": "ras-mohammed", "samhan": "jabal-samhan", "gbr": "great-barrier-reef", "jau": "jau-amazon"}
 reserves = [r for r in load("data/reserves.json") if isinstance(r, dict) and re.match(r"^[a-z]{2,24}$", str(r.get("id") or "")) and isinstance(r.get("ar"), dict)]
-# Kamal's edits from the Claude copy (synced into data/reserves-db.json) are laid over the page's text
+# the editor's edits from the Claude copy (synced into data/reserves-db.json) are laid over the page's text
 for d in load("data/reserves-db.json"):
     for r in reserves:
         if isinstance(d, dict) and d.get("id") == r["id"]:
@@ -607,7 +607,7 @@ if en_files:
     with open("en/p/index.html", "w", encoding="utf8") as fh:
         fh.write(arch_en + f'<main class="wrap"><article lang="en" dir="ltr" style="text-align:left"><h1>All pieces</h1><div class="meta">{len(rows_en)} pieces</div><ul class="list">' + "\n".join(rows_en) + "</ul></article></main>" + FOOT_EN)
 
-# extinctions: one Arabic page x/ and one English page en/x/ from data/extinct.json (+ Kamal's edits in data/extinct-db.json)
+# extinctions: one Arabic page x/ and one English page en/x/ from data/extinct.json (+ the editor's edits in data/extinct-db.json)
 EXT = {}
 try:
     with open("data/extinct.json", encoding="utf8") as fh: EXT = json.load(fh)

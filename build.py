@@ -1,4 +1,4 @@
-# Builds newsroom.html (Kamal's standalone app, pass it as argv[2]) and the public index.html/reader.html from the shared page source (shuhud.html).
+# Builds newsroom.html (the editor's standalone app, pass it as argv[2]) and the public index.html/reader.html from the shared page source (shuhud.html).
 import re,sys,time,json
 src=open(sys.argv[1],encoding='utf8').read()
 src=re.sub(r'<link rel="apple-touch-icon"[^>]*>\n?','',src); src=re.sub(r'<link rel="icon"[^>]*>\n?','',src)

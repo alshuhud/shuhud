@@ -1,5 +1,5 @@
 """Own copies of the Wikimedia photos the studio draws (8 Dec 2026).
-Kamal's exports came out with no photo when Wikimedia refused his browser (it limits how often one visitor may ask).
+the editor's exports came out with no photo when Wikimedia refused his browser (it limits how often one visitor may ask).
 This free GitHub job keeps a copy of every Wikimedia photo named in the pieces, the species cards and the narrator
 photo list at img/m/<file name>.jpg (at most 1280 px wide), so the studio on alshuhud.org draws from the site itself.
 Only new photos are fetched; nothing here uses Claude."""

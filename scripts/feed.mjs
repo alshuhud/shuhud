@@ -60,9 +60,9 @@ const KW = /climate|environment|pollut|oil spill|spill|wildfire|forest fire|defo
 // words used as metaphors or in sport and culture headlines
 const OFFTOPIC = /ice (?:skat|danc|hockey|rink)\w*|figure skat\w*|تزلج|رقص|يرقص|برقص|الثراء السريع|كنز|كنوز|treasure hunt\w*|لوبان|\blunar\b|on the moon|على القمر|المريخ|nuclear (?:weapons?|war|threshold|powers?|deal|talks|site|programme|program|arsenal|security)|أسلحة نووية|الحرب النووية|البرنامج النووي|\bICE (agents?|raids?|detention|officers?|custody)|immigration enforcement|Marine Le Pen|fighter jets?|F-16|F-35|طائرات? مقاتلة|يحرج|إشادة|حظيت|العالم الرقمي|بق الفراش|عث الغبار|كفن|مظاهرات|يستقبل|يلتقي|تهنئة|election|elected|democrats|republicans|congress\b|lawmakers|senator|booker|novel\b|retirees|sweaters|ski lift|olympic|high streets|shared housing|far right|social movement|sit-in|protesters arrested|player|nvidia|إنفيديا|انفيديا|hockey|هوكي|football|soccer|كرة القدم|مونديال|منتخب|الدوري|جائزة|award|festival|مهرجان|\bfilm\b|فيلم|بورصة/i;
 // a general-news headline must itself name the environmental subject: words in the summary alone let politics through
-// headlines the general filter must still refuse (29 Nov 2026, Kamal): US immigration agency "ICE" (not ice), submarines, metaphorical floods, AI lawsuits
+// headlines the general filter must still refuse (29 Nov 2026, the editor): US immigration agency "ICE" (not ice), submarines, metaphorical floods, AI lawsuits
 const OFFTOPIC_CS = /\bICE\b/;
-// 4 Dec 2026 (Kamal): sport (a team named Nahdat Berkane matched «بركان», volcano), Christmas and church news, company acquisitions
+// 4 Dec 2026 (the editor): sport (a team named Nahdat Berkane matched «بركان», volcano), Christmas and church news, company acquisitions
 const OFFTOPIC3 = /دوري أبطال|(?:^|\s)دوري\s|مباراة|مباريات|بطولة|الزمالك|الترجي|مولودية|نهضة بركان|champions league|premier league|عيد الميلاد|شجرة الميلاد|christmas|كنيسة|\bchurch\b|استحواذ|تستحوذ على \d|\bacquires?\b|acquisition|stake in/i;
 const OFFTOPIC2 = /(?:nuclear|nuclear-powered|missile|navy|naval|yasen|borei|perm)\S*\s+(?:\S+\s+){0,3}submarines?|submarines?.{0,40}(?:navy|missile|putin)|غواصة (?:نووية|حربية)|subpoena|lawsuits? flood|flood(s|ed|ing)? (?:the )?(?:\w+ )?courts?|abort(ed)? landing|lighthouse|منارة|reconnaissance|استطلاع/i;
 // earthquakes are news for Shuhud only when strong (M6.5+) or when they hit nature: tsunami, oil, refinery, spill, landslide, dam, nuclear, chemical, fire
@@ -70,12 +70,12 @@ export const QUAKE = /earthquake|\bquakes?\b|tremor|séisme|زلزال|زلاز�
 const QUAKE_ENV = /carbon|storage|fracking|injection|wells?\b|mining|\bgas\b|غاز|تعدين|tsunami|تسونامي|\boil\b|refiner|مصفاة|نفط|spill|تسرب|landslide|انهيار|\bdams?\b|\bسد\b|nuclear|نووي|chemical|كيميائ|wildfire|\bfires?\b|حريق|حرائق|ألسنة اللهب|wildlife|species|كائنات/i;
 export const quakeMag = (t) => { const m = String(t).match(/(?:\bM|magnitude(?: of)?|بقوة|قوة|exceeds|يتجاوز|تتجاوز)\s*(\d+(?:[.,]\d+)?)/i); return m ? parseFloat(m[1].replace(",", ".")) : 0; };
 export const quakeOK = (t) => !QUAKE.test(t) || quakeMag(t) >= 6.5 || QUAKE_ENV.test(t);
-/* 6 Dec 2026 (Kamal's report): armed attacks matched "mining", the Pope's reaction to Gaza floods, and the race for UN Secretary-General are not environment news */
+/* 6 Dec 2026 (the editor's report): armed attacks matched "mining", the Pope's reaction to Gaza floods, and the race for UN Secretary-General are not environment news */
 const OFFTOPIC4 = /car bomb\w*|suicide (?:bomb|attack)\w*|gunmen|مفخخة|انتحاري|مسلحون|هجوم مسلح|\bPope\b|\bpape\b|البابا|بابا الفاتيكان|الفاتيكان|Vatican|secr[ée]taire g[ée]n[ée]rale? de l.ONU|secretary-general (?:race|post|bid|candidate|selection)|منصب الأمين العام/i;
-// 8 Dec 2026 (Kamal): war/politics headlines that matched by accident ("Operation Whale", "permissive environment", "bears responsibility", "troops", "airstrikes").
+// 8 Dec 2026 (the editor): war/politics headlines that matched by accident ("Operation Whale", "permissive environment", "bears responsibility", "troops", "airstrikes").
 const OFFTOPIC5 = /battlegroup|\btroops\b|(?:permissive|business|security|political|operating|learning|work(?:ing)?|investment|regulatory|economic|media|online|digital|geopolitical|strategic) environment/i;
 const BEARVERB = /\bbears?\s+(?:the|a|an|no|little|responsibility|witness|fruit|resemblance|brunt|down|out|in mind)\b/i;
-// Kamal (8 Dec 2026): airstrikes stay out, unless the headline is about oil or tankers (Gulf spills are core Shuhud news).
+// the editor (8 Dec 2026): airstrikes stay out, unless the headline is about oil or tankers (Gulf spills are core Shuhud news).
 const STRIKES = /airstrikes?|غارات/i;
 const OILX = /\boil\b|tanker|spill|نفط|ناقل|تسرب|بقع/i;
 const offExtra = (t) => OFFTOPIC5.test(t) || (STRIKES.test(t) && !OILX.test(t)) || (BEARVERB.test(t) && !KW.test(t.replace(BEARVERB, "")));
@@ -180,7 +180,7 @@ async function main() {
   }
   writeFileSync("data/feed-status.json", JSON.stringify({ at: new Date().toISOString(), translated: tr, errors: trLog.slice(0, 5) }));
   console.log("translated", tr);
-  // the same event from several outlets shows once (29 Nov 2026, Kamal): the newest report of an event is kept (sameEvent)
+  // the same event from several outlets shows once (29 Nov 2026, the editor): the newest report of an event is kept (sameEvent)
   const sorted = [...seen.values()].sort((a, b) => (a.at < b.at ? 1 : -1));
   const kept = [];
   for (const it of sorted) { it._tk = dupTokens(it.lang === "ar" ? it.text : it.trAr || ""); if (!kept.some((k) => sameEvent(k, it))) kept.push(it); }
