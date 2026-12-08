@@ -1256,8 +1256,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796716777"</script>
-<script src="local.js?v=1796716777"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796718058"</script>
+<script src="local.js?v=1796718058"></script>
 <script>
 window.__m="start";const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
@@ -1573,7 +1573,7 @@ function richHTML(i,editable){
   return `${i.crisis?`<div class="crisis"><b${ce("crisis")}>${esc(i.crisis)}</b></div>`:""}
     <h2${ce("headline")}>${esc(i.headline)}</h2>
     ${i.angle?`<p class="angle"${ce("angle")}>${esc(i.angle)}</p>`:""}
-    ${pieceImg(i.imageUrl)?`<div class="att-wrap"><img class="att" onerror="imgFail(this)" src="${esc(bigImg(pieceImg(i.imageUrl)))}" data-fb="${esc(pieceImg(i.imageUrl))}" alt="">${narrHTML(i._narr,who(i).n,itemHab(i))}</div>${i.imageCredit?`<div class="credit">📷 ${esc(enCr(i.imageCredit))}</div>`:""}`:""}
+    ${pieceImg(i.imageUrl)?`<div class="att-wrap"><img class="att" onerror="imgFail(this)" src="${esc(bigImg(pieceImg(i.imageUrl)))}" data-fb="${esc(pieceImg(i.imageUrl))}" alt="">${narrHTML(i._narr,who(i).n,narrWhole(i))}</div>${i.imageCredit?`<div class="credit">📷 ${esc(enCr(i.imageCredit))}</div>`:""}`:""}
     ${(()=>{const r=who(i);return `<div class="speaker"><span class="sp-e">${r.e}</span><span><span class="sp-l">${T("speaker")}</span> <b>${esc(r.n)}</b>${r.b?` <span class="sp-b">· ${esc(r.b)}</span>`:""}</span></div>`})()}
     ${editable?`<p class="voice"${ce("dispatch")}>${esc(i.dispatch)}</p>`:`<div class="voice rt">${richText(i.dispatch)}</div>`}
     ${chain.length?`<div class="chain"><div class="lbl">${T("chain")}</div><ol>${chain.map(c=>`<li>${esc(c)}</li>`).join("")}</ol></div>`:""}
@@ -1734,7 +1734,7 @@ function edgeCols(img){try{const c=document.createElement("canvas");c.width=c.he
 const NARR_BG=new Map();
 function narrBg(src){if(NARR_BG.has(src))return NARR_BG.get(src);const pr=new Promise(ok=>{const tryLoad=(u,next)=>{const im=new Image();im.crossOrigin="anonymous";im.onload=()=>{const c=edgeCols(im);c?ok(c):next()};im.onerror=next;im.src=u};
   tryLoad(src,()=>tryLoad("https://wsrv.nl/?w=64&url="+encodeURIComponent(src.replace(/^https?:\/\//,"")),()=>ok(null)))});NARR_BG.set(src,pr);return pr}
-function narrFit(el){const r=(el.naturalWidth||1)/(el.naturalHeight||1),f=r>1.15||r<.87,w=r>1;el.classList.toggle("fit",f);
+function narrFit(el){const r=(el.naturalWidth||1)/(el.naturalHeight||1),f=!!el.dataset.hab&&(r>1.15||r<.87),w=r>1;el.classList.toggle("fit",f);
   /* a whole long or tall creature: the circle behind it (span.narr-bg, which also carries the ring) takes the colour of the photo's own edges, and the photo's edges fade into it, so no rectangle shows (Kamal, 8 Dec 2026) */
   let bg=el.previousElementSibling;if(!(bg&&bg.classList.contains("narr-bg")))bg=null;
   if(!f){if(bg)bg.remove();el.style.maskImage=el.style.webkitMaskImage="";return}
@@ -1753,16 +1753,18 @@ function habitatOf(t){t=String(t||"").toLowerCase();const h=(re)=>re.test(t);
   if(h(/سمك|fish|قرش|shark|حوت|whale|دلفين|dolphin|أطوم|dugong|سلحف|turtle|مرجان|coral|محار|بحر|ocean|sea\b|marine|خليج|gulf|reef/))return "sea";
   if(h(/غاق|cormorant|نورس|gull|بلشون|heron|flamingo|فلامنغو|سرطان|crab|شاطئ|beach|shore|coast|ساحل/))return "shore";
   if(h(/طائر|طيور|نسر|عقاب|صقر|لقلق|خطاف|حمام|bird|eagle|falcon|stork|swallow|owl|بوم|crane|كركي|فراشة|butterfly|bee|نحل/))return "sky";
-  if(h(/جمل|ناقة|camel|ظبي|غزال|gazelle|مها|oryx|صحراء|desert|عقرب|scorpion|ضب/))return "desert";
+  if(h(/وشق|caracal|جمل|ناقة|camel|ظبي|غزال|gazelle|مها|oryx|صحراء|desert|عقرب|scorpion|ضب/))return "desert";
   if(h(/غوريلا|gorilla|قرد|monkey|ape|orangutan|نمر|tiger|leopard|فهد|فيل|elephant|غابة|forest|jungle|دب|bear|أيل|deer|panda|باندا|حطب/))return "forest";
   if(h(/أسد|lion|زرافة|giraffe|حمار وحشي|zebra|savanna|سافانا|grass|حشائش|bison|بيسون|نو\b|wildebeest|رعي/))return "grass";return ""}
 function habGrad(k,dir){const st=HAB[k];return st?`radial-gradient(ellipse 80% 55% at 50% 0%,rgba(255,255,255,.22),transparent),linear-gradient(${dir||"to bottom"},${st.map(([p,c])=>c+" "+Math.round(p*100)+"%").join(",")})`:""}
+/* the whole creature on its habitat only where the piece asks for it (narrWhole: a small or unclear narrator photo, e.g. the Birmingham darter); every other narrator photo fills the circle as it is (Kamal, 8 Dec 2026) */
+function narrWhole(i){return i&&(i.narrWhole||(i.raw&&i.raw.narrWhole))?(itemHab(i)||"edge"):""}
 function itemHab(i){const r=who(i);return habitatOf([i.animal,r.n,r.b,i.animalHabitat].join(" "))}
 function narrHTML(u,name,hab){return u?`<img class="narr" ${hab?`data-hab="${hab}" `:""}onload="narrFit(this)" data-full="${esc(bigImg(u))}" src="${esc(bigImg(u).replace("/960px-","/330px-"))}" alt="${esc(name||"")}" title="${esc(name||"")}" loading="lazy" onerror="const o=wikiOrig(this.src);if(o&&!this.dataset.orig){this.dataset.orig=1;this.src=o}else this.remove()">`:""}
 function teaserHTML(raw,lead){
   const i=L(raw),r=who(i);const sh=shownImg(raw),img=sh.img;
   return `<article class="tz${lead?" lead":""}" style="--th:${THEMES[themeOf(raw)].ui}" data-open="${esc(raw.id)}" tabindex="0" role="link" aria-label="${esc(i.headline)}"><a class="tz-link" href="${esc(pieceHref(raw.id))}" tabindex="-1" aria-hidden="true"><span class="tz-lt">${esc(i.headline)}</span></a>
-    <div class="tz-img${img?"":" noimg"}">${img?`<img src="${esc(bigImg(img))}" data-fb="${esc(img)}" alt="" loading="${lead?"eager":"lazy"}" onerror="imgFail(this)">${narrHTML(sh.narr,r.n,itemHab(i))}`:""}<span aria-hidden="true">${r.e}</span></div>
+    <div class="tz-img${img?"":" noimg"}">${img?`<img src="${esc(bigImg(img))}" data-fb="${esc(img)}" alt="" loading="${lead?"eager":"lazy"}" onerror="imgFail(this)">${narrHTML(sh.narr,r.n,narrWhole(i))}`:""}<span aria-hidden="true">${r.e}</span></div>
     <div class="tz-b"><div class="tz-meta"><span class="tag">${esc(catName(raw.category||""))}</span><span>${fmtDate(i.createdAt||i.eventDate)}</span></div>
       <h3>${esc(i.headline)}</h3>${i.angle?`<p>${esc(i.angle)}</p>`:""}
       <div class="tz-f"><span>${r.e} ${esc(r.n)}</span><span class="go">${T("readFull")}</span></div></div>
@@ -3101,7 +3103,7 @@ function featherImg(img,w,h){const c=document.createElement("canvas");c.width=Ma
   for(const v of [0,1]){const g=v?x.createLinearGradient(0,0,0,c.height):x.createLinearGradient(0,0,c.width,0),e=(v?h<w:w<h)?.25:.14;g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(e,"#000");g.addColorStop(1-e,"#000");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,c.width,c.height)}return c}
 function proCircle(ctx,img,cx,cy,r,u){ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.closePath();ctx.clip();
   /* the whole creature, never cropped: a long or tall photo sits whole over the colour of its own surroundings (top and bottom edges), not a blur (Kamal, 8 Dec 2026) */
-  {const ar=(img.naturalWidth||img.width)/(img.naturalHeight||img.height);if(ar>1.15||ar<.87){const m=2*r*.9,w=ar>1?m:m*ar,h=ar>1?m/ar:m,ec=edgeCols(img);
+  {const ar=(img.naturalWidth||img.width)/(img.naturalHeight||img.height);if(stItem&&stItem.narrWhole&&(ar>1.15||ar<.87)){const m=2*r*.9,w=ar>1?m:m*ar,h=ar>1?m/ar:m,ec=edgeCols(img);
     const hk=stItem?itemHab(L(stItem)):"";
     if(HAB[hk]){const g=ctx.createLinearGradient(0,cy-r,0,cy+r);HAB[hk].forEach(([p,c])=>g.addColorStop(p,c));ctx.fillStyle=g;ctx.fillRect(cx-r,cy-r,2*r,2*r);const lg=ctx.createRadialGradient(cx,cy-r,0,cx,cy-r,r*1.1);lg.addColorStop(0,"rgba(255,255,255,.22)");lg.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=lg}
     else if(ec){const g=ar>1?ctx.createLinearGradient(0,cy-h/2,0,cy+h/2):ctx.createLinearGradient(cx-w/2,0,cx+w/2,0);g.addColorStop(0,ar>1?ec.top:ec.left);g.addColorStop(1,ar>1?ec.bot:ec.right);ctx.fillStyle=g}else ctx.fillStyle="#24302a";ctx.fillRect(cx-r,cy-r,2*r,2*r);
