@@ -1256,8 +1256,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796715976"</script>
-<script src="local.js?v=1796715976"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796716579"</script>
+<script src="local.js?v=1796716579"></script>
 <script>
 window.__m="start";const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
@@ -1573,7 +1573,7 @@ function richHTML(i,editable){
   return `${i.crisis?`<div class="crisis"><b${ce("crisis")}>${esc(i.crisis)}</b></div>`:""}
     <h2${ce("headline")}>${esc(i.headline)}</h2>
     ${i.angle?`<p class="angle"${ce("angle")}>${esc(i.angle)}</p>`:""}
-    ${pieceImg(i.imageUrl)?`<div class="att-wrap"><img class="att" onerror="imgFail(this)" src="${esc(bigImg(pieceImg(i.imageUrl)))}" data-fb="${esc(pieceImg(i.imageUrl))}" alt="">${narrHTML(i._narr,who(i).n)}</div>${i.imageCredit?`<div class="credit">📷 ${esc(enCr(i.imageCredit))}</div>`:""}`:""}
+    ${pieceImg(i.imageUrl)?`<div class="att-wrap"><img class="att" onerror="imgFail(this)" src="${esc(bigImg(pieceImg(i.imageUrl)))}" data-fb="${esc(pieceImg(i.imageUrl))}" alt="">${narrHTML(i._narr,who(i).n,itemHab(i))}</div>${i.imageCredit?`<div class="credit">📷 ${esc(enCr(i.imageCredit))}</div>`:""}`:""}
     ${(()=>{const r=who(i);return `<div class="speaker"><span class="sp-e">${r.e}</span><span><span class="sp-l">${T("speaker")}</span> <b>${esc(r.n)}</b>${r.b?` <span class="sp-b">· ${esc(r.b)}</span>`:""}</span></div>`})()}
     ${editable?`<p class="voice"${ce("dispatch")}>${esc(i.dispatch)}</p>`:`<div class="voice rt">${richText(i.dispatch)}</div>`}
     ${chain.length?`<div class="chain"><div class="lbl">${T("chain")}</div><ol>${chain.map(c=>`<li>${esc(c)}</li>`).join("")}</ol></div>`:""}
@@ -1739,14 +1739,30 @@ function narrFit(el){const r=(el.naturalWidth||1)/(el.naturalHeight||1),f=r>1.15
   let bg=el.previousElementSibling;if(!(bg&&bg.classList.contains("narr-bg")))bg=null;
   if(!f){if(bg)bg.remove();el.style.maskImage=el.style.webkitMaskImage="";return}
   if(!bg){bg=document.createElement("span");bg.className="narr-bg";bg.setAttribute("aria-hidden","true");el.before(bg)}
-  const k=45*(w?1/r:r),a=(50-k).toFixed(1),b=(50+k).toFixed(1),f1=(50-k+k*.42).toFixed(1),f2=(50+k-k*.42).toFixed(1),dir=w?"to bottom":"to right",other=w?"to right":"to bottom";
-  const m=`linear-gradient(${dir},transparent ${a}%,#000 ${f1}%,#000 ${f2}%,transparent ${b}%),linear-gradient(${other},transparent 4%,#000 12%,#000 88%,transparent 96%)`;el.style.maskImage=el.style.webkitMaskImage=m;
+  const k=45*(w?1/r:r),a=(50-k).toFixed(1),b=(50+k).toFixed(1),f1=(50-k+k*.5).toFixed(1),f2=(50+k-k*.5).toFixed(1),dir=w?"to bottom":"to right",other=w?"to right":"to bottom";
+  const m=`linear-gradient(${dir},transparent ${a}%,#000 ${f1}%,#000 ${f2}%,transparent ${b}%),linear-gradient(${other},transparent 4%,#000 16%,#000 84%,transparent 96%)`;el.style.maskImage=el.style.webkitMaskImage=m;
+  if(el.dataset.hab&&HAB[el.dataset.hab]){bg.style.background=habGrad(el.dataset.hab);return}
   narrBg(el.currentSrc||el.src).then(c=>{if(c)bg.style.background=w?`linear-gradient(to bottom,${c.top} ${a}%,${c.bot} ${b}%)`:`linear-gradient(to right,${c.left} ${a}%,${c.right} ${b}%)`})}
-function narrHTML(u,name){return u?`<img class="narr" onload="narrFit(this)" data-full="${esc(bigImg(u))}" src="${esc(bigImg(u).replace("/960px-","/330px-"))}" alt="${esc(name||"")}" title="${esc(name||"")}" loading="lazy" onerror="const o=wikiOrig(this.src);if(o&&!this.dataset.orig){this.dataset.orig=1;this.src=o}else this.remove()">`:""}
+/* the narrator's home, drawn inside the circle around a whole creature: sea, river, shore, forest, sky, desert, ice or grassland, from its name and habitat words (Kamal, 8 Dec 2026: "the fish lives in water, so the circle fills with something like its water") */
+const HAB={sea:[[0,"#4f9bb5"],[.45,"#1f6688"],[1,"#0b3552"]],river:[[0,"#8fb3a2"],[.45,"#4e7f6b"],[1,"#26463a"]],shore:[[0,"#9cc6d4"],[.5,"#5f9bb0"],[.56,"#d8c49a"],[1,"#a98d5e"]],
+  forest:[[0,"#8aa866"],[.5,"#4d7038"],[1,"#2b4123"]],sky:[[0,"#c4e0f0"],[.55,"#86b9da"],[1,"#5b93bf"]],desert:[[0,"#f0d7a8"],[.5,"#d3a76a"],[1,"#9e7342"]],
+  ice:[[0,"#f1f6f9"],[.5,"#c6dce8"],[1,"#93b6cb"]],grass:[[0,"#d8cf8c"],[.5,"#a6a456"],[1,"#5f6d34"]]};
+function habitatOf(t){t=String(t||"").toLowerCase();const h=(re)=>re.test(t);
+  if(h(/قطبي|بطريق|polar|penguin|arctic|antarctic|جليد|ice\b|walrus|فقمة|seal\b/))return "ice";
+  if(h(/ثعلب الماء|قضاعة|otter|نهر|river|جدول|creek|stream|بحيرة|lake|freshwater|عذب|darter|دارتر|تمساح|crocodile|frog|ضفدع|أهوار|marsh/))return "river";
+  if(h(/سمك|fish|قرش|shark|حوت|whale|دلفين|dolphin|أطوم|dugong|سلحف|turtle|مرجان|coral|محار|بحر|ocean|sea\b|marine|خليج|gulf|reef/))return "sea";
+  if(h(/غاق|cormorant|نورس|gull|بلشون|heron|flamingo|فلامنغو|سرطان|crab|شاطئ|beach|shore|coast|ساحل/))return "shore";
+  if(h(/طائر|طيور|نسر|عقاب|صقر|لقلق|خطاف|حمام|bird|eagle|falcon|stork|swallow|owl|بوم|crane|كركي|فراشة|butterfly|bee|نحل/))return "sky";
+  if(h(/جمل|ناقة|camel|ظبي|غزال|gazelle|مها|oryx|صحراء|desert|عقرب|scorpion|ضب/))return "desert";
+  if(h(/غوريلا|gorilla|قرد|monkey|ape|orangutan|نمر|tiger|leopard|فهد|فيل|elephant|غابة|forest|jungle|دب|bear|أيل|deer|panda|باندا|حطب/))return "forest";
+  if(h(/أسد|lion|زرافة|giraffe|حمار وحشي|zebra|savanna|سافانا|grass|حشائش|bison|بيسون|نو\b|wildebeest|رعي/))return "grass";return ""}
+function habGrad(k,dir){const st=HAB[k];return st?`radial-gradient(ellipse 80% 55% at 50% 0%,rgba(255,255,255,.22),transparent),linear-gradient(${dir||"to bottom"},${st.map(([p,c])=>c+" "+Math.round(p*100)+"%").join(",")})`:""}
+function itemHab(i){const r=who(i);return habitatOf([i.animal,r.n,r.b,i.animalHabitat].join(" "))}
+function narrHTML(u,name,hab){return u?`<img class="narr" ${hab?`data-hab="${hab}" `:""}onload="narrFit(this)" data-full="${esc(bigImg(u))}" src="${esc(bigImg(u).replace("/960px-","/330px-"))}" alt="${esc(name||"")}" title="${esc(name||"")}" loading="lazy" onerror="const o=wikiOrig(this.src);if(o&&!this.dataset.orig){this.dataset.orig=1;this.src=o}else this.remove()">`:""}
 function teaserHTML(raw,lead){
   const i=L(raw),r=who(i);const sh=shownImg(raw),img=sh.img;
   return `<article class="tz${lead?" lead":""}" style="--th:${THEMES[themeOf(raw)].ui}" data-open="${esc(raw.id)}" tabindex="0" role="link" aria-label="${esc(i.headline)}"><a class="tz-link" href="${esc(pieceHref(raw.id))}" tabindex="-1" aria-hidden="true"><span class="tz-lt">${esc(i.headline)}</span></a>
-    <div class="tz-img${img?"":" noimg"}">${img?`<img src="${esc(bigImg(img))}" data-fb="${esc(img)}" alt="" loading="${lead?"eager":"lazy"}" onerror="imgFail(this)">${narrHTML(sh.narr,r.n)}`:""}<span aria-hidden="true">${r.e}</span></div>
+    <div class="tz-img${img?"":" noimg"}">${img?`<img src="${esc(bigImg(img))}" data-fb="${esc(img)}" alt="" loading="${lead?"eager":"lazy"}" onerror="imgFail(this)">${narrHTML(sh.narr,r.n,itemHab(i))}`:""}<span aria-hidden="true">${r.e}</span></div>
     <div class="tz-b"><div class="tz-meta"><span class="tag">${esc(catName(raw.category||""))}</span><span>${fmtDate(i.createdAt||i.eventDate)}</span></div>
       <h3>${esc(i.headline)}</h3>${i.angle?`<p>${esc(i.angle)}</p>`:""}
       <div class="tz-f"><span>${r.e} ${esc(r.n)}</span><span class="go">${T("readFull")}</span></div></div>
@@ -1846,7 +1862,7 @@ function renderFeed(force){
 }
 /* the home page (4 Dec 2026, Kamal: "not an archive"): latest testimonies, then the Middle East, nature heals, the studio and earlier testimonies.
    No piece shows twice; an empty section is not shown; the sections are links (good for readers and for Google) */
-function homeMedia(){let pool=[];try{pool=media||[]}catch(e){return []}const want=isEn()?"en":"ar";let l=pool.filter(m=>(m.lang||"ar")===want);if(!l.length)l=pool;
+window.__m=4;function homeMedia(){let pool=[];try{pool=media||[]}catch(e){return []}const want=isEn()?"en":"ar";let l=pool.filter(m=>(m.lang||"ar")===want);if(!l.length)l=pool;
   /* light previews only, never the full files, so the home page stays fast on phones */
   const th=f=>{if(!f)return "";const m=/\/media\/([^/?#]+)\.(png|jpe?g|webp)$/i.exec(mSrc(f));return m&&THUMBS.has(m[1]+"."+m[2])?mView(f):""};
   const all=l.map(m=>{const fs=Array.isArray(m.files)?m.files:[];const src=th(fs.find(f=>!String(f.mime||"").startsWith("video/")))||th(m.poster);return src?{m,src}:null}).filter(Boolean);
@@ -1867,7 +1883,7 @@ function homeHTML(list){
 const PIECE_URLS=!!window.SHUHUD_READER&&!!window.SHUHUD_STANDALONE&&!!history.pushState;
 /* the standalone newsroom (newsroom.html) keeps the open piece as ?p=<id>, so a reload stays on it */
 const NR_URLS=!window.SHUHUD_READER&&!!window.SHUHUD_STANDALONE&&!!history.pushState;window.NR_URLS_ON=NR_URLS;
-window.__m=4;function nrHref(id){const u=new URL(location.href);if(id)u.searchParams.set("p",id);else u.searchParams.delete("p");return u.pathname+u.search+u.hash}
+function nrHref(id){const u=new URL(location.href);if(id)u.searchParams.set("p",id);else u.searchParams.delete("p");return u.pathname+u.search+u.hash}
 function setPieceUrl(id,replace){if(NR_URLS){const w=nrHref(id);if(w!==location.pathname+location.search+location.hash)history[replace?"replaceState":"pushState"]({p:id||null},"",w);return}if(!PIECE_URLS)return;const want=id?pieceUrl(id).replace("https://alshuhud.org",""):"/";if(location.pathname!==want)history[replace?"replaceState":"pushState"]({p:id||null},"",want)}
 function idFromPath(){const m=location.pathname.match(/^\/p\/([^\/]+?)(?:\.html)?$/);if(!m)return null;const x=decodeURIComponent(m[1]);for(const k in SHORTID)if(SHORTID[k]===x)return k;return x}
 /* a piece page sends people here as /?p=<id>: open that piece and show its short address */
@@ -1997,7 +2013,7 @@ function pickList(){const cut=Date.now()-48*36e5,trusted=new Set([...RADAR_SRC.a
     .map(x=>({x,s:(x.good?3:0)+(trusted.has(x.source)?2:0)+[0,3,4][pkMena(x)]+(Date.parse(x.at)/36e5/48)})).sort((a,b)=>b.s-a.s).map(o=>o.x);
   const seenCat={},out=[];for(const x of cand){const c=x.category;if((seenCat[c]||0)>=1+Math.floor(out.length/12))continue;seenCat[c]=(seenCat[c]||0)+1;out.push(x)}
   return out}
-function renderPicks(){const box=document.getElementById("picks");if(!box)return;if(!window.SHUHUD_STANDALONE||READER){box.hidden=true;return}
+window.__m=5;function renderPicks(){const box=document.getElementById("picks");if(!box)return;if(!window.SHUHUD_STANDALONE||READER){box.hidden=true;return}
   const all=pickList(),list=all.slice(pkPage*8,pkPage*8+8),pend=reqList.filter(r=>!pkDone(r.trackId||r.id)),ready=pend.filter(r=>!r.hold),held=pend.filter(r=>r.hold);
   const li=x=>`<li><input type="checkbox" id="pk-${esc(x.id)}" data-pk="${esc(x.id)}"${pkSel.has(x.id)?" checked":""}><label for="pk-${esc(x.id)}"><span class="pk-t">${esc(pkText(x))}</span><span class="pk-m"><span class="pk-tag">${esc(catName(x.category))}</span>${x.good?"🌱":""}<b>${esc(x.source)}</b>·<time>${agoTxt(x.at)}</time>·<a href="${esc(x.url)}" target="_blank" rel="noopener">↗</a></span></label></li>`;
   /* 23 Nov 2026 (Kamal): no automatic «مقترحات اليوم»; only the stories he sent from the radar or the tracker, waiting to be written */
@@ -2035,7 +2051,7 @@ const saveNarr=()=>{try{localStorage.setItem("shuhud-voice",JSON.stringify({gend
 const MALE=/maged|majed|tarik|naayf|hamed|shakir|fahed|omar|bassel|moaz|rami|taim|saleh|hamdan|jamal|ali\b|hamza|daniel|alex\b|tom\b|aaron|arthur|guy\b|ryan|christopher|eric|davis|andrew|brian|fred|oliver|george|male/i;
 const FEMALE=/laila|layla|mariam|maryam|hoda|salma|zariyah|amany|amina|fatima|sana|rana|iman|noura|mouna|hala|sara\b|aysha|samantha|karen|serena|ava\b|jenny|aria\b|sonia|libby|moira|emma|susan|victoria|female/i;
 let voicesCache=[];
-window.__m=5;function loadVoices(){voicesCache=speechSynthesis.getVoices();return voicesCache}
+function loadVoices(){voicesCache=speechSynthesis.getVoices();return voicesCache}
 if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
 function voiceGender(v){return MALE.test(v.name)?"m":FEMALE.test(v.name)?"f":"?"}
 function voiceScore(v,lang){let s=0;const n=v.name;
@@ -2148,7 +2164,7 @@ async function translateItem(raw){
 }
 
 /* ---------- roster ---------- */
-function renderRoster(){
+window.__m=6;function renderRoster(){
   const counts={};items.forEach(i=>counts[i.animal]=(counts[i.animal]||0)+1);
   const rg=k=>isEn()?REGIONS.find(x=>x.k===k).en:REGIONS.find(x=>x.k===k).ar;
   $("#roster").innerHTML=REGIONS.map(R=>{const list=Object.entries(ROSTER).filter(([k,r])=>r.r===R.k);return `<h3 class="region">${esc(rg(R.k))}</h3><div class="roster-grid">${list.map(([k,r])=>`<button type="button" class="rc" data-rk="${k}"><div class="ava">${r.e}</div><div><b>${esc(rName(k))}</b><small>${esc(rBio(k))}</small><div class="cnt">${counts[k]?T("stories")(counts[k])+" · "+T("readThem"):READER?"":T("writeAs")}</div></div></button>`).join("")}</div>`}).join("");
@@ -2188,7 +2204,7 @@ async function addFiles(list){
     if(a.kind==="doc"){a.status="reading";renderFiles();try{a.text=await extractText(f);a.status=a.text?"ok":"unsupported"}catch(e){a.status="fail"}renderFiles()}
   }
 }
-window.__m=6;function fileStatus(a){return a.status==="reading"?T("reading"):a.status==="ok"?T("readOk")(a.text.length):a.status==="unsupported"?T("readUnsupported"):a.status==="fail"?T("readFail"):""}
+function fileStatus(a){return a.status==="reading"?T("reading"):a.status==="ok"?T("readOk")(a.text.length):a.status==="unsupported"?T("readUnsupported"):a.status==="fail"?T("readFail"):""}
 function renderFiles(){
   $("#files").innerHTML=att.map(a=>`<div class="file">${a.kind==="image"?`<img src="${a.url}" alt="">`:`<div class="ic">${a.kind==="audio"?"🎙":"📄"}</div>`}
     <div class="meta"><div>${esc(a.file.name)}</div><small>${a.kind==="image"?T("imgSeen"):a.kind==="audio"?T("audNote"):esc(fileStatus(a))}</small>
@@ -3082,11 +3098,13 @@ function proPhoto(ctx,W,H,img,key,pp,alpha=1,strength=1){ctx.save();ctx.globalAl
   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore()}
 /* a photo whose edges fade out, to sit on the colour of its own surroundings without a visible rectangle (Kamal, 8 Dec 2026) */
 function featherImg(img,w,h){const c=document.createElement("canvas");c.width=Math.max(1,w);c.height=Math.max(1,h);const x=c.getContext("2d");x.drawImage(img,0,0,c.width,c.height);x.globalCompositeOperation="destination-in";
-  for(const v of [0,1]){const g=v?x.createLinearGradient(0,0,0,c.height):x.createLinearGradient(0,0,c.width,0),e=(v?h<w:w<h)?.21:.08;g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(e,"#000");g.addColorStop(1-e,"#000");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,c.width,c.height)}return c}
+  for(const v of [0,1]){const g=v?x.createLinearGradient(0,0,0,c.height):x.createLinearGradient(0,0,c.width,0),e=(v?h<w:w<h)?.25:.14;g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(e,"#000");g.addColorStop(1-e,"#000");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,c.width,c.height)}return c}
 function proCircle(ctx,img,cx,cy,r,u){ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.closePath();ctx.clip();
   /* the whole creature, never cropped: a long or tall photo sits whole over the colour of its own surroundings (top and bottom edges), not a blur (Kamal, 8 Dec 2026) */
   {const ar=(img.naturalWidth||img.width)/(img.naturalHeight||img.height);if(ar>1.15||ar<.87){const m=2*r*.9,w=ar>1?m:m*ar,h=ar>1?m/ar:m,ec=edgeCols(img);
-    if(ec){const g=ar>1?ctx.createLinearGradient(0,cy-h/2,0,cy+h/2):ctx.createLinearGradient(cx-w/2,0,cx+w/2,0);g.addColorStop(0,ar>1?ec.top:ec.left);g.addColorStop(1,ar>1?ec.bot:ec.right);ctx.fillStyle=g}else ctx.fillStyle="#24302a";ctx.fillRect(cx-r,cy-r,2*r,2*r);
+    const hk=stItem?itemHab(L(stItem)):"";
+    if(HAB[hk]){const g=ctx.createLinearGradient(0,cy-r,0,cy+r);HAB[hk].forEach(([p,c])=>g.addColorStop(p,c));ctx.fillStyle=g;ctx.fillRect(cx-r,cy-r,2*r,2*r);const lg=ctx.createRadialGradient(cx,cy-r,0,cx,cy-r,r*1.1);lg.addColorStop(0,"rgba(255,255,255,.22)");lg.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=lg}
+    else if(ec){const g=ar>1?ctx.createLinearGradient(0,cy-h/2,0,cy+h/2):ctx.createLinearGradient(cx-w/2,0,cx+w/2,0);g.addColorStop(0,ar>1?ec.top:ec.left);g.addColorStop(1,ar>1?ec.bot:ec.right);ctx.fillStyle=g}else ctx.fillStyle="#24302a";ctx.fillRect(cx-r,cy-r,2*r,2*r);
     ctx.drawImage(featherImg(img,Math.round(w),Math.round(h)),cx-w/2,cy-h/2,w,h)}else drawCoverImg(ctx,img,cx-r,cy-r,2*r,2*r)}ctx.restore();
   ctx.lineWidth=4*u;ctx.strokeStyle="#F4EFE2";ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke()}
 /* the narrator's signature: small photo (or nothing) + «شهادة: …» */
