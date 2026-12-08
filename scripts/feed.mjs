@@ -72,7 +72,11 @@ export const quakeMag = (t) => { const m = String(t).match(/(?:\bM|magnitude(?: 
 export const quakeOK = (t) => !QUAKE.test(t) || quakeMag(t) >= 6.5 || QUAKE_ENV.test(t);
 /* 6 Dec 2026 (Kamal's report): armed attacks matched "mining", the Pope's reaction to Gaza floods, and the race for UN Secretary-General are not environment news */
 const OFFTOPIC4 = /car bomb\w*|suicide (?:bomb|attack)\w*|gunmen|مفخخة|انتحاري|مسلحون|هجوم مسلح|\bPope\b|\bpape\b|البابا|بابا الفاتيكان|الفاتيكان|Vatican|secr[ée]taire g[ée]n[ée]rale? de l.ONU|secretary-general (?:race|post|bid|candidate|selection)|منصب الأمين العام/i;
-export const keepGeneral = (title) => (KW.test(title) || WILD.test(title) || isGood(title)) && !OFFTOPIC.test(title) && !OFFTOPIC_CS.test(title) && !OFFTOPIC2.test(title) && !OFFTOPIC3.test(title) && !OFFTOPIC4.test(title) && quakeOK(title) && !(MARKET.test(title) && !STRONG.test(title));
+// 8 Dec 2026 (Kamal): war/politics headlines that matched by accident ("Operation Whale", "permissive environment", "bears responsibility", "troops", "airstrikes").
+const OFFTOPIC5 = /battlegroup|\btroops\b|airstrikes?|غارات|(?:permissive|business|security|political|operating|learning|work(?:ing)?|investment|regulatory|economic|media|online|digital|geopolitical|strategic) environment/i;
+const BEARVERB = /\bbears?\s+(?:the|a|an|no|little|responsibility|witness|fruit|resemblance|brunt|down|out|in mind)\b/i;
+const offExtra = (t) => OFFTOPIC5.test(t) || (BEARVERB.test(t) && !KW.test(t.replace(BEARVERB, "")));
+export const keepGeneral = (title) => (KW.test(title) || WILD.test(title) || isGood(title)) && !offExtra(title) && !OFFTOPIC.test(title) && !OFFTOPIC_CS.test(title) && !OFFTOPIC2.test(title) && !OFFTOPIC3.test(title) && !OFFTOPIC4.test(title) && quakeOK(title) && !(MARKET.test(title) && !STRONG.test(title));
 // trusted monitors pass as they are, except small earthquakes (USGS lists every M4+)
 export const keepTrusted = (title, source) => source === "USGS" ? quakeMag(title) >= 6.5 || QUAKE_ENV.test(title) : quakeOK(title);
 
