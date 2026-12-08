@@ -1,0 +1,32 @@
+name: Photo copies
+# Free GitHub job (no Claude): keeps copies of the Wikimedia photos the studio draws, at img/m/, so exports never lose their photos.
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/pieces.json
+      - data/pieces-gh.json
+      - data/species.json
+      - data/wiki-img.json
+      - scripts/imgmirror.py
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: data-writes
+  cancel-in-progress: false
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow
+      - run: python3 scripts/imgmirror.py
+      - name: Commit if changed
+        run: |
+          git config user.name "shuhud-bot"
+          git config user.email "shuhud-bot@users.noreply.github.com"
+          git add -A img/m
+          git diff --cached --quiet && exit 0
+          git commit -m "Photo copies: update"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done

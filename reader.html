@@ -886,8 +886,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
 <button type="button" class="narr-stop" id="narr-stop" hidden>■ <span data-i18n="nStopAll">إيقاف القراءة</span></button>
 
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796736883"</script>
-<script src="local.js?v=1796736883"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796738075"</script>
+<script src="local.js?v=1796738075"></script>
 <script>
 window.__m="start";const __nil=new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>"":k==="then"?undefined:k==="length"?0:(k==="hidden"||k==="disabled")?true:["value","textContent","innerHTML","innerText","src","href","className"].includes(k)?"":["files","options","children"].includes(k)?[]:__nil,set:()=>true,apply:()=>__nil});
 const __CUT=new Set(["az-key", "az-note", "az-region", "az-save", "b-clip", "b-copy", "b-open", "b-paste", "b-use", "d-adv", "d-angle", "d-az-box", "d-bridge", "d-bridge-box", "d-file", "d-go", "d-key-box", "d-len", "d-manual", "d-manual-box", "d-narr", "d-note", "d-out", "d-src", "d-text", "d-tone", "d-url", "drop", "files", "gh-box", "gh-link", "gh-save", "gh-tok", "gh-unlink", "k-key", "k-save", "m-angle", "m-caption", "m-cat", "m-crisis", "m-dispatch", "m-emoji", "m-fact", "m-figures", "m-files", "m-hab", "m-headline", "m-impacts", "m-name", "m-place", "m-preview", "m-question", "m-save", "m-title", "m-type", "media-add", "media-add-btn", "p-add-btn", "p-form", "p-logo", "p-name", "p-name-en", "p-save", "p-type", "p-url", "photo-in", "picks", "run-live", "run-pick", "run-track", "s-add-btn", "s-form", "s-plat", "s-save", "s-url", "scene-in", "st-actions", "st-amb", "st-amb-w", "st-audio-w", "st-body", "st-cap", "st-close", "st-dur", "st-dur-w", "st-mlist", "st-motion", "st-motion-w", "st-mpop", "st-mprev", "st-music", "st-note", "st-photo", "st-res", "st-res-w", "st-size", "st-size-w", "st-style", "st-style-w", "st-theme", "st-theme-w", "st-title", "st-tone", "st-tone-w", "studio", "tr-all", "tr-order", "tr-status", "track", "v-desk", "v-guide", "v-track"]);
@@ -2951,7 +2951,15 @@ function playVideo(cv,i,W,H,{record,music,amb,target,onProgress}){
 /* ---------- species photo ---------- */
 let stPhoto=null,stPhotoLocal=false;
 const IMG_DEAD=new Set();/* hosts that timed out once this visit: later photos from them are skipped at once */
-function loadImg(src){const ext=/^https?:\/\//.test(src)&&!String(src).startsWith(location.origin);
+/* 8 Dec 2026 (Kamal: covers exported with no photo when Wikimedia refused his browser): on alshuhud.org a Wikimedia photo is first
+   taken from the site's own copy, img/m/<file name>.jpg, which the free "Photo copies" GitHub job keeps (scripts/imgmirror.py);
+   a photo not copied yet falls back to Wikimedia as before. The Claude copy cannot reach either. */
+function mirKey(src){const m=/^https:\/\/upload\.wikimedia\.org\/wikipedia\/[^/]+\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/.exec(String(src||""));if(!m)return "";let n;try{n=decodeURIComponent(m[1])}catch(e){n=m[1]}
+  return n.replace(/[^A-Za-z0-9._-]/gu,"_").slice(0,150)+".jpg"}
+function loadImg(src){const k=window.SHUHUD_STANDALONE?mirKey(src):"";
+  if(!k)return loadImg0(src);
+  return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src="/img/m/"+k}).catch(()=>loadImg0(src))}
+function loadImg0(src){const ext=/^https?:\/\//.test(src)&&!String(src).startsWith(location.origin);
   /* 6 Dec 2026: a load that never answers (blocked network) used to leave the studio on «نرسم…» forever: give up after 20 s and draw without the photo (one slow host is then skipped for the rest of the visit) */
   const host=u=>{try{return new URL(u,location.href).host}catch(e){return""}};
   const tmo=(p,u,ms=20000)=>{const h=host(u);if(h&&IMG_DEAD.has(h))return Promise.reject(new Error("img host unreachable"));
@@ -3021,7 +3029,7 @@ function phxOpen(id,done){const raw=(items.find(x=>x.id===id))||(stItem&&stItem.
   let el=document.getElementById("phx");if(!el){el=document.createElement("div");el.id="phx";el.className="inst-sheet";document.body.appendChild(el);
     el.addEventListener("click",e=>{if(e.target===el||e.target.closest(".phx-x"))phxClose()})}
   el.hidden=false;phxRender()}
-function phxClose(){const el=document.getElementById("phx");if(el)el.hidden=true;if(PHX&&PHX.prev)URL.revokeObjectURL(PHX.prev);PHX=null}
+window.__m=12;function phxClose(){const el=document.getElementById("phx");if(el)el.hidden=true;if(PHX&&PHX.prev)URL.revokeObjectURL(PHX.prev);PHX=null}
 function phxState(){const s=PHX;const ck=s.own?{s:"own"}:ckSrc(s.src);s.srcName=ck.s==="ok"?ck.name:(ck.s==="warn"?ck.name:"");return ck}
 function phxRender(){const s=PHX,el=document.getElementById("phx");if(!s||!el)return;const ck=phxState();
   const pv=s.prev||s.img||s.cur;
@@ -3087,7 +3095,7 @@ $("#photo-in").onchange=async e=>{const f=e.target.files[0];e.target.value="";if
 /* 8 Dec 2026 (Kamal: a Substack cover came out with no photos): the Claude copy may not load any picture from another site
    (Claude's own rule for artifact pages, no setting changes it), so the event photo and the narrator stay empty there.
    Say so plainly and point to the website newsroom, where the same studio loads them. */
-window.__m=12;function stBlockedNote(raw){if(window.SHUHUD_STANDALONE||raw.id==="draft")return "";let nw=false;try{const n=narrImg(raw);nw=!!(n&&n.img&&!/^(\/|data:|blob:)/.test(n.img))}catch(_){}
+function stBlockedNote(raw){if(window.SHUHUD_STANDALONE||raw.id==="draft")return "";let nw=false;try{const n=narrImg(raw);nw=!!(n&&n.img&&!/^(\/|data:|blob:)/.test(n.img))}catch(_){}
   const ph=raw.imageUrl&&!raw._noPhoto&&!stPhoto&&!/^(\/_blob|data:|blob:)/.test(raw.imageUrl);if(!ph&&!(nw&&!stNarr))return "";
   const u="https://alshuhud.org/newsroom.html?p="+encodeURIComponent(raw.id)+(isEn()?"&lang=en":"");
   return `<span class="note" style="color:#f0b35a">${isEn()?"⚠️ Claude blocks pictures from other sites here, so this piece's photo and narrator can't appear. Export it from the website studio, where they show:":"⚠️ نسخة Claude تمنع الصور القادمة من مواقع أخرى، فلا تظهر صورة الحدث ولا صورة الراوي هنا. صدّرها من استوديو الموقع، والصور تظهر فيه:"} <a href="${u}" target="_blank" rel="noopener">${isEn()?"open in the website newsroom":"افتحها في غرفة تحرير الموقع"} ↗</a></span>`}
@@ -3173,7 +3181,7 @@ const PCT=k=>(isEn()?{ig:"Instagram · 4:5 Arabic",li:"LinkedIn & Substack Notes
 function pcItem(lg){return lg==="en"&&stItem.en?{...stItem,...stItem.en}:stItem}
 function pcDef(lg){const i=pcItem(lg),en=lg==="en",nm=String(i.animalName||"").trim().replace(/(\w)'(\w)/g,"$1’$2"),cr=String(i.crisis||"").trim();
   return {lg,src:stNarr?"narr":"piece",pos:50,kick:cr.length<=46?cr:"",title:String(i.headline||"").trim(),who:nm?(en?`Witness: ${nm}`:`شهادة: ${nm}`):"",where:String(i.place||i.animalHabitat||"").trim(),credit:null}}
-function pcState(p){if(!PC||PC.id!==stItem.id)PC={id:stItem.id,p:(PC&&PC.p)||"ig",s:{}};let s=PC.s[p];
+window.__m=13;function pcState(p){if(!PC||PC.id!==stItem.id)PC={id:stItem.id,p:(PC&&PC.p)||"ig",s:{}};let s=PC.s[p];
   const lg=PCP[p].lg||(s&&s.lg)||(isEn()&&stItem.en?"en":"ar");if(!s||s.lg!==lg)s=PC.s[p]=pcDef(lg);if(!stNarr&&s.src==="narr"&&stPhoto)s.src="piece";return s}
 /* the English page shows the Latin parts of an Arabic-only credit (author, licence, source) and «Archive photo» (6 Dec 2026) */
 function enCr(c){c=String(c||"");if(!isEn()||!/[\u0600-\u06FF]/.test(c))return c;const arch=/أرشيفية/.test(c);c=c.replace(/تصوير:\s*/g,"Photo: ").replace(/،/g,",").split("·").map(x=>x.trim()).filter(x=>x&&!/[\u0600-\u06FF]/.test(x)).join(" · ");return arch?(c?c+" · ":"")+"Archive photo":c}
@@ -3256,7 +3264,7 @@ function ssCover(ctx,i,W,H,z=1){const u=H/1080,en=CL==="en",rtl=!en,pad=76*u,acc
   ctx.restore()}
 /* clean Substack issue cover (4 Dec 2026, Kamal: Substack cropped the words off the sides): the photo fills the frame, no title (Substack prints it),
    and only a small brand mark and the credit, centred, inside the part that survives Substack's 3:2 and square crops */
-window.__m=13;function pcClean(W,H,res,s){const[cv,ctx]=pcCanvas(W,H,res),keep=CL;CL=s.lg;try{const u=W/1600,img=pcImg(s);
+function pcClean(W,H,res,s){const[cv,ctx]=pcCanvas(W,H,res),keep=CL;CL=s.lg;try{const u=W/1600,img=pcImg(s);
   if(img)pcCrop(ctx,img,W,H,s.pos);else{ctx.fillStyle="#121a16";ctx.fillRect(0,0,W,H)}
   const g=ctx.createLinearGradient(0,H*.72,0,H);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.62)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   const ls=40*u;ctx.font=`700 ${34*u}px "Aref Ruqaa", "Amiri", serif`;ctx.direction="rtl";const lw=ctx.measureText("شهود").width,gap=12*u,tot=ls+gap+lw,x0=W/2-tot/2,by=H-78*u;
@@ -3363,7 +3371,7 @@ function capTexts(raw,lg){const en=lg==="en"&&raw.en,i=en?{...raw,...raw.en}:raw
   const waT=[`*${head}*`,"",ang,"",en?`🐾 Full testimony: ${link}`:`🐾 الشهادة كاملة: ${link}`].join("\n");
   const tgT=[`**${head}**`,"",ang,...(fl?["",fl]:[]),...(nar?["",en?`🐾 Told by: ${nar}`:`🐾 يرويها: ${nar}`]:[]),"",en?`📖 Full testimony, with its sources: ${link}`:`📖 الشهادة كاملة بمصادرها: ${link}`].join("\n");
   return {short:shortT,long:L2.join("\n"),wa:waT,tg:tgT,link,ytTitle:ytT,ytDesc:L3.join("\n"),ssTitle:ssT,ssSub:ssS,ssBody:L4.join("\n")}}
-function renderCap(){const box=document.getElementById("st-cap");if(!box)return;if(!stItem||stItem.id==="draft"){box.innerHTML="";return}
+window.__m=14;function renderCap(){const box=document.getElementById("st-cap");if(!box)return;if(!stItem||stItem.id==="draft"){box.innerHTML="";return}
   const lg=capLang||(isEn()&&stItem.en?"en":"ar"),t=capTexts(stItem,lg),en=isEn();
   box.innerHTML=`<div class="cap-box"><div class="cap-h"><b>${T("capH")}</b><span class="cap-lg"><button type="button" class="chip" data-caplg="ar" aria-pressed="${lg==="ar"}">عربي</button>${stItem.en?`<button type="button" class="chip" data-caplg="en" aria-pressed="${lg==="en"}">English</button>`:""}</span></div>
     <div class="cap-row"><div class="cap-l">${T("capShort")} <span class="cap-n">${t.short.length-t.link.length+23}/280</span></div><textarea readonly dir="${lg==="en"?"ltr":"rtl"}" rows="5">${esc(t.short)}</textarea><button type="button" class="btn" data-capcp="short">${T("capCopy")}</button></div>
@@ -3440,7 +3448,7 @@ async function renderStudio(){
   body.innerHTML=`<div class="thinking"><span class="walker">🐾</span>${T("drawing")}</div>`;act.innerHTML="";note.textContent=downloads?"":T("noSave");
   await fontsReady();
   if(!stPhoto&&stItem.imageUrl&&!stItem._noPhoto)stPhoto=await loadImg(stItem.imageUrl).catch(()=>null);
-  {stNarr=null;try{const n=narrImg(stItem);stItem.__narrCredit=n.credit||"";if(n.img&&(!stItem.imageUrl||pieceImg(stItem.imageUrl)!==n.img))stNarr=await loadImg(String(n.img).replace(/^(https:\/\/upload\.wikimedia\.org\/.+\/thumb\/.+\/)\d+px-([^\/]+)$/,"$11280px-$2")).catch(()=>loadImg(bigImg(n.img))).catch(()=>loadImg(n.img).catch(()=>null))}catch(e){stNarr=null}}
+  {stNarr=null;try{const n=narrImg(stItem);stItem.__narrCredit=n.credit||"";if(n.img&&(!stItem.imageUrl||pieceImg(stItem.imageUrl)!==n.img))stNarr=await loadImg(bigImg(n.img)).catch(()=>loadImg(n.img).catch(()=>null))}catch(e){stNarr=null}}
   renderPhotoBar();await loadSceneImgs();try{ssCapPaint()}catch(_){}
   const i=L(stItem),tag=isEn()&&stItem.en?"-en":"";
   if(stMode==="cards"){
@@ -3572,7 +3580,7 @@ const CX=k=>CLX[isEn()?"en":"ar"][k],CXc=k=>CLX[CL==="en"?"en":"ar"][k];
 const clipLen=s=>Math.max(0,s.b-s.a);
 const clipTotal=()=>CLIP.shots.reduce((t,s)=>t+clipLen(s),0);
 const clipOff=k=>CLIP.shots.slice(0,k).reduce((t,s)=>t+clipLen(s),0);
-window.__m=14;function clipAt(T){const sh=CLIP.shots;let o=0;for(let k=0;k<sh.length;k++){const l=clipLen(sh[k]);if(T<o+l||k===sh.length-1)return{k,lt:Math.max(0,Math.min(l,T-o))};o+=l}return{k:0,lt:0}}
+window.__m=15;function clipAt(T){const sh=CLIP.shots;let o=0;for(let k=0;k<sh.length;k++){const l=clipLen(sh[k]);if(T<o+l||k===sh.length-1)return{k,lt:Math.max(0,Math.min(l,T-o))};o+=l}return{k:0,lt:0}}
 /* the short fade (dip through black) near each join between shots */
 function clipDip(T){if(!CLIP.xf||CLIP.shots.length<2)return 0;const d=.3;let o=0,m=1e9;for(let k=0;k<CLIP.shots.length-1;k++){o+=clipLen(CLIP.shots[k]);m=Math.min(m,Math.abs(T-o))}return m<d?1-m/d:0}
 /* the texts, from the piece itself; times scale down for short videos */
@@ -3723,7 +3731,7 @@ function clipPlay(fromStart){if(CLIP.playing){clipPause();return}const sh=CLIP.s
         const ol=()=>{if(!CLIP.playing||!cv.isConnected)return;const q=(performance.now()-t0)/1000;setCanvasLang(stItem,W);clipOutro(cv.getContext("2d"),W,H,Math.min(1,q/.6));if(q<3)requestAnimationFrame(ol);else clipStopEnd()};ol()}
       else clipStopEnd();return}
     const T=clipOff(k)+Math.max(0,v.currentTime-s.a);clipPaint(T,k);clipTimeUI(T);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
-window.__m=15;function clipStopEnd(){clipPause();const s=clipSel();if(s){s.vid.currentTime=s.a}}
+window.__m=16;function clipStopEnd(){clipPause();const s=clipSel();if(s){s.vid.currentTime=s.a}}
 
 /* ---------- export: every video frame is drawn and encoded as it plays (WebCodecs H.264), the sound is mixed offline ---------- */
 const clipSeek=(v,t)=>new Promise(r=>{let ok=false;const f=()=>{if(!ok){ok=true;r()}};v.addEventListener("seeked",f,{once:true});setTimeout(f,4000);v.currentTime=t});
@@ -3937,7 +3945,7 @@ $("#st-size").onchange=renderStudio;$("#st-res").onchange=renderStudio;
 /* hover to hear (1 Dec 2026, Kamal): a list of the tracks; resting the pointer on one plays a few seconds of it, a click chooses it.
    The list is opened by a click, which lets the browser start sound. On touch screens ▶ plays and the name chooses */
 let MP={ac:null,stop:null,row:null,tm:0};
-window.__m=16;function mpStop(){clearTimeout(MP.tm);if(MP.stop){try{MP.stop()}catch(e){}MP.stop=null;/* each preview gets its own audio context, closed after its fade, so nothing piles up */const old=MP.ac;MP.ac=null;if(old&&old.close)setTimeout(()=>{try{old.close()}catch(e){}},500)}if(MP.row){MP.row.classList.remove("on");MP.row=null}}
+window.__m=17;function mpStop(){clearTimeout(MP.tm);if(MP.stop){try{MP.stop()}catch(e){}MP.stop=null;/* each preview gets its own audio context, closed after its fade, so nothing piles up */const old=MP.ac;MP.ac=null;if(old&&old.close)setTimeout(()=>{try{old.close()}catch(e){}},500)}if(MP.row){MP.row.classList.remove("on");MP.row=null}}
 function mpPlay(row){if(MP.row===row)return;mpStop();const k=row.dataset.k,name=k==="auto"?autoTrack(stItem):k;if(name==="none")return;
   try{if(MP.ac&&MP.ac.close)try{MP.ac.close()}catch(e){}MP.ac=new (window.AudioContext||window.webkitAudioContext)();MP.ac.resume&&MP.ac.resume();MP.stop=startMusic(MP.ac,[MP.ac.destination],name,9,"none");MP.row=row;row.classList.add("on");MP.tm=setTimeout(mpStop,9200)}catch(e){}}
 function mpClose(){mpStop();$("#st-mpop").hidden=true}
@@ -4093,7 +4101,7 @@ const spKey0=i=>{const n=String(i.animalName||"").trim();
 const spDocId=k=>k.startsWith("n:")?"c_"+spHash(k):k;
 let SPI=null,SPI_SRC=null;
 const spItems=k=>{if(SPI_SRC!==items||!SPI){SPI_SRC=items;SPI=new Map();for(const i of items){const kk=spKey(i);if(!SPI.has(kk))SPI.set(kk,[]);SPI.get(kk).push(i)}}return (SPI.get(k)||[]).slice()};
-window.__m=17;function spInfo(k){
+window.__m=18;function spInfo(k){
   let b;
   if(ROSTER[k]){const x=SPX[k]||[];b={e:ROSTER[k].e,name:rName(k),bio:rBio(k),sci:x[0],st:x[1],roster:true,r:ROSTER[k].r}}
   else if(EXTRA[k]){const x=EXTRA[k];b={e:x[0],name:isEn()?x[2]:x[1],bio:isEn()?x[4]:x[3],sci:x[5],st:x[6],r:x[7],threat:isEn()?x[9]:x[8]}}
@@ -4246,7 +4254,7 @@ function extMassHTML(x0){const x=extGet(x0);if(extEditId===x.id&&canEditCards())
     ${(y.gone||[]).length?`<div class="rs-lbl">${T("exGone")}</div><div class="rs-chips">${y.gone.map(n=>`<span>${esc(n)}</span>`).join("")}</div>`:""}
     ${y.survived?`<p class="ex-surv">🌱 ${esc(y.survived)}</p>`:""}${y.more?`<div class="voice rt">${richText(y.more)}</div>`:""}
     <div class="ex-ft">${extSrc(x)}${extEdBtn(x)}</div></div></li>`}
-window.__m=18;function extHumanHTML(x0){const x=extGet(x0);if(extEditId===x.id&&canEditCards())return `<article class="ex-h" id="ex-${x.id}">${extEditHTML(x)}</article>`;
+window.__m=19;function extHumanHTML(x0){const x=extGet(x0);if(extEditId===x.id&&canEditCards())return `<article class="ex-h" id="ex-${x.id}">${extEditHTML(x)}</article>`;
   const y=isEn()?x.en:x.ar;
   return `<article class="ex-h" id="ex-${x.id}">${x.img?`<figure class="ex-ph"><img src="${esc(x.img)}" alt="${esc(y.name)}" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;const i=this,u=i.src;setTimeout(()=>{i.src=u+(u.includes('?')?'&':'?')+'r=1'},2500)}else this.closest('figure').remove()"><figcaption>📷 ${esc(y.credit||"")}</figcaption></figure>`:""}<div class="ex-yr"><span>${x.emoji}</span><b>${esc(x.year)}</b></div>
     <h3>${esc(y.name)}</h3><div class="ex-where">📍 ${esc(y.where)}</div><p class="ex-wh">${esc(y.when)}</p>
@@ -4410,7 +4418,7 @@ const CONF=[
  src:[["CNN, 23 Oct 2026", "https://edition.cnn.com/2026/10/23/climate/iran-war-persian-gulf-oil-spills-pollution"], ["Scientific American", "https://www.scientificamerican.com/article/the-war-in-iran-is-supercharging-an-ecological-crisis-in-the-persian-gulf/"], ["The National, 3 Oct 2026", "https://www.thenationalnews.com/news/uae/2026/10/03/gulf-nations-urged-to-form-ecological-union-as-study-suggest-iran-war-caused-unprecedented-damage/"], ["Al Jazeera, 9 Sep 2026", "https://www.aljazeera.com/news/2026/9/9/why-us-iran-war-over-hormuz-is-threatening-the-gulfs-waters"], ["Arab News: oil spills and Gulf marine life", "https://www.arabnews.com/middle-east/how-iran-war-oil-spills-are-threatening-gulf-marine-life-tourism-and-coastal-communities-3011394"], ["MEED: US–Iran deal", "https://www.meed.com/us-iran-deal-sets-hormuz-road-map"]]}
 ];
 const WAR_CAT="الحروب والبيئة";
-window.__m=19;function atWar(){return CONF.map(c=>({k:"w",id:c.id,lat:c.ll[0],lon:c.ll[1],c}))}
+window.__m=20;function atWar(){return CONF.map(c=>({k:"w",id:c.id,lat:c.ll[0],lon:c.ll[1],c}))}
 function atWarCard(id){const c=CONF.find(x=>x.id===id);if(!c)return "";const en=isEn(),x=en?c.en:c.ar,near=atPieces().filter(p=>d3.geoDistance([c.ll[1],c.ll[0]],[p.lon,p.lat])*180/Math.PI<=c.r+1.5).sort((a,b)=>String(b.raw.createdAt).localeCompare(String(a.raw.createdAt))).slice(0,4);
   return `<div class="at-k">⚔️ ${T("atWarK")}</div><h3>${esc(x.name)}</h3><div class="at-meta">${esc(x.st)}</div>${c.img?`<figure class="at-wimg"><img src="${esc(c.img)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${c.credit?`<figcaption>📷 ${esc(c.credit)}</figcaption>`:""}</figure>`:""}<p class="at-wenv">${esc(x.env)}</p>
   ${x.ax?`<div class="at-ax"><b class="at-axh">${T("atWarAx")}</b>${x.ax.map(a=>`<div class="at-axi"><span class="at-axe">${a[0]}</span><div><b>${esc(a[1])}</b><p>${esc(a[2])}</p></div></div>`).join("")}</div>`:""}
@@ -4620,7 +4628,7 @@ const MIGR=[
 ];
 let MG_M=new Date().getMonth();
 const mgMonth=i=>{try{return new Intl.DateTimeFormat(isEn()?"en":"ar",{month:"long"}).format(new Date(2026,i,1))}catch(e){return String(i+1)}};
-window.__m=20;function mgStage(m,mo){let s=m.st[0];for(const x of m.st)if(x[0]<=mo)s=x;return s}
+window.__m=21;function mgStage(m,mo){let s=m.st[0];for(const x of m.st)if(x[0]<=mo)s=x;return s}
 function mgPos(m,mo){return m.at?m.path[m.at[mo]]:null}
 function mgPieces(m){const keys=m.match.map(k=>/[a-z]/i.test(k)?new RegExp("\\b"+k,"i"):rsNorm(k));
   return (items||[]).filter(raw=>{if(!raw||!raw.headline||raw._draft)return false;const t=[raw.headline,raw.angle,raw.dispatch,raw.en&&raw.en.headline,raw.en&&raw.en.angle].join(" "),n=rsNorm(t);return keys.some(k=>typeof k==="string"?n.includes(k):k.test(t))})}
@@ -4882,7 +4890,7 @@ if(!window.SHUHUD_STANDALONE){const SIC=new Map(),sfx=u=>{if(!SIC.has(u))SIC.set
     nodes.forEach(n=>{const u=n.getAttribute(attr)||"";if(!u.startsWith("https://alshuhud.org/"))return;n.dataset.site=u;n.removeAttribute(attr);sfx(u).then(d=>{if(d&&n.dataset.site===u)n.setAttribute(attr,d)})})}};
   new MutationObserver(ms=>ms.forEach(m=>{m.addedNodes.forEach(n=>{if(n.nodeType===1)fix(n)});if(m.type==="attributes")fix(m.target)})).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","poster"]})}
 const vidTag=(m,f)=>m.poster?`<video src="${esc(mSrc(f))}" poster="${esc(/^media\/g_/.test(m.poster.url||"")&&Date.now()-Date.parse(m.createdAt||0)<9e5?"https://raw.githubusercontent.com/alshuhud/shuhud/main/"+m.poster.url:mView(m.poster))}" controls playsinline preload="none"></video>`:(()=>{const mm=/\/media\/([^/?#]+)\.(mp4|webm)$/i.exec(mSrc(f));return mm&&THUMBS.has(mm[1]+"."+mm[2])?`<video src="${esc(mSrc(f))}" poster="/media/t/${esc(mm[1])}.webp" controls playsinline preload="none"></video>`:`<video src="${esc(mSrc(f))}#t=2" controls playsinline preload="metadata"></video>`})();
-window.__m=21;function mediaHTML(m){
+window.__m=22;function mediaHTML(m){
   const files=Array.isArray(m.files)?m.files:[];const isVid=f=>String(f.mime||"").startsWith("video/");
   let body="";
   const mdir=m.lang==="en"?"ltr":m.lang==="ar"?"rtl":(isEn()?"ltr":"rtl");
@@ -5038,7 +5046,7 @@ async function ghDel(m){
 }
 /* a photo added in the standalone newsroom to a piece that came from Claude: kept in pieces-gh.json as a small overlay {id,imageUrl,_photo} (local.js merges it over the piece) */
 async function ghSetPiecePhoto(id,url,cr="",src=""){await ghSaveList(l=>{const k=l.findIndex(x=>x.id===id);if(k>=0){l[k]={...l[k],imageUrl:url,imageCredit:cr,imageSrc:src};return l}return [...l,{id,imageUrl:url,imageCredit:cr,imageSrc:src,_photo:true}]},(url?"Piece photo: ":"Piece photo removed: ")+id,GH.pieces)}
-window.__m=22;function renderGh(){const box=$("#gh-box"),btn=$("#gh-link");if(!box)return;const on=ghMode();btn.hidden=!on||!!ghTok();$("#gh-unlink").hidden=!on||!ghTok();if(!on)box.hidden=true}
+window.__m=23;function renderGh(){const box=$("#gh-box"),btn=$("#gh-link");if(!box)return;const on=ghMode();btn.hidden=!on||!!ghTok();$("#gh-unlink").hidden=!on||!ghTok();if(!on)box.hidden=true}
 $("#gh-link").onclick=()=>{$("#gh-box").hidden=!$("#gh-box").hidden};
 $("#gh-unlink").onclick=()=>{try{localStorage.removeItem(GH.key)}catch(e){}renderMedia();renderPartners()};
 $("#gh-save").onclick=async()=>{const t=$("#gh-tok").value.trim();if(!t)return;try{localStorage.setItem(GH.key,t)}catch(e){}
