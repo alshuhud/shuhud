@@ -884,8 +884,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
 <button type="button" class="narr-stop" id="narr-stop" hidden>■ <span data-i18n="nStopAll">إيقاف القراءة</span></button>
 
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796790931"</script>
-<script src="local.js?v=1796790931"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796903748"</script>
+<script src="local.js?v=1796903748"></script>
 <script>
 window.__m="start";const __nil=new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>"":k==="then"?undefined:k==="length"?0:(k==="hidden"||k==="disabled")?true:["value","textContent","innerHTML","innerText","src","href","className"].includes(k)?"":["files","options","children"].includes(k)?[]:__nil,set:()=>true,apply:()=>__nil});
 const __CUT=new Set(["az-key", "az-note", "az-region", "az-save", "b-clip", "b-copy", "b-open", "b-paste", "b-use", "d-adv", "d-angle", "d-az-box", "d-bridge", "d-bridge-box", "d-file", "d-go", "d-key-box", "d-len", "d-manual", "d-manual-box", "d-narr", "d-note", "d-out", "d-src", "d-text", "d-tone", "d-url", "drop", "files", "gh-box", "gh-link", "gh-save", "gh-tok", "gh-unlink", "k-key", "k-save", "m-angle", "m-caption", "m-cat", "m-crisis", "m-dispatch", "m-emoji", "m-fact", "m-figures", "m-files", "m-hab", "m-headline", "m-impacts", "m-name", "m-place", "m-preview", "m-question", "m-save", "m-title", "m-type", "media-add", "media-add-btn", "p-add-btn", "p-form", "p-logo", "p-name", "p-name-en", "p-save", "p-type", "p-url", "photo-in", "picks", "run-live", "run-pick", "run-track", "s-add-btn", "s-form", "s-plat", "s-save", "s-url", "scene-in", "st-actions", "st-amb", "st-amb-w", "st-audio-w", "st-body", "st-cap", "st-close", "st-dur", "st-dur-w", "st-mlist", "st-motion", "st-motion-w", "st-mpop", "st-mprev", "st-music", "st-note", "st-photo", "st-res", "st-res-w", "st-size", "st-size-w", "st-style", "st-style-w", "st-theme", "st-theme-w", "st-title", "st-tone", "st-tone-w", "studio", "tr-all", "tr-order", "tr-status", "track", "v-desk", "v-guide", "v-track"]);
@@ -1667,14 +1667,14 @@ document.addEventListener("click",async e=>{
   const add=chosen.map(t=>({trackId:t.id,text:t.text,trAr:t.trAr||"",en:t.en&&t.en.text||"",source:t.source||"",url:t.url||"",date:t.date||String(t.at||"").slice(0,10),at:now}));
   try{await ghSaveList(l=>[...l.filter(x=>!pkSel.has(x.trackId)),...add],"Requests for Claude: "+add.length,REQ_PATH);
     add.forEach(a=>{reqIds.add(a.trackId);reqList=[...reqList.filter(x=>x.trackId!==a.trackId),a]});pkSel.clear();renderPicks();renderTrack();renderRadar();toast(T("pkSent")(add.length))}
-  catch(err){toast(T("mFail"))}});
+  catch(err){toast(ghErrTxt(err))}});
 loadRequests();
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-mko]");if(!b)return;const t=track.find(x=>x.id===b.dataset.id)||radarAll.find(x=>x.id===b.dataset.id);if(!t)return;const how=b.dataset.mko;b.closest(".mk-menu").remove();
   if(how!=="queue"){trackToDesk(t,how);return}
   if(!ghTok()){toast(T("ghFirstKey"));return}
   try{const item={trackId:t.id,text:t.text,trAr:t.trAr||"",en:t.en&&t.en.text||"",source:t.source||"",url:t.url||"",date:t.date||"",at:new Date().toISOString()};
     await ghSaveList(l=>[...l.filter(x=>x.trackId!==t.id),item],"Request for Claude: "+t.text.slice(0,60),REQ_PATH);reqIds.add(t.id);reqList=[...reqList.filter(x=>x.trackId!==t.id),item];renderTrack();renderRadar();try{renderPicks()}catch(e){}toast(T("mkQueued"))}
-  catch(err){toast(T("mFail"))}});
+  catch(err){toast(ghErrTxt(err))}});
 
 /* ---------- narration: picks the most natural voice on the device and reads like a documentary ---------- */
 const NARR={gender:"m",voice:"",rate:1,playing:null};const RATES=[.7,1,1.4];
@@ -4959,7 +4959,7 @@ $("#media-grid").addEventListener("click",async e=>{const b=e.target.closest("[d
   if(mArmed!==id){mArmed=id;renderMedia();setTimeout(()=>{if(mArmed===id){mArmed=null;renderMedia()}},4000);return}
   mArmed=null;try{if(ghMode()){
       /* items made in the Claude copy live in data/media.json, which the sync rewrites: hide them with a small tombstone in media-gh.json (20 Nov 2026, the editor) */
-      if(String(m.id).startsWith("g_"))await ghDel(m);else{await ghSaveList(l=>[...l.filter(x=>x.id!==m.id),{id:m.id,_del:true}],"Media: hide "+(m.title||m.id));try{await db.collection("media").doc(m.id).delete()}catch(e){}}}else{await db.collection("media").doc(id).delete();for(const f of m.files||[]){try{await assets.delete(f.id)}catch(_){}}}toast(T("mDeleted"))}catch(err){toast(T("mFail"))}});
+      if(String(m.id).startsWith("g_"))await ghDel(m);else{await ghSaveList(l=>[...l.filter(x=>x.id!==m.id),{id:m.id,_del:true}],"Media: hide "+(m.title||m.id));try{await db.collection("media").doc(m.id).delete()}catch(e){}}}else{await db.collection("media").doc(id).delete();for(const f of m.files||[]){try{await assets.delete(f.id)}catch(_){}}}toast(T("mDeleted"))}catch(err){toast(ghErrTxt(err))}});
 /* one place that publishes to Media, used by the form and by the export studio */
 const mMax=()=>(typeof ghMode==="function"&&ghMode()?45:20)*1024*1024;
 /* the site keeps a high-quality JPEG of each large PNG instead of the PNG itself: 5–10× lighter on GitHub, same look (20 Nov 2026, the editor);
@@ -5077,7 +5077,7 @@ $("#p-add-btn").onclick=()=>{$("#p-form").hidden=!$("#p-form").hidden};
 $("#partners").addEventListener("click",async e=>{const b=e.target.closest("[data-pd]");if(!b)return;e.preventDefault();const id=b.closest(".pt").dataset.pid,p=partners.find(x=>x.id===id);if(!p)return;
   if(pArmed!==id){pArmed=id;renderPartners();setTimeout(()=>{if(pArmed===id){pArmed=null;renderPartners()}},4000);return}
   pArmed=null;try{if(typeof ghMode==="function"&&ghMode()){await ghSaveList(l=>l.filter(x=>x.id!==id),"Partners: remove "+(p.name||id),GH.plist);if(p.logo){try{const j=await ghApi(p.logo.url);if(j)await ghApi(p.logo.url,"DELETE",{message:"Partners: remove logo",sha:j.sha})}catch(_){}}try{await db.collection("partners").doc(id).delete()}catch(_){}}
-    else{await db.collection("partners").doc(id).delete();if(p.logo&&p.logo.id){try{await assets.delete(p.logo.id)}catch(_){}}}toast(T("pDeleted"))}catch(err){toast(T("mFail"))}});
+    else{await db.collection("partners").doc(id).delete();if(p.logo&&p.logo.id){try{await assets.delete(p.logo.id)}catch(_){}}}toast(T("pDeleted"))}catch(err){toast(ghErrTxt(err))}});
 $("#p-save").onclick=async()=>{
   if(pBusy||!canEditPartners())return;const f=$("#p-logo").files[0],name=$("#p-name").value.trim();
   if(!f||!name){toast(T("pNeed"));return}if(f.size>5*1024*1024){toast(T("mTooBig"));return}
@@ -5114,7 +5114,7 @@ $("#s-add-btn").onclick=()=>{$("#s-form").hidden=!$("#s-form").hidden};
 $("#socials").addEventListener("click",async e=>{const b=e.target.closest("[data-sd]");if(!b)return;e.preventDefault();const id=b.closest(".sc").dataset.sid,p=partners.find(x=>x.id===id);if(!p)return;
   if(sArmed!==id){sArmed=id;renderSocials();setTimeout(()=>{if(sArmed===id){sArmed=null;renderSocials()}},4000);return}
   sArmed=null;try{if(typeof ghMode==="function"&&ghMode()){await ghSaveList(l=>l.filter(x=>x.id!==id),"Social: remove "+(p.platform||id),GH.plist);try{await db.collection("partners").doc(id).delete()}catch(_){}}
-    else await db.collection("partners").doc(id).delete();toast(T("sDeleted"))}catch(err){toast(T("mFail"))}});
+    else await db.collection("partners").doc(id).delete();toast(T("sDeleted"))}catch(err){toast(ghErrTxt(err))}});
 $("#s-save").onclick=async()=>{
   if(sBusy||!canEditPartners())return;const url=$("#s-url").value.trim(),platform=$("#s-plat").value;if(!url){toast(T("sNeed"));return}
   sBusy=true;const b=$("#s-save");b.disabled=true;b.textContent=T("mSaving");
