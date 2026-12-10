@@ -63,7 +63,7 @@ const OFFTOPIC = /ice (?:skat|danc|hockey|rink)\w*|figure skat\w*|تزلج|رق�
 // headlines the general filter must still refuse (29 Nov 2026, the editor): US immigration agency "ICE" (not ice), submarines, metaphorical floods, AI lawsuits
 const OFFTOPIC_CS = /\bICE\b/;
 // the editor (10 Dec 2026): computer viruses, US politics, auctions, boxing and idioms were slipping into the radar
-const OFFTOPIC6 = /malware|spyware|cyber\w*|hackers?|computer virus|installed (?:a )?virus|سيناتور|مجلس الشيوخ|الكونغرس|روبيو|\bRubio\b|figurine|Faberg|auctioned|\bboxers?\b|boxing|heavyweight|toxic legacy|on thin ice/i;
+const OFFTOPIC6 = /malware|spyware|cyber\w*|hackers?|computer virus|installed (?:a )?virus|سيناتور|مجلس الشيوخ|الكونغرس|روبيو|\bRubio\b|figurine|Faberg|auctioned|\bboxers?\b|boxing|heavyweight|toxic legacy|on thin ice|جبايات|الجبايات|ضريبي|ضرائب|\btax (?:breaks?|cuts?|relief|credits?|rises?|hikes?|rebates?)|\btaxes\b/i;
 // space missions from NASA's feed (Mars rovers, probes, telescopes) are not Earth's crises
 const SPACE = /Perseverance|Curiosity|\bMars\b|Martian|Europa Clipper|Artemis|\blunar\b|\bmoon\b|Jupiter|Saturn|telescope|\bWebb\b|Hubble|astronaut|space station/i;
 // 4 Dec 2026 (the editor): sport (a team named Nahdat Berkane matched «بركان», volcano), Christmas and church news, company acquisitions
