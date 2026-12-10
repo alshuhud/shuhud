@@ -2,6 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://alshuhud.org/</loc><lastmod>2026-12-10</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://alshuhud.org/p/</loc><lastmod>2026-12-10</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alshuhud.org/p/whitefox-moriches</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://alshuhud.org/en/p/whitefox-moriches</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://alshuhud.org/p/americancroc-gatun</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://alshuhud.org/en/p/americancroc-gatun</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://alshuhud.org/p/bairdstapir-tenorio</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://alshuhud.org/en/p/bairdstapir-tenorio</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/p/orca-antibes</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/en/p/orca-antibes</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/p/galapagospenguin-2027</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
@@ -284,10 +290,10 @@
   <url><loc>https://alshuhud.org/en/tag/climate</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/oceans</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/oceans</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://alshuhud.org/tag/extinction</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://alshuhud.org/en/tag/extinction</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/nature-recovers</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/nature-recovers</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/tag/extinction</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/en/tag/extinction</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/pollution</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/pollution</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/war</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
@@ -306,6 +312,8 @@
   <url><loc>https://alshuhud.org/en/tag/microbes</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/food-farming</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/food-farming</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/tag/cities</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/en/tag/cities</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/mena</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/mena</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/usa</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
