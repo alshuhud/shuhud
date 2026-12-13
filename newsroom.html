@@ -1256,8 +1256,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1797184687"</script>
-<script src="local.js?v=1797184687"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1797190229"</script>
+<script src="local.js?v=1797190229"></script>
 <script>
 window.__m="start";const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
@@ -2889,14 +2889,17 @@ const TRACKS={
 const TRACK_ORDER=["auto","forest","deep","tide","desert","caravan","bayati","rast","ice","dusk","ash","elegy","tension","docu","report","drive","pulse2","maqsum","city","nebula","lab","rain","hope","nature","none"];
 /* «auto» picks one of a few fitting tracks per subject, fixed for each piece (by its id), so consecutive videos rarely share the same music */
 const THEME_POOL={river:["rain","tide","rast","maqsum"],fields:["hope","rast","caravan","maqsum"],forest:["forest","dusk","rast","hope"],ocean:["deep","tide","docu"],desert:["desert","caravan","bayati"],ice:["ice","dusk","nebula"],war:["ash","bayati","elegy","docu"],city:["city","report","drive","pulse2"],cosmos:["nebula","ice","dusk"],lab:["lab","report","drive"]};
-function autoTrack(raw){const th=$("#st-theme").value==="auto"?themeOf(raw):$("#st-theme").value,pool=THEME_POOL[th]||[THEME_TRACK[th]||"forest"];let h=0;for(const c of String(raw&&raw.id||""))h=(h*31+c.charCodeAt(0))>>>0;return pool[h%pool.length]}
+function autoTrack(raw){const th=$("#st-theme").value==="auto"?themeOf(raw):$("#st-theme").value,pool=THEME_POOL[th]||[THEME_TRACK[th]||"forest"];let h=0;for(const c of String(raw&&raw.id||""))h=(h*31+c.charCodeAt(0))>>>0;
+  /* the library first (13 Dec 2026): by category when it says the mood, else by the piece's world */
+  if(typeof MLIB!=="undefined"&&MLIB.length){const cat=String(raw&&raw.category||""),moods=/تتعافى/.test(cat)?["hope"]:/انقراض/.test(cat)?["loss"]:(LIB_THEME[th]||["nature"]),L=MLIB.filter(x=>moods.includes(x.m));if(L.length)return "lib:"+L[h%L.length].k}
+  return pool[h%pool.length]}
 const THEME_TRACK={river:"rain",fields:"hope",forest:"forest",ocean:"deep",desert:"desert",ice:"ice",war:"ash",city:"city",cosmos:"nebula",lab:"lab"};
 const mtof=m=>440*Math.pow(2,(m-69)/12);
 
 function noiseBuf(ac,sec=2){const b=ac.createBuffer(1,ac.sampleRate*sec,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
 function reverb(ac,sec=3.2,decay=2.6){const len=ac.sampleRate*sec,b=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay)}const cv=ac.createConvolver();cv.buffer=b;return cv}
 
-function startMusic(ac,outs,name,total,extra){
+function startMusic0(ac,outs,name,total,extra){
   const tr0=TRACKS[name]||TRACKS.silence,tr={...tr0,amb:[...(tr0.amb||[]),...(extra&&extra!=="none"?[extra]:[])]},now=ac.currentTime,beat=60/tr.bpm,bar=beat*4,end=now+total;
   const master=ac.createGain();master.gain.setValueAtTime(0,now);master.gain.linearRampToValueAtTime(.9,now+2.5);master.gain.setValueAtTime(.9,Math.max(now+2.6,end-2.5));master.gain.linearRampToValueAtTime(0,end);
   outs.forEach(o=>master.connect(o));
@@ -3007,6 +3010,34 @@ function startMusic(ac,outs,name,total,extra){
   return()=>{stops.forEach(f=>f());try{master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(master.gain.value,ac.currentTime);master.gain.linearRampToValueAtTime(0,ac.currentTime+.4)}catch(e){}};
 }
 window.__m=10;function trackFor(raw){const v=$("#st-music")?$("#st-music").value:"auto";return v==="auto"?autoTrack(raw):v}
+/* professional music library (13 Dec 2026, the editor): free tracks under CC BY 4.0 by Scott Buckley and Kevin MacLeod, their first 100 seconds,
+   kept beside the page in audio/lib/ (the site, and the Claude copy's own files). "auto" picks one by the piece's mood; the credit the licence
+   asks for goes into the post texts (YouTube needs it in the description). Each track is fetched only when chosen or picked, then kept */
+const MLIB=[{"k":"katabasis-i","t":"The Weight of Air – Katabasis I","by":"Scott Buckley","m":"war"},{"k":"anabasis-i","t":"The Weight of Air – Anabasis I","by":"Scott Buckley","m":"war"},{"k":"eyes-in-the-void","t":"Eyes In The Void","by":"Scott Buckley","m":"war"},{"k":"shadows-and-dust","t":"Shadows and Dust","by":"Scott Buckley","m":"war"},{"k":"decoherence","t":"Decoherence","by":"Scott Buckley","m":"war"},{"k":"nightfall","t":"Nightfall","by":"Scott Buckley","m":"war"},{"k":"descent","t":"Descent","by":"Scott Buckley","m":"war"},{"k":"never-dying","t":"Never Dying","by":"Scott Buckley","m":"war"},{"k":"signal-to-noise","t":"Signal to Noise","by":"Scott Buckley","m":"war"},{"k":"juggernaut","t":"Juggernaut","by":"Scott Buckley","m":"war"},{"k":"penumbra","t":"Penumbra","by":"Scott Buckley","m":"loss"},{"k":"echoes","t":"Echoes","by":"Scott Buckley","m":"loss"},{"k":"at-the-end-of-all-things","t":"At The End Of All Things","by":"Scott Buckley","m":"loss"},{"k":"the-long-dark","t":"The Long Dark","by":"Scott Buckley","m":"loss"},{"k":"absolution","t":"Absolution","by":"Scott Buckley","m":"loss"},{"k":"undertow","t":"Undertow","by":"Scott Buckley","m":"loss"},{"k":"i-walk-with-ghosts","t":"I Walk With Ghosts","by":"Scott Buckley","m":"loss"},{"k":"hiraeth","t":"Hiraeth","by":"Scott Buckley","m":"loss"},{"k":"memories-of-stone","t":"Memories Of Stone","by":"Scott Buckley","m":"loss"},{"k":"unraveling","t":"Unraveling","by":"Scott Buckley","m":"tension"},{"k":"sanctuary","t":"Sanctuary","by":"Scott Buckley","m":"tension"},{"k":"intervention","t":"Intervention","by":"Scott Buckley","m":"tension"},{"k":"incredulity","t":"Incredulity","by":"Scott Buckley","m":"tension"},{"k":"emergent","t":"Emergent","by":"Scott Buckley","m":"tension"},{"k":"the-great-sea","t":"The Great Sea","by":"Scott Buckley","m":"sea"},{"k":"ephemera","t":"Ephemera","by":"Scott Buckley","m":"sea"},{"k":"meanwhile","t":"Meanwhile","by":"Scott Buckley","m":"sea"},{"k":"permafrost","t":"Permafrost","by":"Scott Buckley","m":"ice"},{"k":"borealis","t":"Borealis","by":"Scott Buckley","m":"ice"},{"k":"computations-in-a-snowstorm","t":"Computations in a Snowstorm","by":"Scott Buckley","m":"ice"},{"k":"snowfall","t":"Snowfall","by":"Scott Buckley","m":"ice"},{"k":"cicadas","t":"Cicadas","by":"Scott Buckley","m":"nature"},{"k":"hymn-to-the-dawn","t":"Hymn to the Dawn","by":"Scott Buckley","m":"nature"},{"k":"within-our-nature","t":"Within Our Nature","by":"Scott Buckley","m":"nature"},{"k":"petrichor","t":"Petrichor","by":"Scott Buckley","m":"nature"},{"k":"solace","t":"Solace","by":"Scott Buckley","m":"nature"},{"k":"aurora","t":"Aurora","by":"Scott Buckley","m":"nature"},{"k":"a-kind-of-hope","t":"A Kind Of Hope","by":"Scott Buckley","m":"hope"},{"k":"resolutions","t":"Resolutions","by":"Scott Buckley","m":"hope"},{"k":"reawakening","t":"Reawakening","by":"Scott Buckley","m":"hope"},{"k":"last-and-first-light","t":"Last and First Light","by":"Scott Buckley","m":"hope"},{"k":"golden-hour","t":"Golden Hour","by":"Scott Buckley","m":"hope"},{"k":"ascension","t":"Ascension","by":"Scott Buckley","m":"hope"},{"k":"aphelion","t":"Aphelion","by":"Scott Buckley","m":"epic"},{"k":"shoulders-of-giants","t":"Shoulders Of Giants","by":"Scott Buckley","m":"epic"},{"k":"the-climb","t":"The Climb","by":"Scott Buckley","m":"epic"},{"k":"age-of-wonder","t":"Age of Wonder","by":"Scott Buckley","m":"epic"},{"k":"the-miracle-of-flight","t":"The Miracle of Flight","by":"Scott Buckley","m":"flight"},{"k":"clear-skies","t":"Clear Skies","by":"Scott Buckley","m":"flight"},{"k":"wayfarer","t":"Wayfarer","by":"Scott Buckley","m":"flight"},{"k":"machina","t":"Machina","by":"Scott Buckley","m":"tech"},{"k":"adrift-among-infinite-stars","t":"Adrift Among Infinite Stars","by":"Scott Buckley","m":"tech"},{"k":"cassini","t":"Cassini","by":"Scott Buckley","m":"tech"},{"k":"ride-the-wind","t":"Ride The Wind","by":"Scott Buckley","m":"desert"},{"k":"sanctum","t":"Sanctum","by":"Scott Buckley","m":"desert"},{"k":"beyond-these-walls","t":"Beyond These Walls","by":"Scott Buckley","m":"desert"},{"k":"path-through-the-mountains","t":"Path Through The Mountains","by":"Scott Buckley","m":"desert"},{"k":"tabuk","t":"Tabuk","by":"Kevin MacLeod","m":"desert"},{"k":"desert-city","t":"Desert City","by":"Kevin MacLeod","m":"desert"},{"k":"ibn-al-noor","t":"Ibn Al-Noor","by":"Kevin MacLeod","m":"desert"},{"k":"mystery-bazaar","t":"Mystery Bazaar","by":"Kevin MacLeod","m":"desert"},{"k":"old-road","t":"Old Road","by":"Kevin MacLeod","m":"desert"}];
+const MLIB_MOOD={war:["حرب ودمار","War and ruin"],loss:["فقد ورثاء","Loss and elegy"],tension:["توتر وقلق","Tension"],desert:["الصحراء والشرق","Desert and the East"],sea:["البحر","The sea"],ice:["الجليد","Ice"],nature:["الطبيعة الهادئة","Quiet nature"],hope:["أمل وتعافٍ","Hope and recovery"],flight:["الهجرة والطيران","Migration and flight"],epic:["ملحمي","Epic"],tech:["العلم والتقنية","Science and tech"]};
+const LIB_THEME={war:["war","loss","tension"],ocean:["sea"],ice:["ice"],desert:["desert"],forest:["nature"],fields:["hope","nature"],river:["nature","sea"],city:["tension","tech"],cosmos:["tech","epic"],lab:["tech"]};
+const LIBBUF={},LIBP={};
+const libKey=n=>typeof n==="string"&&n.startsWith("lib:")?n.slice(4):"";
+const libItem=n=>{const k=libKey(n);return k?MLIB.find(x=>x.k===k)||null:null};
+function libLoad(n){const k=libKey(n);if(!k)return Promise.resolve(null);if(LIBBUF[k])return Promise.resolve(LIBBUF[k]);
+  return LIBP[k]||(LIBP[k]=fetch("audio/lib/"+k+".mp3").then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()})
+    .then(b=>new Promise((res,rej)=>{const C=window.OfflineAudioContext||window.webkitOfflineAudioContext,ac=new C(2,44100,44100);ac.decodeAudioData(b,res,rej)}))
+    .then(buf=>(LIBBUF[k]=buf)).catch(()=>{delete LIBP[k];return null}))}
+/* an English title inside Arabic text sits in its own direction (FSI…PDI), so its brackets do not jump */
+function trackName(k){const x=libItem(k);return x?`\u2068${x.t}\u2069`:(T("mtracks")[k]||k)}
+function libCredit(n,en){const x=libItem(n);if(!x)return "";const m=en?"Music":"الموسيقى";
+  return x.by==="Scott Buckley"?`🎵 ${m}: "${x.t}" by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au`:`🎵 ${m}: "${x.t}" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0`}
+/* only the video tabs carry a music credit; a clip with the editor's own track names none */
+function musicCredit(raw,en){if(!["video","story","clip","ss"].includes(typeof stMode==="string"?stMode:""))return "";if(stMode==="clip"&&typeof CLIP==="object"&&CLIP.mbuf)return "";return libCredit(trackFor(raw),en)}
+function libOptions(sel){return Object.keys(MLIB_MOOD).map(m=>{const L=MLIB.filter(x=>x.m===m);return L.length?`<optgroup label="🎻 ${esc(MLIB_MOOD[m][isEn()?1:0])}">${L.map(x=>`<option value="lib:${x.k}"${sel==="lib:"+x.k?" selected":""}>${esc(x.t)} · ${esc(x.by)}</option>`).join("")}</optgroup>`:""}).join("")}
+/* a library track plays from its buffer, with the same fades as the generated ones; the ambience, if any, runs beside it */
+function startMusic(ac,outs,name,total,extra){const k=libKey(name);if(!k)return startMusic0(ac,outs,name,total,extra);
+  const buf=LIBBUF[k],stops=[];if(!buf)libLoad(name);
+  if(buf){const now=ac.currentTime,end=now+total,g=ac.createGain();g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.9,now+1);g.gain.setValueAtTime(.9,Math.max(now+1.1,end-2.5));g.gain.linearRampToValueAtTime(0,end);outs.forEach(o=>g.connect(o));
+    const src=ac.createBufferSource();src.buffer=buf;src.loop=total>buf.duration;src.connect(g);src.start(now);try{src.stop(end+.1)}catch(e){}
+    stops.push(()=>{try{const t=ac.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.4);setTimeout(()=>{try{src.stop()}catch(e){}},500)}catch(e){}})}
+  if(extra&&extra!=="none")stops.push(startMusic0(ac,outs,"silence",total,extra));
+  return()=>stops.forEach(f=>{try{f()}catch(e){}})}
 
 /* ---------- video ---------- */
 function pickMime(){if(!window.MediaRecorder)return null;return["video/mp4;codecs=avc1.42E01E","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}})||null}
@@ -3130,7 +3161,7 @@ function proSign(ctx,W,y,u,r,onPhoto,cimg=stNarr,line2){const pad=SZ?SZ.s:80*u,R
   ctx.direction=DIR();ctx.textAlign=AL("right");ctx.font=proFont(600,27*u);ctx.fillStyle=onPhoto?"#FFFFFF":PP.ink;
   ctx.fillText((CL==="en"?"Testimony: ":"شهادة: ")+r.n,MX(x),y-4*u);
   const b2=line2||r.b;if(b2){ctx.font=proFont(400,22*u);ctx.fillStyle=onPhoto?"rgba(255,255,255,.75)":PP.dim;ctx.fillText(b2,MX(x),y+30*u)}}
-function proChrome(ctx,W,H,u,i,idx,total,onPhoto){const pad=SZ?SZ.s:80*u,pe=SZ?SZ.e:pad,ty=SZ?SZ.t-pad+20*u:0,fy=SZ?H-SZ.b+22*u:H,ink=onPhoto?"#FFFFFF":PP.ink,dim=onPhoto?"rgba(255,255,255,.72)":PP.dim;
+window.__m=11;function proChrome(ctx,W,H,u,i,idx,total,onPhoto){const pad=SZ?SZ.s:80*u,pe=SZ?SZ.e:pad,ty=SZ?SZ.t-pad+20*u:0,fy=SZ?H-SZ.b+22*u:H,ink=onPhoto?"#FFFFFF":PP.ink,dim=onPhoto?"rgba(255,255,255,.72)":PP.dim;
   paw(ctx,MX(W-pad-24*u),ty+pad-8*u,48*u,PP.color?"#FFFFFF":"#f2b84b");
   ctx.direction=DIR();ctx.textAlign=AL("right");ctx.font=`700 ${(CL==="en"?32:38)*u}px ${FLf()}`;ctx.fillStyle=ink;ctx.fillText(CT("brand"),MX(W-pad-62*u),ty+pad+32*u);
   const cat=CL==="en"?(CAT_EN[i.category]||i.category):i.category;
@@ -3241,7 +3272,7 @@ function proSlides(i,W,H,forVideo,target=0){
   return S;
 }
 /* one still card in the editorial style */
-window.__m=11;function proStill(i,W,H,slide,idx,total,res){const cv=document.createElement("canvas");cv.width=Math.round(W*res);cv.height=Math.round(H*res);const ctx=cv.getContext("2d"),u=W/1080;ctx.scale(res,res);
+function proStill(i,W,H,slide,idx,total,res){const cv=document.createElement("canvas");cv.width=Math.round(W*res);cv.height=Math.round(H*res);const ctx=cv.getContext("2d"),u=W/1080;ctx.scale(res,res);
   proFrame(ctx,i,W,H,slide,idx,total,1,1,.5);return cv}
 function proFrame(ctx,i,W,H,s,idx,total,alpha,cp,pp){const u=W/1080;PRO_U=u;SZ=s.sz||null;const img=s.photo||(s.key&&sceneImgs[s.key]);
   const keep0=PP;if(s.ground==="color"&&!img)PP=proPal("color",PP.base||PP.acc);
@@ -3269,7 +3300,7 @@ function renderFrame(ctx,i,W,H,S,time){
    drawing could not keep up. Here every frame is drawn at its exact time and encoded (WebCodecs H.264 + mp4-muxer), so the file is
    always a smooth 30 fps whatever the computer; the music is rendered offline and encoded with it. Falls back to live recording. */
 async function recordOffline(cv,i,W,H,{music,amb,target,onProgress,draw,dur,pre}){
-  if(!window.VideoEncoder||!window.VideoFrame)return null;
+  if(!window.VideoEncoder||!window.VideoFrame)return null;await libLoad(music);
   const vcodec=["avc1.640028","avc1.4d0028","avc1.42003e"];let vc=null;for(const c of vcodec){try{if((await VideoEncoder.isConfigSupported({codec:c,width:W,height:H,bitrate:6e6,framerate:30})).supported){vc=c;break}}catch(e){}}
   if(!vc)return null;
   if(!window.Mp4Muxer)await loadScript("https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js");
@@ -3296,7 +3327,8 @@ async function recordOffline(cv,i,W,H,{music,amb,target,onProgress,draw,dur,pre}
     await aenc.flush()}catch(e){}}
   onProgress&&onProgress(1);muxer.finalize();
   return{blob:new Blob([muxer.target.buffer],{type:"video/mp4"}),ext:"mp4"}}
-function playVideo(cv,i,W,H,{record,music,amb,target,onProgress,draw,dur}){
+async function playVideo(cv,i,W,H,o){await libLoad(o&&o.music);return playVideo0(cv,i,W,H,o)}
+window.__m=12;function playVideo0(cv,i,W,H,{record,music,amb,target,onProgress,draw,dur}){
   return new Promise((resolve,reject)=>{
     const ctx=cv.getContext("2d"),S=draw?null:slidesFor(i,W,H,true,target),total=draw?dur:S.reduce((a,s)=>a+s.d,0);
     let rec=null,chunks=[],ac=null,stopAudio=null,mime=null;
@@ -3398,7 +3430,7 @@ function phxOpen(id,done){const raw=(items.find(x=>x.id===id))||(stItem&&stItem.
   let el=document.getElementById("phx");if(!el){el=document.createElement("div");el.id="phx";el.className="inst-sheet";document.body.appendChild(el);
     el.addEventListener("click",e=>{if(e.target===el||e.target.closest(".phx-x"))phxClose()})}
   el.hidden=false;phxRender()}
-window.__m=12;function phxClose(){const el=document.getElementById("phx");if(el)el.hidden=true;if(PHX&&PHX.prev)URL.revokeObjectURL(PHX.prev);PHX=null}
+function phxClose(){const el=document.getElementById("phx");if(el)el.hidden=true;if(PHX&&PHX.prev)URL.revokeObjectURL(PHX.prev);PHX=null}
 function phxState(){const s=PHX;const ck=s.own?{s:"own"}:ckSrc(s.src);s.srcName=ck.s==="ok"?ck.name:(ck.s==="warn"?ck.name:"");return ck}
 function phxRender(){const s=PHX,el=document.getElementById("phx");if(!s||!el)return;const ck=phxState();
   const pv=s.prev||s.img||s.cur;
@@ -3464,7 +3496,7 @@ $("#photo-in").onchange=async e=>{const f=e.target.files[0];e.target.value="";if
 /* 8 Dec 2026 (the editor: a Substack cover came out with no photos): the Claude copy may not load any picture from another site
    (Claude's own rule for artifact pages, no setting changes it), so the event photo and the narrator stay empty there.
    Say so plainly and point to the website newsroom, where the same studio loads them. */
-function stBlockedNote(raw){if(window.SHUHUD_STANDALONE||raw.id==="draft")return "";let nw=false;try{const n=narrImg(raw);nw=!!(n&&n.img&&!/^(\/|data:|blob:)/.test(n.img))}catch(_){}
+window.__m=13;function stBlockedNote(raw){if(window.SHUHUD_STANDALONE||raw.id==="draft")return "";let nw=false;try{const n=narrImg(raw);nw=!!(n&&n.img&&!/^(\/|data:|blob:)/.test(n.img))}catch(_){}
   const ph=raw.imageUrl&&!raw._noPhoto&&!stPhoto&&!/^(\/_blob|data:|blob:)/.test(raw.imageUrl);if(!ph&&!(nw&&!stNarr))return "";
   const u="https://alshuhud.org/newsroom.html?p="+encodeURIComponent(raw.id)+(isEn()?"&lang=en":"");
   return `<span class="note" style="color:#f0b35a">${isEn()?"⚠️ Claude blocks pictures from other sites here, so this piece's photo and narrator can't appear. Export it from the website studio, where they show:":"⚠️ نسخة Claude تمنع الصور القادمة من مواقع أخرى، فلا تظهر صورة الحدث ولا صورة الراوي هنا. صدّرها من استوديو الموقع، والصور تظهر فيه:"} <a href="${u}" target="_blank" rel="noopener">${isEn()?"open in the website newsroom":"افتحها في غرفة تحرير الموقع"} ↗</a></span>`}
@@ -3550,7 +3582,7 @@ const PCT=k=>(isEn()?{ig:"Instagram · 4:5 Arabic",li:"LinkedIn & Substack Notes
 function pcItem(lg){return lg==="en"&&stItem.en?{...stItem,...stItem.en}:stItem}
 function pcDef(lg){const i=pcItem(lg),en=lg==="en",nm=String(i.animalName||"").trim().replace(/(\w)'(\w)/g,"$1’$2"),cr=String(i.crisis||"").trim();
   return {lg,src:stNarr?"narr":"piece",pos:50,kick:cr.length<=46?cr:"",title:String(i.headline||"").trim(),who:nm?(en?`Witness: ${nm}`:`شهادة: ${nm}`):"",where:String(i.place||i.animalHabitat||"").trim(),credit:null}}
-window.__m=13;function pcState(p){if(!PC||PC.id!==stItem.id)PC={id:stItem.id,p:(PC&&PC.p)||"ig",s:{}};let s=PC.s[p];
+function pcState(p){if(!PC||PC.id!==stItem.id)PC={id:stItem.id,p:(PC&&PC.p)||"ig",s:{}};let s=PC.s[p];
   const lg=PCP[p].lg||(s&&s.lg)||(isEn()&&stItem.en?"en":"ar");if(!s||s.lg!==lg)s=PC.s[p]=pcDef(lg);if(!stNarr&&s.src==="narr"&&stPhoto)s.src="piece";return s}
 /* the English page shows the Latin parts of an Arabic-only credit (author, licence, source) and «Archive photo» (6 Dec 2026) */
 function enCr(c){c=String(c||"");if(!isEn()||!/[\u0600-\u06FF]/.test(c))return c;const arch=/أرشيفية/.test(c);c=c.replace(/تصوير:\s*/g,"Photo: ").replace(/،/g,",").split("·").map(x=>x.trim()).filter(x=>x&&!/[\u0600-\u06FF]/.test(x)).join(" · ");return arch?(c?c+" · ":"")+"Archive photo":c}
@@ -3633,7 +3665,7 @@ function ssCover(ctx,i,W,H,z=1){const u=H/1080,en=CL==="en",rtl=!en,pad=76*u,acc
   ctx.restore()}
 /* clean Substack issue cover (4 Dec 2026, the editor: Substack cropped the words off the sides): the photo fills the frame, no title (Substack prints it),
    and only a small brand mark and the credit, centred, inside the part that survives Substack's 3:2 and square crops */
-function pcClean(W,H,res,s){const[cv,ctx]=pcCanvas(W,H,res),keep=CL;CL=s.lg;try{const u=W/1600,img=pcImg(s);
+window.__m=14;function pcClean(W,H,res,s){const[cv,ctx]=pcCanvas(W,H,res),keep=CL;CL=s.lg;try{const u=W/1600,img=pcImg(s);
   if(img)pcCrop(ctx,img,W,H,s.pos);else{ctx.fillStyle="#121a16";ctx.fillRect(0,0,W,H)}
   const g=ctx.createLinearGradient(0,H*.72,0,H);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.62)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   const ls=40*u;ctx.font=`700 ${34*u}px "Aref Ruqaa", "Amiri", serif`;ctx.direction="rtl";const lw=ctx.measureText("شهود").width,gap=12*u,tot=ls+gap+lw,x0=W/2-tot/2,by=H-78*u;
@@ -3689,7 +3721,7 @@ $("#st-size").addEventListener("change",e=>{ST_SIZE[stMode]=e.target.value});
 function setMode(m){
   if(stAbort)stAbort();stMode=m;
   {const ss=$("#st-style");if(ss&&ss.options){const co=[...ss.options].find(o=>o.value==="cine");const vm=m==="video"||m==="ss";if(co)co.hidden=!vm;if(vm&&!STY_TOUCHED&&ss.value==="pro")ss.value="cine";if(!vm&&ss.value==="cine")ss.value="pro"}}document.querySelectorAll("#studio .st-tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.m===m));
-  const sel=$("#st-size");const vm=m==="video"||m==="ss";$("#st-audio-w").hidden=!vm&&m!=="clip"&&m!=="story";$("#studio").classList.toggle("clm",m==="clip");$("#st-amb-w").hidden=!vm&&m!=="story";$("#st-motion-w").hidden=!vm;$("#st-dur-w").hidden=!vm;$("#st-res-w").hidden=vm;$("#studio").classList.toggle("nlm",m==="nl");
+  const sel=$("#st-size");const vm=m==="video"||m==="ss";$("#st-audio-w").hidden=!vm&&m!=="clip"&&m!=="story";if(!$("#st-audio-w").hidden&&stItem)libLoad(trackFor(stItem));$("#studio").classList.toggle("clm",m==="clip");$("#st-amb-w").hidden=!vm&&m!=="story";$("#st-motion-w").hidden=!vm;$("#st-dur-w").hidden=!vm;$("#st-res-w").hidden=vm;$("#studio").classList.toggle("nlm",m==="nl");
   /* each tab opens on its own best size (4:5 cards, 9:16 video), and remembers what the editor picked in that tab (20 Nov 2026) */
   sel.innerHTML=SIZES[m].map(s=>`<option value="${s[0]}">${T("sizes")[s[0]]}</option>`).join("");sel.value=(ST_SIZE[m]&&SIZES[m].some(s=>s[0]===ST_SIZE[m]))?ST_SIZE[m]:SIZES[m][0][0];
   renderStudio();
@@ -3711,6 +3743,7 @@ function capTexts(raw,lg){const en=lg==="en"&&raw.en,i=en?{...raw,...raw.en}:raw
   if(f)L2.push("",`📊 ${f.value}${f.label?": "+f.label:""}${f.source?` (${f.source})`:""}`);
   if(nar)L2.push("",en?`🐾 Told by: ${nar}`:`🐾 يرويها: ${nar}`);
   if(i.question)L2.push("",`❓ ${i.question}`);
+  {const mc=(()=>{try{return musicCredit(raw,en)}catch(_){return ""}})();if(mc)L2.push("",mc)}
   L2.push("",en?`Read the full testimony, with every source: ${link}`:`الشهادة كاملة بمصادرها: ${link}`,"",en?`📬 Weekly newsletter: alshuhud.substack.com`:`📬 النشرة الأسبوعية: alshuhud.substack.com`,"",tg);
   /* YouTube (1 Dec 2026, the editor): a title (shown ~40–60 characters on phones, at most 100) and a description with link, sources and photo credit */
   let ytT=head;if(ytT.length>100)ytT=ytT.slice(0,99).replace(/\s+\S*$/,"")+"…";
@@ -3723,6 +3756,8 @@ function capTexts(raw,lg){const en=lg==="en"&&raw.en,i=en?{...raw,...raw.en}:raw
   const shortCr=c=>{c=String(c||"").replace(/،/g,",").trim();if(!c)return"";const seg=c.split("·").map(x=>x.trim()).filter(Boolean),hit=seg.find(x=>/\bCC\b|public domain|\bPD\b|NASA|NOAA|USGS|ESA|©/i.test(x))||seg.filter(x=>/[A-Za-z]/.test(x)&&!/[\u0600-\u06FF]/.test(x))[0]||"";return hit.replace(/,?\s*(via\s+)?Wikimedia Commons/i,"").replace(/\s+,/g,",").trim()};
   const crs=[...new Set([shortCr(raw.__narrCredit),shortCr((en&&raw.en&&raw.en.imageCredit)||raw.imageCredit)].filter(Boolean))];
   if(crs.length)L3.push("",(en?"📷 Photos: ":"📷 الصور: ")+crs.join(" · "));
+  /* the music credit (CC BY): YouTube scans the description for it, the other platforms carry it too */
+  const mcr=(()=>{try{return musicCredit(raw,en)}catch(_){return ""}})();if(mcr)L3.push("",mcr);
   L3.push("",en?"Shuhud: human crises, as the other species live them":"«شهود»: أزمات البشر كما تعيشها الكائنات الأخرى","🌐 alshuhud.org",en?"📬 alshuhud.substack.com":"📬 النشرة الأسبوعية: alshuhud.substack.com","",tg+" #Shorts");
   /* Substack video post (3 Dec 2026, the editor): title up to 60, subtitle up to 150, a short body under the video */
   const cut=(t,n)=>t.length>n?t.slice(0,n-1).replace(/\s+\S*$/,"")+"…":t;
@@ -3733,6 +3768,7 @@ function capTexts(raw,lg){const en=lg==="en"&&raw.en,i=en?{...raw,...raw.en}:raw
   if(i.question)L4.push("",(en?"One question: ":"سؤال: ")+i.question);
   L4.push("",en?`📖 Read the full testimony on Shuhud, with every source: ${link}`:`📖 الشهادة كاملة بمصادرها على «شهود»: ${link}`);
   if(crs.length)L4.push("",(en?"📷 Photos: ":"📷 الصور: ")+crs.join(" · "));
+  if(mcr)L4.push("",mcr);
   L4.push("",en?"Shuhud: human crises, as the other species live them. alshuhud.org":"«شهود»: أزمات البشر كما تعيشها الكائنات الأخرى. alshuhud.org");
   /* WhatsApp and Telegram (8 Dec 2026, the editor): short, no hashtags (they do nothing there); WhatsApp reads *bold*, Telegram **bold**;
      Telegram also carries one number with its source. The link last, so a bare message shows its preview card */
@@ -3740,7 +3776,7 @@ function capTexts(raw,lg){const en=lg==="en"&&raw.en,i=en?{...raw,...raw.en}:raw
   const waT=[`*${head}*`,"",ang,"",en?`🐾 Full testimony: ${link}`:`🐾 الشهادة كاملة: ${link}`].join("\n");
   const tgT=[`**${head}**`,"",ang,...(fl?["",fl]:[]),...(nar?["",en?`🐾 Told by: ${nar}`:`🐾 يرويها: ${nar}`]:[]),"",en?`📖 Full testimony, with its sources: ${link}`:`📖 الشهادة كاملة بمصادرها: ${link}`].join("\n");
   return {short:shortT,long:L2.join("\n"),wa:waT,tg:tgT,link,ytTitle:ytT,ytDesc:L3.join("\n"),ssTitle:ssT,ssSub:ssS,ssBody:L4.join("\n")}}
-window.__m=14;function renderCap(){const box=document.getElementById("st-cap");if(!box)return;if(!stItem||stItem.id==="draft"){box.innerHTML="";return}
+function renderCap(){const box=document.getElementById("st-cap");if(!box)return;if(!stItem||stItem.id==="draft"){box.innerHTML="";return}
   const lg=capLang||(isEn()&&stItem.en?"en":"ar"),t=capTexts(stItem,lg),en=isEn();
   box.innerHTML=`<div class="cap-box"><div class="cap-h"><b>${T("capH")}</b><span class="cap-lg"><button type="button" class="chip" data-caplg="ar" aria-pressed="${lg==="ar"}">عربي</button>${stItem.en?`<button type="button" class="chip" data-caplg="en" aria-pressed="${lg==="en"}">English</button>`:""}</span></div>
     <div class="cap-row"><div class="cap-l">${T("capShort")} <span class="cap-n">${t.short.length-t.link.length+23}/280</span></div><textarea readonly dir="${lg==="en"?"ltr":"rtl"}" rows="5">${esc(t.short)}</textarea><button type="button" class="btn" data-capcp="short">${T("capCopy")}</button></div>
@@ -3783,7 +3819,7 @@ async function ssCapPaint(){const h=document.getElementById("ssc-h"),o=document.
   const bh=await pcJpg(pcClean(1600,900,1,s)),bo=await pcJpg(pcClean(1200,630,1,s));if(!stItem||stItem.id!==id)return;SSB={h:bh,o:bo};
   [[h,bh],[o,bo]].forEach(([el,b])=>{const u=URL.createObjectURL(b);stUrls.push(u);el.src=u});
   const c=document.getElementById("ssc-cap"),a=ssArticle(stItem);if(c&&a)c.value=a.saC}
-function ssCapHTML(){const en=isEn(),hd=`<div class="cap-l ss-h"><b>${pcIco("substack")} ${en?"Substack (English only)":"Substack (بالإنجليزية دائماً)"}</b></div>`;
+window.__m=15;function ssCapHTML(){const en=isEn(),hd=`<div class="cap-l ss-h"><b>${pcIco("substack")} ${en?"Substack (English only)":"Substack (بالإنجليزية دائماً)"}</b></div>`;
   if(!stItem.en)return hd+`<p class="cap-l">${en?"This piece has no English version yet: translate it first, then the Substack texts appear here.":"لا نسخة إنجليزية لهذه القطعة بعد: ترجمها أولاً فتظهر نصوص Substack هنا."}</p>`;
   const a=ssArticle(stItem),e2=capTexts(stItem,"en"),cp=`<button type="button" class="btn" data-capcp="`,row=(k,lbl,v,rows,extra)=>`<div class="cap-row"><div class="cap-l">${lbl}</div><textarea readonly dir="ltr" rows="${rows}"${extra||""}>${esc(v)}</textarea>${cp}${k}">${T("capCopy")}</button></div>`;
   const sub=(t,g)=>`<div class="ss-sub"><b>${t}</b><span>${g}</span></div>`;
@@ -3809,7 +3845,7 @@ async function renderStudio(){
   const body=$("#st-body"),act=$("#st-actions"),note=$("#st-note");clearUrls();
   [...$("#st-size").options].forEach(o=>o.textContent=T("sizes")[o.value]);[...$("#st-res").options].forEach(o=>o.textContent=T("resOpts")[o.value]);{const ms2=$("#st-motion"),mv=ms2.value||"auto";ms2.innerHTML=["auto","calm","water","waterfall","storm","cyclone","birds","fire","snow","sand","leaves","city"].map(k=>`<option value="${k}">${T("motions")[k]}</option>`).join("");ms2.value=mv}
   {const as=$("#st-amb"),ac0=as.value||"none";as.innerHTML=["none","traffic","market","train","factory","escape","sirens","storm","birds","waves","wind","rain","fire"].map(k=>`<option value="${k}">${T("ambs")[k]}</option>`).join("");as.value=ac0;[...$("#st-dur").options].forEach(o=>o.textContent=T("durs")[o.value])}
-  {const ms=$("#st-music"),cur=ms.value||"auto";ms.innerHTML=TRACK_ORDER.map(k=>`<option value="${k}">${k==="auto"?T("mtracks").auto+" ("+T("mtracks")[autoTrack(stItem)]+")":T("mtracks")[k]}</option>`).join("");ms.value=cur}
+  {const ms=$("#st-music"),cur=ms.value||"auto";ms.innerHTML=`<option value="auto">${esc(T("mtracks").auto+" ("+trackName(autoTrack(stItem))+")")}</option>`+libOptions()+`<optgroup label="🎹 ${isEn()?"Generated tunes":"ألحان مولّدة"}">`+TRACK_ORDER.filter(k=>k!=="auto").map(k=>`<option value="${k}">${T("mtracks")[k]}</option>`).join("")+`</optgroup>`;ms.value=cur;if(ms.value!==cur)ms.value="auto"}
   [...$("#st-theme").options].forEach(o=>o.textContent=o.value==="auto"?T("themes").auto+" ("+T("themes")[themeOf(stItem)]+")":T("themes")[o.value]);
   [...$("#st-tone").options].forEach(o=>o.textContent=T("tones2")[o.value]);[...$("#st-style").options].forEach(o=>o.textContent=T("styles")[o.value]);$("#st-theme-w").hidden=PRO();LIGHTMODE=toneOf(stItem)==="light";
   useTheme($("#st-theme").value==="auto"?themeOf(stItem):$("#st-theme").value);
@@ -3896,7 +3932,7 @@ en:{
   read:"Read the full testimony",narr:"Narrator",src:"Source",disc:"Illustrated; facts and figures from the sources named.",discP:"Photos under free licences; facts and figures from the sources named.",photos:"Photos",styL:"Style:",styles:{photo:"📷 Real photos",draw:"🎨 Illustrations"},vidAdd:"Add a video clip to this scene",vidCh:"Change clip",vidSrc:"Source and licence, e.g. Pexels / name",vidBad:"Could not open this file. Try MP4.",vidNote:"🎞️ The clip stays on your device and is never uploaded. Use free-licence clips only (Wikimedia, Pexels, Pixabay, your own footage), never agency or channel footage, and type its source to show it on screen. The clip's sound is not used.",noPhotos:"No photos are available here (the Claude version blocks outside images), so the video is illustrated. For real photos open alshuhud.org/newsroom.html.",srcs:"Sources",noMap:"This piece has no coordinates, so no map scene.",noLib:"The map tool did not load, so no map scene this time."}};
 const SYT=k=>(SYX[CL]||SYX.ar)[k],SYU=k=>(SYX[isEn()?"en":"ar"])[k];
 const syMd=s=>{s=String(s||"");return(typeof stripMd==="function"?stripMd(s):s.replace(/\*\*|__/g,"")).replace(/\s+/g," ").trim()};
-window.__m=15;function syFirst(t){t=syMd(t);const m=t.match(/^[\s\S]{20,}?[.!؟?](?=\s|$)/);return(m?m[0]:t).trim()}
+function syFirst(t){t=syMd(t);const m=t.match(/^[\s\S]{20,}?[.!؟?](?=\s|$)/);return(m?m[0]:t).trim()}
 function syLL(raw){return(isFinite(raw.lat)&&isFinite(raw.lon)&&raw.lat!==null&&raw.lat!=="")?[+raw.lat,+raw.lon]:(typeof GEO==="object"&&GEO[raw.id])||null}
 function syIsDugong(raw){return/dugong|أطوم/i.test([raw.animal,raw.animalName,raw.en&&raw.en.animalName].join(" "))}
 function syBuild(raw){const en=isEn()&&raw.en,A=en?{...raw,...raw.en}:raw,B=raw.en?(en?raw:{...raw,...raw.en}):null;
@@ -3934,7 +3970,7 @@ function syWater(x,W,H,t,u,fresh,dark=0){const g=x.createLinearGradient(0,0,0,H)
     x.beginPath();x.moveTo(bx,yb);x.quadraticCurveTo(bx+sw*.4,yb-h*.55,bx+sw,yb-h);x.stroke()}}
   const fr=syR(9);x.fillStyle="rgba(230,225,190,.75)";const cx=((W*.75-t*18*u)%(W*1.3)+W*1.3)%(W*1.3)-W*.15,cy=H*.38;
   for(let i=0;i<12;i++){const fx=cx+(fr()-.5)*220*u+Math.sin(t*.8+i)*14*u,fy=cy+(fr()-.5)*90*u+Math.sin(t*1.3+i)*8*u;x.save();x.translate(fx,fy);x.scale(-u,u);x.beginPath();x.ellipse(0,0,14,5,0,0,7);x.fill();x.beginPath();x.moveTo(-12,0);x.lineTo(-22,-6);x.lineTo(-22,6);x.closePath();x.fill();x.restore()}}
-function sySky(x,W,H,t,u,top,bot){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(1,bot);x.fillStyle=g;x.fillRect(0,0,W,H)}
+window.__m=16;function sySky(x,W,H,t,u,top,bot){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(1,bot);x.fillStyle=g;x.fillRect(0,0,W,H)}
 function syClouds(x,W,H,t,u,a=.55,seed=4){const r=syR(seed);for(let i=0;i<6;i++){const cx=((r()*W+t*(6+r()*8)*u)%(W*1.4))-W*.2,cy=H*(.08+r()*.3),s=(80+r()*90)*u;x.fillStyle=`rgba(255,255,255,${a*(.5+r()*.5)})`;
   for(let k=0;k<5;k++){x.beginPath();x.ellipse(cx+(k-2)*s*.45,cy+Math.sin(k*1.7)*s*.12,s*.5,s*.28,0,0,7);x.fill()}}}
 function syBirds(x,W,H,t,u,n=5,col="rgba(30,35,40,.7)"){x.strokeStyle=col;x.lineWidth=3*u;x.lineCap="round";for(let i=0;i<n;i++){const bx=((W*.1+i*70*u+t*40*u)%(W*1.2))-W*.1,by=H*(.2+.04*Math.sin(i*2.1))+Math.sin(t+i)*6*u,f=Math.sin(t*6+i)*8*u,s=(14+i%3*4)*u;
@@ -4076,7 +4112,7 @@ const SY_FISH={shad:{top:"#4d6a78",mid:"#9fb6bf",bel:"#e8eef0",len:1,h:.34,spot:
   pupfish:{top:"#2f5f9a",mid:"#5b8ed0",bel:"#cfe0f2",len:.6,h:.36},sable:{top:"#2e3438",mid:"#4f585e",bel:"#9aa3a6",len:1.1,h:.25},trout:{top:"#5e6a4a",mid:"#a49c78",bel:"#e7e0c6",len:1,h:.27,dots:1},
   catfish:{top:"#4f4a40",mid:"#77705f",bel:"#c9c1a8",len:1.1,h:.26,barbel:2,flat:1},shark:{top:"#5f6e7a",mid:"#8597a3",bel:"#e9eceb",len:1.3,h:.24,shark:1},whitetip:{top:"#7b7a6e",mid:"#9d9b8c",bel:"#eceae0",len:1.3,h:.25,shark:1,wt:1},
   whaleshark:{top:"#3b4c5c",mid:"#4f6273",bel:"#d7dde0",len:2.4,h:.22,shark:1,ws:1}};
-window.__m=16;function syFish(x,t,v,sw=1){const o=SY_FISH[v]||SY_FISH.shad,L=160,h=L*o.h*2,w=Math.sin(t*(o.ws?1.4:o.shark?2:4.5))*sw;
+function syFish(x,t,v,sw=1){const o=SY_FISH[v]||SY_FISH.shad,L=160,h=L*o.h*2,w=Math.sin(t*(o.ws?1.4:o.shark?2:4.5))*sw;
   /* tail */
   x.save();x.translate(-L,0);x.rotate(w*.18);x.scale(1-Math.abs(w)*.25,1);x.fillStyle=o.top;x.beginPath();
   if(o.shark){x.moveTo(8,-4);x.lineTo(-40,-h*.95);x.quadraticCurveTo(-30,-h*.3,-28,0);x.lineTo(-34,h*.55);x.lineTo(8,6)}else{x.moveTo(6,0);x.lineTo(-38,-h*.6);x.quadraticCurveTo(-26,0,-38,h*.6);x.closePath()}
@@ -4109,7 +4145,7 @@ window.__m=16;function syFish(x,t,v,sw=1){const o=SY_FISH[v]||SY_FISH.shad,L=160
   if(o.ws){syLine(x,"rgba(20,25,30,.45)",2.5);x.beginPath();x.moveTo(L*1.05,h*.05);x.lineTo(L*.8,h*.08);x.stroke()}}
 
 /* ── coral (base on y=0) ── */
-function syCoral(x,t,v){const sway=k=>Math.sin(t*.9+k)*.03;
+window.__m=17;function syCoral(x,t,v){const sway=k=>Math.sin(t*.9+k)*.03;
   const branch=(px,py,a,len,w,d,col,tip,seed)=>{if(d<=0||len<6)return;const ex=px+Math.sin(a)*len,ey=py-Math.cos(a)*len;syLine(x,col,w);x.beginPath();x.moveTo(px,py);x.quadraticCurveTo((px+ex)/2+Math.sin(seed)*6,(py+ey)/2,ex,ey);x.stroke();
     if(d===1){x.fillStyle=tip;x.beginPath();x.arc(ex,ey,w*.6,0,7);x.fill()}const s=seed*1.7;branch(ex,ey,a-.42+sway(s),len*.74,w*.78,d-1,col,tip,s+1);branch(ex,ey,a+.38+sway(s+2),len*.7,w*.78,d-1,col,tip,s+2.3)};
   const brain=(cx,cy,r,col,groove)=>{x.fillStyle=syGrad(x,cy-r,cy,col[0],col[1]);x.beginPath();x.ellipse(cx,cy,r,r*.72,0,syPI,0);x.closePath();x.fill();x.save();x.clip();syLine(x,groove,3);const rr=syR(r|0);
@@ -4266,7 +4302,7 @@ async function syMapPrep(raw,W,H){const ll=syLL(raw);if(!ll)return{err:"noMap"};
   const tcv=document.createElement("canvas");tcv.width=W;tcv.height=H;const tc=tcv.getContext("2d");let agree=0,n=0;
   for(let gx=1;gx<8;gx++)for(let gy=1;gy<6;gy++){const q=[W*gx/8,H*gy/6],g=pr.invert(q);if(!g)continue;n++;if(d3.geoContains(land,g)===tc.isPointInPath(path,q[0],q[1],"evenodd"))agree++}
   SY.map={path,pt:pr([lo,la]),landIn:agree>=n/2};SY.mapFor=key;return SY.map}
-window.__m=17;function syMap(x,W,H,t,u,lt,d,raw,label){const M=SY.map;if(!M||!M.path)return syBg(x,W,H,t,u,"",0);
+window.__m=18;function syMap(x,W,H,t,u,lt,d,raw,label){const M=SY.map;if(!M||!M.path)return syBg(x,W,H,t,u,"",0);
   const k=syS(0,d*.7,lt),z=syL(1,1.25,k),[px,py]=M.pt;
   x.fillStyle=M.landIn?"#0d2c35":"#cfc2a0";x.fillRect(0,0,W,H);x.save();x.translate(W/2,H/2);x.scale(z,z);x.translate(-syL(W/2,px,k),-syL(H/2,py,k));
   x.fillStyle=M.landIn?"#cfc2a0":"#0d2c35";x.fill(M.path,"evenodd");x.strokeStyle="rgba(90,75,50,.5)";x.lineWidth=1.6/z;x.stroke(M.path);x.restore();
@@ -4494,7 +4530,7 @@ const CX=k=>CLX[isEn()?"en":"ar"][k],CXc=k=>CLX[CL==="en"?"en":"ar"][k];
 const clipLen=s=>Math.max(0,s.b-s.a);
 const clipTotal=()=>CLIP.shots.reduce((t,s)=>t+clipLen(s),0);
 const clipOff=k=>CLIP.shots.slice(0,k).reduce((t,s)=>t+clipLen(s),0);
-window.__m=18;function clipAt(T){const sh=CLIP.shots;let o=0;for(let k=0;k<sh.length;k++){const l=clipLen(sh[k]);if(T<o+l||k===sh.length-1)return{k,lt:Math.max(0,Math.min(l,T-o))};o+=l}return{k:0,lt:0}}
+window.__m=19;function clipAt(T){const sh=CLIP.shots;let o=0;for(let k=0;k<sh.length;k++){const l=clipLen(sh[k]);if(T<o+l||k===sh.length-1)return{k,lt:Math.max(0,Math.min(l,T-o))};o+=l}return{k:0,lt:0}}
 /* the short fade (dip through black) near each join between shots */
 function clipDip(T){if(!CLIP.xf||CLIP.shots.length<2)return 0;const d=.3;let o=0,m=1e9;for(let k=0;k<CLIP.shots.length-1;k++){o+=clipLen(CLIP.shots[k]);m=Math.min(m,Math.abs(T-o))}return m<d?1-m/d:0}
 /* the texts, from the piece itself; times scale down for short videos */
@@ -4645,11 +4681,11 @@ function clipPlay(fromStart){if(CLIP.playing){clipPause();return}const sh=CLIP.s
         const ol=()=>{if(!CLIP.playing||!cv.isConnected)return;const q=(performance.now()-t0)/1000;setCanvasLang(stItem,W);clipOutro(cv.getContext("2d"),W,H,Math.min(1,q/.6));if(q<3)requestAnimationFrame(ol);else clipStopEnd()};ol()}
       else clipStopEnd();return}
     const T=clipOff(k)+Math.max(0,v.currentTime-s.a);clipPaint(T,k);clipTimeUI(T);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
-window.__m=19;function clipStopEnd(){clipPause();const s=clipSel();if(s){s.vid.currentTime=s.a}}
+window.__m=20;function clipStopEnd(){clipPause();const s=clipSel();if(s){s.vid.currentTime=s.a}}
 
 /* ---------- export: every video frame is drawn and encoded as it plays (WebCodecs H.264), the sound is mixed offline ---------- */
 const clipSeek=(v,t)=>new Promise(r=>{let ok=false;const f=()=>{if(!ok){ok=true;r()}};v.addEventListener("seeked",f,{once:true});setTimeout(f,4000);v.currentTime=t});
-async function clipExport(cv,W,H,onP){
+async function clipExport(cv,W,H,onP){await libLoad(trackFor(stItem));
   if(!window.VideoEncoder||!window.VideoFrame)return clipExportLive(cv,W,H,onP);
   let vc=null;for(const c of["avc1.640028","avc1.4d0028","avc1.42003e"]){try{if((await VideoEncoder.isConfigSupported({codec:c,width:W,height:H,bitrate:8e6,framerate:30})).supported){vc=c;break}}catch(e){}}
   if(!vc)return clipExportLive(cv,W,H,onP);
@@ -4859,21 +4895,26 @@ $("#st-size").onchange=renderStudio;$("#st-res").onchange=renderStudio;
 /* hover to hear (1 Dec 2026, the editor): a list of the tracks; resting the pointer on one plays a few seconds of it, a click chooses it.
    The list is opened by a click, which lets the browser start sound. On touch screens ▶ plays and the name chooses */
 let MP={ac:null,stop:null,row:null,tm:0};
-window.__m=20;function mpStop(){clearTimeout(MP.tm);if(MP.stop){try{MP.stop()}catch(e){}MP.stop=null;/* each preview gets its own audio context, closed after its fade, so nothing piles up */const old=MP.ac;MP.ac=null;if(old&&old.close)setTimeout(()=>{try{old.close()}catch(e){}},500)}if(MP.row){MP.row.classList.remove("on");MP.row=null}}
+window.__m=21;function mpStop(){clearTimeout(MP.tm);if(MP.stop){try{MP.stop()}catch(e){}MP.stop=null;/* each preview gets its own audio context, closed after its fade, so nothing piles up */const old=MP.ac;MP.ac=null;if(old&&old.close)setTimeout(()=>{try{old.close()}catch(e){}},500)}if(MP.row){MP.row.classList.remove("on");MP.row=null}}
 function mpPlay(row){if(MP.row===row)return;mpStop();const k=row.dataset.k,name=k==="auto"?autoTrack(stItem):k;if(name==="none")return;
-  try{if(MP.ac&&MP.ac.close)try{MP.ac.close()}catch(e){}MP.ac=new (window.AudioContext||window.webkitAudioContext)();MP.ac.resume&&MP.ac.resume();MP.stop=startMusic(MP.ac,[MP.ac.destination],name,9,"none");MP.row=row;row.classList.add("on");MP.tm=setTimeout(mpStop,9200)}catch(e){}}
+  try{if(MP.ac&&MP.ac.close)try{MP.ac.close()}catch(e){}const ac=MP.ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();MP.row=row;row.classList.add("on");
+    /* a library track is fetched first (once); the pointer may have moved on meanwhile */
+    libLoad(name).then(()=>{if(MP.row!==row||MP.ac!==ac)return;MP.stop=startMusic(ac,[ac.destination],name,libKey(name)?15:9,"none");MP.tm=setTimeout(mpStop,libKey(name)?15200:9200)})}catch(e){}}
 function mpClose(){mpStop();$("#st-mpop").hidden=true}
 $("#st-mlist").onclick=e=>{e.stopPropagation();const pop=$("#st-mpop");if(!pop.hidden){mpClose();return}if(typeof mPrev==="function"&&mPrev)mPrev();
   try{if(!MP.ac)MP.ac=new (window.AudioContext||window.webkitAudioContext)();MP.ac.resume&&MP.ac.resume()}catch(e){}
-  const cur=$("#st-music").value,M=T("mtracks");pop.innerHTML=`<div class="hint">${isEn()?"Rest the pointer on a track to hear it · click to choose":"ضع المؤشر على اللحن لتسمعه · اضغط لتختاره"}</div>`+TRACK_ORDER.map(k=>`<div class="mp${k===cur?" sel":""}" role="option" data-k="${k}"><span>${esc(k==="auto"?M.auto+" ("+M[autoTrack(stItem)]+")":M[k])}</span>${k!=="none"?`<i data-play>▶</i>`:""}</div>`).join("");pop.hidden=false};
+  const cur=$("#st-music").value,M=T("mtracks"),row=(k,lb)=>`<div class="mp${k===cur?" sel":""}" role="option" data-k="${k}"><span>${esc(lb)}</span>${k!=="none"?`<i data-play>▶</i>`:""}</div>`;
+  pop.innerHTML=`<div class="hint">${isEn()?"Rest the pointer on a track to hear it · click to choose":"ضع المؤشر على اللحن لتسمعه · اضغط لتختاره"}</div>`+row("auto",M.auto+" ("+trackName(autoTrack(stItem))+")")
+    +Object.keys(MLIB_MOOD).map(m=>{const L=MLIB.filter(x=>x.m===m);return L.length?`<div class="hint">🎻 ${esc(MLIB_MOOD[m][isEn()?1:0])}</div>`+L.map(x=>row("lib:"+x.k,"\u2068"+x.t+" · "+x.by+"\u2069")).join(""):""}).join("")
+    +`<div class="hint">🎹 ${isEn()?"Generated tunes":"ألحان مولّدة"}</div>`+TRACK_ORDER.filter(k=>k!=="auto").map(k=>row(k,M[k])).join("");pop.hidden=false};
 $("#st-mpop").addEventListener("mouseover",e=>{const r=e.target.closest(".mp");if(r&&matchMedia("(hover:hover)").matches)mpPlay(r)});
 $("#st-mpop").addEventListener("mouseleave",mpStop);
 $("#st-mpop").addEventListener("click",e=>{e.stopPropagation();const r=e.target.closest(".mp");if(!r)return;if(e.target.closest("[data-play]")){if(MP.row===r)mpStop();else mpPlay(r);return}
   const s=$("#st-music");s.value=r.dataset.k;s.dispatchEvent(new Event("change"));mpClose()});
 document.addEventListener("click",e=>{const p=$("#st-mpop");if(p&&!p.hidden&&!e.target.closest(".mp-wrap"))mpClose()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const p=$("#st-mpop");if(p&&!p.hidden)mpClose()}});
-let mPrev=null;$("#st-mprev").onclick=()=>{const b=$("#st-mprev");if(mPrev){mPrev();mPrev=null;b.textContent=T("listen");return}const name=trackFor(stItem);if(name==="none"&&$("#st-amb").value==="none")return;try{const ac=new (window.AudioContext||window.webkitAudioContext)();const stop=startMusic(ac,[ac.destination],name==="none"?"silence":name,20,$("#st-amb").value);const tm=setTimeout(()=>{mPrev&&mPrev()},20500);mPrev=()=>{clearTimeout(tm);stop();setTimeout(()=>ac.close(),500);mPrev=null;b.textContent=T("listen")};b.textContent=T("mstop")}catch(e){}};
-$("#st-music").onchange=()=>{if(mPrev)mPrev()};$("#st-amb").onchange=()=>{if(mPrev)mPrev()};$("#st-dur").onchange=renderStudio;$("#st-motion").onchange=()=>{};$("#st-style").onchange=()=>{STY_TOUCHED=true;renderStudio()};$("#st-theme").onchange=renderStudio;$("#st-tone").onchange=renderStudio;
+let mPrev=null;$("#st-mprev").onclick=async()=>{const b=$("#st-mprev");if(mPrev){mPrev();mPrev=null;b.textContent=T("listen");return}const name=trackFor(stItem);if(name==="none"&&$("#st-amb").value==="none")return;try{const ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();await libLoad(name);const stop=startMusic(ac,[ac.destination],name==="none"?"silence":name,20,$("#st-amb").value);const tm=setTimeout(()=>{mPrev&&mPrev()},20500);mPrev=()=>{clearTimeout(tm);stop();setTimeout(()=>ac.close(),500);mPrev=null;b.textContent=T("listen")};b.textContent=T("mstop")}catch(e){}};
+$("#st-music").onchange=()=>{if(mPrev)mPrev();const n=trackFor(stItem);libLoad(n);try{renderCap()}catch(_){}};$("#st-amb").onchange=()=>{if(mPrev)mPrev()};$("#st-dur").onchange=renderStudio;$("#st-motion").onchange=()=>{};$("#st-style").onchange=()=>{STY_TOUCHED=true;renderStudio()};$("#st-theme").onchange=renderStudio;$("#st-tone").onchange=renderStudio;
 
 
 /* ---------- manual runs: nothing runs on a schedule; each press starts one short run ---------- */
@@ -5015,7 +5056,7 @@ const spKey0=i=>{const n=String(i.animalName||"").trim();
 const spDocId=k=>k.startsWith("n:")?"c_"+spHash(k):k;
 let SPI=null,SPI_SRC=null;
 const spItems=k=>{if(SPI_SRC!==items||!SPI){SPI_SRC=items;SPI=new Map();for(const i of items){const kk=spKey(i);if(!SPI.has(kk))SPI.set(kk,[]);SPI.get(kk).push(i)}}return (SPI.get(k)||[]).slice()};
-window.__m=21;function spInfo(k){
+window.__m=22;function spInfo(k){
   let b;
   if(ROSTER[k]){const x=SPX[k]||[];b={e:ROSTER[k].e,name:rName(k),bio:rBio(k),sci:x[0],st:x[1],roster:true,r:ROSTER[k].r}}
   else if(EXTRA[k]){const x=EXTRA[k];b={e:x[0],name:isEn()?x[2]:x[1],bio:isEn()?x[4]:x[3],sci:x[5],st:x[6],r:x[7],threat:isEn()?x[9]:x[8]}}
@@ -5168,7 +5209,7 @@ function extMassHTML(x0){const x=extGet(x0);if(extEditId===x.id&&canEditCards())
     ${(y.gone||[]).length?`<div class="rs-lbl">${T("exGone")}</div><div class="rs-chips">${y.gone.map(n=>`<span>${esc(n)}</span>`).join("")}</div>`:""}
     ${y.survived?`<p class="ex-surv">🌱 ${esc(y.survived)}</p>`:""}${y.more?`<div class="voice rt">${richText(y.more)}</div>`:""}
     <div class="ex-ft">${extSrc(x)}${extEdBtn(x)}</div></div></li>`}
-window.__m=22;function extHumanHTML(x0){const x=extGet(x0);if(extEditId===x.id&&canEditCards())return `<article class="ex-h" id="ex-${x.id}">${extEditHTML(x)}</article>`;
+window.__m=23;function extHumanHTML(x0){const x=extGet(x0);if(extEditId===x.id&&canEditCards())return `<article class="ex-h" id="ex-${x.id}">${extEditHTML(x)}</article>`;
   const y=isEn()?x.en:x.ar;
   return `<article class="ex-h" id="ex-${x.id}">${x.img?`<figure class="ex-ph"><img src="${esc(x.img)}" alt="${esc(y.name)}" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;const i=this,u=i.src;setTimeout(()=>{i.src=u+(u.includes('?')?'&':'?')+'r=1'},2500)}else this.closest('figure').remove()"><figcaption>📷 ${esc(y.credit||"")}</figcaption></figure>`:""}<div class="ex-yr"><span>${x.emoji}</span><b>${esc(x.year)}</b></div>
     <h3>${esc(y.name)}</h3><div class="ex-where">📍 ${esc(y.where)}</div><p class="ex-wh">${esc(y.when)}</p>
@@ -5332,7 +5373,7 @@ const CONF=[
  src:[["CNN, 23 Oct 2026", "https://edition.cnn.com/2026/10/23/climate/iran-war-persian-gulf-oil-spills-pollution"], ["Scientific American", "https://www.scientificamerican.com/article/the-war-in-iran-is-supercharging-an-ecological-crisis-in-the-persian-gulf/"], ["The National, 3 Oct 2026", "https://www.thenationalnews.com/news/uae/2026/10/03/gulf-nations-urged-to-form-ecological-union-as-study-suggest-iran-war-caused-unprecedented-damage/"], ["Al Jazeera, 9 Sep 2026", "https://www.aljazeera.com/news/2026/9/9/why-us-iran-war-over-hormuz-is-threatening-the-gulfs-waters"], ["Arab News: oil spills and Gulf marine life", "https://www.arabnews.com/middle-east/how-iran-war-oil-spills-are-threatening-gulf-marine-life-tourism-and-coastal-communities-3011394"], ["MEED: US–Iran deal", "https://www.meed.com/us-iran-deal-sets-hormuz-road-map"]]}
 ];
 const WAR_CAT="الحروب والبيئة";
-window.__m=23;function atWar(){return CONF.map(c=>({k:"w",id:c.id,lat:c.ll[0],lon:c.ll[1],c}))}
+window.__m=24;function atWar(){return CONF.map(c=>({k:"w",id:c.id,lat:c.ll[0],lon:c.ll[1],c}))}
 function atWarCard(id){const c=CONF.find(x=>x.id===id);if(!c)return "";const en=isEn(),x=en?c.en:c.ar,near=atPieces().filter(p=>d3.geoDistance([c.ll[1],c.ll[0]],[p.lon,p.lat])*180/Math.PI<=c.r+1.5).sort((a,b)=>String(b.raw.createdAt).localeCompare(String(a.raw.createdAt))).slice(0,4);
   return `<div class="at-k">⚔️ ${T("atWarK")}</div><h3>${esc(x.name)}</h3><div class="at-meta">${esc(x.st)}</div>${c.img?`<figure class="at-wimg"><img src="${esc(c.img)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${c.credit?`<figcaption>📷 ${esc(c.credit)}</figcaption>`:""}</figure>`:""}<p class="at-wenv">${esc(x.env)}</p>
   ${x.ax?`<div class="at-ax"><b class="at-axh">${T("atWarAx")}</b>${x.ax.map(a=>`<div class="at-axi"><span class="at-axe">${a[0]}</span><div><b>${esc(a[1])}</b><p>${esc(a[2])}</p></div></div>`).join("")}</div>`:""}
@@ -5542,7 +5583,7 @@ const MIGR=[
 ];
 let MG_M=new Date().getMonth();
 const mgMonth=i=>{try{return new Intl.DateTimeFormat(isEn()?"en":"ar",{month:"long"}).format(new Date(2026,i,1))}catch(e){return String(i+1)}};
-window.__m=24;function mgStage(m,mo){let s=m.st[0];for(const x of m.st)if(x[0]<=mo)s=x;return s}
+window.__m=25;function mgStage(m,mo){let s=m.st[0];for(const x of m.st)if(x[0]<=mo)s=x;return s}
 function mgPos(m,mo){return m.at?m.path[m.at[mo]]:null}
 function mgPieces(m){const keys=m.match.map(k=>/[a-z]/i.test(k)?new RegExp("\\b"+k,"i"):rsNorm(k));
   return (items||[]).filter(raw=>{if(!raw||!raw.headline||raw._draft)return false;const t=[raw.headline,raw.angle,raw.dispatch,raw.en&&raw.en.headline,raw.en&&raw.en.angle].join(" "),n=rsNorm(t);return keys.some(k=>typeof k==="string"?n.includes(k):k.test(t))})}
@@ -5804,7 +5845,7 @@ if(!window.SHUHUD_STANDALONE){const SIC=new Map(),sfx=u=>{if(!SIC.has(u))SIC.set
     nodes.forEach(n=>{const u=n.getAttribute(attr)||"";if(!u.startsWith("https://alshuhud.org/"))return;n.dataset.site=u;n.removeAttribute(attr);sfx(u).then(d=>{if(d&&n.dataset.site===u)n.setAttribute(attr,d)})})}};
   new MutationObserver(ms=>ms.forEach(m=>{m.addedNodes.forEach(n=>{if(n.nodeType===1)fix(n)});if(m.type==="attributes")fix(m.target)})).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","poster"]})}
 const vidTag=(m,f)=>m.poster?`<video src="${esc(mSrc(f))}" poster="${esc(/^media\/g_/.test(m.poster.url||"")&&Date.now()-Date.parse(m.createdAt||0)<9e5?"https://raw.githubusercontent.com/alshuhud/shuhud/main/"+m.poster.url:mView(m.poster))}" controls playsinline preload="none"></video>`:(()=>{const mm=/\/media\/([^/?#]+)\.(mp4|webm)$/i.exec(mSrc(f));return mm&&THUMBS.has(mm[1]+"."+mm[2])?`<video src="${esc(mSrc(f))}" poster="/media/t/${esc(mm[1])}.webp" controls playsinline preload="none"></video>`:`<video src="${esc(mSrc(f))}#t=2" controls playsinline preload="metadata"></video>`})();
-window.__m=25;function mediaHTML(m){
+window.__m=26;function mediaHTML(m){
   const files=Array.isArray(m.files)?m.files:[];const isVid=f=>String(f.mime||"").startsWith("video/");
   let body="";
   const mdir=m.lang==="en"?"ltr":m.lang==="ar"?"rtl":(isEn()?"ltr":"rtl");
@@ -5960,7 +6001,7 @@ async function ghDel(m){
 }
 /* a photo added in the standalone newsroom to a piece that came from Claude: kept in pieces-gh.json as a small overlay {id,imageUrl,_photo} (local.js merges it over the piece) */
 async function ghSetPiecePhoto(id,url,cr="",src=""){await ghSaveList(l=>{const k=l.findIndex(x=>x.id===id);if(k>=0){l[k]={...l[k],imageUrl:url,imageCredit:cr,imageSrc:src};return l}return [...l,{id,imageUrl:url,imageCredit:cr,imageSrc:src,_photo:true}]},(url?"Piece photo: ":"Piece photo removed: ")+id,GH.pieces)}
-window.__m=26;function renderGh(){const box=$("#gh-box"),btn=$("#gh-link");if(!box)return;const on=ghMode();btn.hidden=!on||!!ghTok();$("#gh-unlink").hidden=!on||!ghTok();if(!on)box.hidden=true}
+window.__m=27;function renderGh(){const box=$("#gh-box"),btn=$("#gh-link");if(!box)return;const on=ghMode();btn.hidden=!on||!!ghTok();$("#gh-unlink").hidden=!on||!ghTok();if(!on)box.hidden=true}
 $("#gh-link").onclick=()=>{$("#gh-box").hidden=!$("#gh-box").hidden};
 $("#gh-unlink").onclick=()=>{try{localStorage.removeItem(GH.key)}catch(e){}renderMedia();renderPartners()};
 $("#gh-save").onclick=async()=>{const t=$("#gh-tok").value.trim();if(!t)return;try{localStorage.setItem(GH.key,t)}catch(e){}
