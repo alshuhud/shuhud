@@ -157,7 +157,7 @@ SC = ('<div class="sc">' + "".join(f'<a href="{e(href(x))}" target="_blank" rel=
 FOOT_EN = f"""<footer><div class="wrap">{SC}<a href="https://alshuhud.substack.com/" target="_blank" rel="noopener" style="display:block;margin:0 auto 14px;padding:10px 14px;max-width:560px;border:1px solid #c9921f;border-radius:12px;text-decoration:none;color:inherit;text-align:center">📬 The Shuhud weekly: one story in your inbox every week, free · <b>Subscribe</b></a>Shuhud · شهود: Human crises, as the other species live them. <a href="{BASE}?lang=en">alshuhud.org</a> · <a href="{BASE}en/privacy/">Privacy</a></div></footer>
 </body></html>
 """
-FOOT = f"""<footer><div class="wrap">{SC}<a href="https://alshuhud.substack.com/" target="_blank" rel="noopener" style="display:block;margin:0 auto 14px;padding:10px 14px;max-width:560px;border:1px solid #c9921f;border-radius:12px;text-decoration:none;color:inherit;text-align:center">📬 نشرة شهود الأسبوعية: قصة واحدة كل أسبوع في بريدك، مجاناً · <b>اشترك</b></a>شهود · Shuhud — أزمات البشر كما تعيشها الكائنات الأخرى. <a href="{BASE}">alshuhud.org</a> · <a href="{BASE}privacy/">الخصوصية</a></div></footer>
+FOOT = f"""<footer><div class="wrap">{SC}<a href="https://alshuhud.substack.com/" target="_blank" rel="noopener" style="display:block;margin:0 auto 14px;padding:10px 14px;max-width:560px;border:1px solid #c9921f;border-radius:12px;text-decoration:none;color:inherit;text-align:center">📬 نشرة شهود الأسبوعية بالإنجليزية: قصة واحدة كل أسبوع في بريدك، مجاناً · <b>اشترك</b></a>شهود · Shuhud — أزمات البشر كما تعيشها الكائنات الأخرى. <a href="{BASE}">alshuhud.org</a> · <a href="{BASE}privacy/">الخصوصية</a></div></footer>
 </body></html>
 """
 
