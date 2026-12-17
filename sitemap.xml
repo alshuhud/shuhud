@@ -2,6 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://alshuhud.org/</loc><lastmod>2026-12-17</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://alshuhud.org/p/</loc><lastmod>2026-12-17</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alshuhud.org/p/giantclam-gbr</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
+  <url><loc>https://alshuhud.org/en/p/giantclam-gbr</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
+  <url><loc>https://alshuhud.org/p/saharancheetah-hoggar</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
+  <url><loc>https://alshuhud.org/en/p/saharancheetah-hoggar</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
+  <url><loc>https://alshuhud.org/p/hornbill-sabah</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
+  <url><loc>https://alshuhud.org/en/p/hornbill-sabah</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/p/asiaele-udawalawe</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/en/p/asiaele-udawalawe</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/p/stork-spain</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
@@ -362,6 +368,8 @@
   <url><loc>https://alshuhud.org/en/tag/brazil</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/uk</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/uk</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/tag/australia</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/en/tag/australia</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/amazon</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/amazon</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/ecuador</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
@@ -370,10 +378,10 @@
   <url><loc>https://alshuhud.org/en/tag/uae</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/antarctica</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/antarctica</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
-  <url><loc>https://alshuhud.org/tag/australia</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
-  <url><loc>https://alshuhud.org/en/tag/australia</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/spain</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/spain</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/tag/algeria</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/en/tag/algeria</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/pacific</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/pacific</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/peru</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
@@ -386,6 +394,8 @@
   <url><loc>https://alshuhud.org/en/tag/syria</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/canada</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/canada</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/tag/malaysia</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/en/tag/malaysia</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/egypt</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/egypt</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/birds</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
@@ -398,10 +408,10 @@
   <url><loc>https://alshuhud.org/en/tag/land-mammals</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/reptiles</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/reptiles</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
-  <url><loc>https://alshuhud.org/tag/invertebrates</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
-  <url><loc>https://alshuhud.org/en/tag/invertebrates</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/felines</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/felines</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/tag/invertebrates</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/en/tag/invertebrates</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/primates</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/primates</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/corals</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
