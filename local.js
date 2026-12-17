@@ -13,7 +13,7 @@
   /* the public reader page shows only the tracker items the editor chose (data/monitor.json), not the unsorted hourly feed */
   if(window.SHUHUD_READER)FILES.monitor=["data/monitor.json"];
   const remote={dispatches:[],monitor:[],species:[],media:[],partners:[],reserves:[],extinct:[]},subs=[];let remoteAt={};
-  async function loadRemote(col){const parts=await Promise.all(FILES[col].map(async f=>{try{const r=await fetch(f+"?t="+Date.now(),{cache:"no-store"});return r.ok?await r.json():null}catch(e){return null}}));if(parts.some(Boolean)){remote[col]=parts.filter(Boolean).flat();remoteAt[col]=new Date()}}
+  async function loadRemote(col){const parts=await Promise.all(FILES[col].map(async f=>{try{const r=await fetch("/"+f+"?t="+Date.now(),{cache:"no-store"});return r.ok?await r.json():null}catch(e){return null}}));if(parts.some(Boolean)){remote[col]=parts.filter(Boolean).flat();remoteAt[col]=new Date()}}
   async function merged(col){
     const loc=await getAll();const map=new Map();
     (remote[col]||[]).forEach(d=>map.set(d.id,{...(map.get(d.id)||{}),...d,_remote:true}));
@@ -66,7 +66,7 @@
   /* new version on the site? reload once, so the home-screen app is never stuck on an old copy */
   /* the update reload adds ?v=<build> only to skip the browser cache; once loaded, the address goes back to plain alshuhud.org */
   try{const q=new URLSearchParams(location.search);if(q.has("v")){q.delete("v");const rest=q.toString();history.replaceState(history.state,"",location.pathname+(rest?"?"+rest:"")+location.hash)}}catch(e){}
-  async function checkVersion(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
+  async function checkVersion(){try{const r=await fetch("/version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&window.SHUHUD_BUILD&&v!==window.SHUHUD_BUILD){const k="shuhud-reloaded-"+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+v+location.hash)}}}catch(e){}}
   checkVersion();document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkVersion()});
   /* the site as an app: offline copy (sw.js, network first); the install button itself is #inst-btn in index.html */

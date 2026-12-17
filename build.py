@@ -1,6 +1,9 @@
 # Builds newsroom.html (the editor's standalone app, pass it as argv[2]) and the public index.html/reader.html from the shared page source (shuhud.html).
 import re,sys,time,json
 src=open(sys.argv[1],encoding='utf8').read()
+import re as _re
+# the /_blob/ font copies exist only in the Claude version; on the site they were three 404s on every visit before /fonts/ (17 Dec 2026)
+src=_re.sub(r'url\("/_blob/[0-9a-f]+"\) format\("woff2"\),','',src)
 src=re.sub(r'<link rel="apple-touch-icon"[^>]*>\n?','',src); src=re.sub(r'<link rel="icon"[^>]*>\n?','',src)
 head='''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="شهود"><meta name="theme-color" content="#0b1712">
