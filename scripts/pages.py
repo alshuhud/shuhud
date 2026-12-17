@@ -4,7 +4,7 @@
 import json, os, re, html, glob, datetime
 
 # Cloudflare Web Analytics (free, no cookies)
-CFWA='<!-- Cloudflare Web Analytics --><script type=\'module\' src=\'https://static.cloudflareinsights.com/beacon.min.js\' data-cf-beacon=\'{"token": "729a651c282448f48d9b144cfcefabd8"}\'></script><!-- End Cloudflare Web Analytics -->\n'
+CFWA="""<!-- Cloudflare Web Analytics (the editor's own devices skip it after visiting ?me=1 once; ?me=0 undoes it) --><script>(function(){try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem("shuhud-me","1");if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem("shuhud-me");if(localStorage.getItem("shuhud-me"))return}catch(e){}var s=document.createElement("script");s.defer=true;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token": "729a651c282448f48d9b144cfcefabd8"}');document.head.appendChild(s)})();</script><!-- End Cloudflare Web Analytics -->\n"""
 BASE = "https://alshuhud.org/"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)

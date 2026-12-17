@@ -33,7 +33,7 @@ seo=f'''<title>شهود · Shuhud | أزمات البشر كما تعيشها ا
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"شهود","alternateName":"Shuhud","url":"{BASE}","logo":"{BASE}icon-512.png","description":"{DESC_EN}","inLanguage":["ar","en"],"email":"contact@alshuhud.org","sameAs":{SAME}}}</script>
 '''
 # Cloudflare Web Analytics (free, no cookies): public pages only, not newsroom.html
-CFWA='<!-- Cloudflare Web Analytics --><script type=\'module\' src=\'https://static.cloudflareinsights.com/beacon.min.js\' data-cf-beacon=\'{"token": "729a651c282448f48d9b144cfcefabd8"}\'></script><!-- End Cloudflare Web Analytics -->\n'
+CFWA="""<!-- Cloudflare Web Analytics (the editor's own devices skip it after visiting ?me=1 once; ?me=0 undoes it) --><script>(function(){try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem("shuhud-me","1");if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem("shuhud-me");if(localStorage.getItem("shuhud-me"))return}catch(e){}var s=document.createElement("script");s.defer=true;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token": "729a651c282448f48d9b144cfcefabd8"}');document.head.appendChild(s)})();</script><!-- End Cloudflare Web Analytics -->\n"""
 rhead=head.replace('href="manifest.webmanifest"','href="reader.webmanifest"').replace('</head>',seo+CFWA+'</head>')
 rsrc=src.replace('<script>window.SHUHUD_BUILD=','<script>window.SHUHUD_READER=true;window.SHUHUD_BUILD=',1).replace('<title>شهود</title>','',1)
 # the public page carries none of the newsroom's tools: their markup is cut out, and lookups of the removed elements get a harmless stand-in
