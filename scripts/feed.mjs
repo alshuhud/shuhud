@@ -68,7 +68,7 @@ const OFFTOPIC_CS = /\bICE\b/;
 const OFFTOPIC7 = /(?<!أمطار|الأمطار|فيضانات)(?:^|\s)(?:إلى |من |في |و|ب|خارج |داخل |عن |مع |بين |عاصمة )سيول(?!ة| جارفة| وفيضانات| غزيرة| عارمة)|(?:^|\s)(?:ال)?أفلام(?:\s|$)|(?:^|\s)فيلم(?! وثائقي)|(?:^|\s)(?:ال)?سينما(?:\s|$)|هوليوود|مسلسل|\bmine (?:explosion|blast|collapse|fire|accident|disaster|cave-in)|\b(?:trapped|dead|killed) miners|\bminers? (?:trapped|killed|dead|die|died)|(?:انفجار|انهيار|حادث|حريق) (?:في )?منجم|عمال (?:ال)?مناجم? (?:محاصر|عالق)|(?:محاصرين|عالقين) (?:في|داخل) منجم|مصرع متسلق|سبايدر مان|spider-?man|البنك المركزي|«المركزي|central bank|banque centrale|natalit|(?:baisse|hausse) des naissances|birth ?rates?|fertility rates?|معدلا?ت? (?:ال)?(?:مواليد|ولادات|خصوبة)|تجسس|spy(?:ing)? devices?|espionnage/i;
 // drugs (cocaine tsunami, smugglers), unless the story is about forests or rivers (narco-deforestation)
 const DRUGS = /كوكايين|مخدرات|cocaine|cocaïne|drug traffick|narco|trafic de drogue/i, DRUG_ENV = /forest|غاب|deforest|déforest|forêt|river|نهر/i;
-const OFFTOPIC6 = /financial markets?|stock markets?|shareholders?|\binvestors? (?:reward|punish|ignore)|الأسواق المالية|البورصة|المساهمين|malware|spyware|cyber\w*|hackers?|computer virus|installed (?:a )?virus|سيناتور|مجلس الشيوخ|الكونغرس|روبيو|\bRubio\b|figurine|Faberg|auctioned|\bboxers?\b|boxing|heavyweight|toxic legacy|on thin ice|جبايات|الجبايات|ضريبي|ضرائب|\btax (?:breaks?|cuts?|relief|credits?|rises?|hikes?|rebates?)|\btaxes\b|(?:ال)?شراكة (?:ال)?استراتيجية|strategic partnership|Pok[eé]mon|بوكيمون|\bvideo games?\b|\bNBA\b|World Cup|كأس العالم|Tiger Woods|White Tiger|Leopard \d|special military operation|water cannons?|مدافع المياه|خراطيم المياه|\bties\b[^.]*\btoxic|\b(?:US|U\.S\.|American|Russian|Iranian) soil|\bhostages?\b|رهائن|innovation cluster|proven reserves|Mining and Processing Plant|New Year'?s tree|Christmas tree|شجرة الميلاد|كاسحة الجليد|brain implants?|غرسات دماغية|كيس بلاستيكي|بن غفير|\bBen[- ]Gvir\b|نتنياهو|\bNetanyahu\b|رذاذ المياه|يفتتح مستشفى|افتتاح مستشفى|\bopens? (?:a )?hospital|حزب الله|\bHezbollah\b|\bHizbullah\b|مكاسب سياسية|المكاسب السياسية|political gains|البيئة الحاضنة|بيئته الحاضنة|عصب البيئة|بيئة المقاومة|بيئة الحزب|\bcricket\b|كريكيت|الكريكيت|\bIPL\b|\bPSL\b|Mitch Marsh/i;
+const OFFTOPIC6 = /financial markets?|stock markets?|shareholders?|\binvestors? (?:reward|punish|ignore)|الأسواق المالية|البورصة|المساهمين|malware|spyware|cyber\w*|hackers?|computer virus|installed (?:a )?virus|سيناتور|مجلس الشيوخ|الكونغرس|روبيو|\bRubio\b|figurine|Faberg|auctioned|\bboxers?\b|boxing|heavyweight|toxic legacy|on thin ice|جبايات|الجبايات|ضريبي|ضرائب|\btax (?:breaks?|cuts?|relief|credits?|rises?|hikes?|rebates?)|\btaxes\b|(?:ال)?شراكة (?:ال)?استراتيجية|strategic partnership|Pok[eé]mon|بوكيمون|\bvideo games?\b|\bNBA\b|World Cup|كأس العالم|Tiger Woods|White Tiger|Leopard \d|special military operation|water cannons?|مدافع المياه|خراطيم المياه|\bties\b[^.]*\btoxic|\b(?:US|U\.S\.|American|Russian|Iranian) soil|\bhostages?\b|رهائن|innovation cluster|proven reserves|Mining and Processing Plant|New Year'?s tree|Christmas tree|شجرة الميلاد|كاسحة الجليد|brain implants?|غرسات دماغية|كيس بلاستيكي|بن غفير|\bBen[- ]Gvir\b|نتنياهو|\bNetanyahu\b|رذاذ المياه|يفتتح مستشفى|افتتاح مستشفى|\bopens? (?:a )?hospital|حزب الله|\bHezbollah\b|\bHizbullah\b|مكاسب سياسية|المكاسب السياسية|political gains|البيئة الحاضنة|بيئته الحاضنة|عصب البيئة|بيئة المقاومة|بيئة الحزب|\bcricket\b|كريكيت|الكريكيت|\bIPL\b|\bPSL\b|Mitch Marsh|رونالدو|\bRonaldo\b|ميسي|\bMessi\b|كرة القدم|المنتخب|الدوري (?:الإنجليزي|الإسباني|السعودي|الإيطالي|الأوروبي)|ريال مدريد|برشلونة|\bPremier League\b|Champions League|دوري أبطال/i;
 // space missions from NASA's feed (Mars rovers, probes, telescopes) are not Earth's crises
 const SPACE = /Perseverance|Curiosity|\bMars\b|Martian|Europa Clipper|Artemis|\blunar\b|\bmoon\b|Jupiter|Saturn|telescope|\bWebb\b|Hubble|astronaut|space station/i;
 // 4 Dec 2026 (the editor): sport (a team named Nahdat Berkane matched «بركان», volcano), Christmas and church news, company acquisitions
@@ -123,6 +123,8 @@ const link = (block) => { const a = block.match(/<link[^>]*href="([^"]+)"/i); re
 const hash = (s) => { let h = 5381; for (const c of s) h = ((h << 5) + h + c.charCodeAt(0)) | 0; return (h >>> 0).toString(36); };
 
 // ReliefWeb (10 Dec 2026) goes through the general filter: many of its reports are about fighting, not nature
+// sports sections of news sites (Al Jazeera's "بيئات متنوعة" for Ronaldo read as environment, 19 Dec 2026)
+const SPORT_URL = /\/(?:sports?|football|soccer)\//i;
 const TRUSTED = new Set(["GDACS", "USGS", "NASA Earth Observatory", "UNEP", "WMO", "NOAA"]);
 export function parse(xml, [source, , lang, filter]) {
   const blocks = xml.match(/<item[\s>][\s\S]*?<\/item>|<entry[\s>][\s\S]*?<\/entry>/gi) || [];
@@ -130,7 +132,7 @@ export function parse(xml, [source, , lang, filter]) {
     const title = tag(b, "title"), url = link(b).trim(), summary = tag(b, "description") || tag(b, "summary");
     const when = tag(b, "pubDate") || tag(b, "published") || tag(b, "updated") || tag(b, "dc:date");
     const d = new Date(when); const at = isNaN(d) ? new Date().toISOString() : d.toISOString();
-    if (!title || !url) return null;
+    if (!title || !url || SPORT_URL.test(url)) return null;
     const txt = title + " " + summary;
     // every outlet must name a subject of the platform in the headline itself; disaster monitors and science agencies are trusted as they are
     if (filter instanceof RegExp ? !filter.test(title) : TRUSTED.has(source) ? !keepTrusted(title, source) : !keepGeneral(title)) return null;
@@ -156,7 +158,7 @@ async function main() {
   const path = "data/feed.json";
   let old = []; try { old = JSON.parse(readFileSync(path, "utf8")); } catch {}
   // stored headlines from general feeds are checked again, so a looser earlier rule leaves nothing behind
-  old = old.filter((x) => TRUSTED.has(x.source) ? keepTrusted(x.text, x.source) : keepGeneral(x.text));
+  old = old.filter((x) => !SPORT_URL.test(x.url || "")).filter((x) => TRUSTED.has(x.source) ? keepTrusted(x.text, x.source) : keepGeneral(x.text));
   for (const x of old) { if (isGood(x.text)) { x.good = true; x.category = "الطبيعة تتعافى"; } else delete x.good; }
   const seen = new Map(old.map((x) => [x.id, x]));
   const norm = (t) => t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, "").slice(0, 80);
