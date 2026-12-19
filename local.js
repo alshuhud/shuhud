@@ -13,7 +13,7 @@
   /* the public reader page shows only the tracker items the editor chose (data/monitor.json), not the unsorted hourly feed */
   if(window.SHUHUD_READER)FILES.monitor=["data/monitor.json"];
   const remote={dispatches:[],monitor:[],species:[],media:[],partners:[],reserves:[],extinct:[]},subs=[];let remoteAt={};
-  async function loadRemote(col){const parts=await Promise.all(FILES[col].map(async f=>{try{const r=await fetch("/"+f+"?t="+Date.now(),{cache:"no-store"});return r.ok?await r.json():null}catch(e){return null}}));if(parts.some(Boolean)){remote[col]=parts.filter(Boolean).flat();remoteAt[col]=new Date()}}
+  async function loadRemote(col){const parts=await Promise.all(FILES[col].map(async f=>{try{const pf=window.__pf&&window.__pf[f];if(pf){delete window.__pf[f];return await pf}const r=await fetch("/"+f+"?t="+Date.now(),{cache:"no-store"});return r.ok?await r.json():null}catch(e){return null}}));if(parts.some(Boolean)){remote[col]=parts.filter(Boolean).flat();remoteAt[col]=new Date()}}
   async function merged(col){
     const loc=await getAll();const map=new Map();
     (remote[col]||[]).forEach(d=>map.set(d.id,{...(map.get(d.id)||{}),...d,_remote:true}));
@@ -24,14 +24,14 @@
   function snap(list){const docs=list.map(d=>({id:d.id,exists:true,data:()=>{const {id,...rest}=d;return rest},metadata:{}}));return {docs,size:docs.length,empty:!docs.length,docChanges:()=>[],metadata:{}}}
   function query(col,ord,dir,lim){return {
     orderBy:(f,d="asc")=>query(col,f,d,lim),limit:n=>query(col,ord,dir,n),where:()=>query(col,ord,dir,lim),
-    async get(){await ready;let l=await merged(col);if(ord)l.sort((a,b)=>String(a[ord]||"")<String(b[ord]||"")?(dir==="desc"?1:-1):(dir==="desc"?-1:1));if(lim)l=l.slice(0,lim);return snap(l)},
+    async get(){await readyOf(col);let l=await merged(col);if(ord)l.sort((a,b)=>String(a[ord]||"")<String(b[ord]||"")?(dir==="desc"?1:-1):(dir==="desc"?-1:1));if(lim)l=l.slice(0,lim);return snap(l)},
     onSnapshot(next,err){const s={run:async()=>{try{next(await this.get())}catch(e){err&&err(e)}}};s.run=s.run.bind(this);subs.push(s);s.run();return ()=>{const k=subs.indexOf(s);if(k>=0)subs.splice(k,1)}},
     doc(id=uid()){return {id,path:col+"/"+id,
       async set(data){await put(col+"/"+id,data);notify()},
       async update(data){const cur=(await merged(col)).find(d=>d.id===id)||{};const {_remote,...base}=cur;await put(col+"/"+id,{...base,...data});notify()},
       async delete(){await put(col+"/"+id,{__deleted:true});notify()},
-      async get(){await ready;const d=(await merged(col)).find(x=>x.id===id);return {id,exists:!!d,data:()=>d,metadata:{}}},
-      onSnapshot(next){(async()=>{await ready;const d=(await merged(col)).find(x=>x.id===id);next({id,exists:!!d,data:()=>d,metadata:{}})})();return ()=>{}}
+      async get(){await readyOf(col);const d=(await merged(col)).find(x=>x.id===id);return {id,exists:!!d,data:()=>d,metadata:{}}},
+      onSnapshot(next){(async()=>{await readyOf(col);const d=(await merged(col)).find(x=>x.id===id);next({id,exists:!!d,data:()=>d,metadata:{}})})();return ()=>{}}
     }},
     async add(data){const r=this.doc();await r.set(data);return r},
     collection(){return query(col)}
@@ -40,7 +40,9 @@
 
   async function refresh(){await Promise.all(Object.keys(FILES).map(loadRemote));notify();window.dispatchEvent(new CustomEvent("shuhud-remote",{detail:remoteAt}))}
   /* draw nothing until the site's files have arrived once (or 8 s without a network): otherwise copies kept in this browser flash old pieces on reload */
-  const ready=Promise.race([refresh(),new Promise(ok=>setTimeout(ok,8000))]);setInterval(refresh,10*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+  const RC={},T8=()=>new Promise(ok=>setTimeout(ok,8000));Object.keys(FILES).forEach(c=>{if(!(c==="dispatches"&&window.__pfLite))RC[c]=Promise.race([loadRemote(c),T8()])});
+  /* home page: draw the cards from pieces-lite.json first (built by scripts/pages.py), then the full pieces replace them silently */
+  if(window.__pfLite)RC.dispatches=Promise.race([(async()=>{const gp=window.__pf&&window.__pf["data/pieces-gh.json"],full=new Promise(ok=>document.readyState!=="loading"?ok():document.addEventListener("DOMContentLoaded",ok,{once:true})).then(()=>loadRemote("dispatches"));const l=await window.__pfLite,g=await (gp||null);if(Array.isArray(l)&&l.length&&!remoteAt.dispatches){remote.dispatches=[...l,...(Array.isArray(g)?g:[])];full.then(()=>notify());return}await full})(),T8()]);const ready=Promise.all(Object.values(RC)).then(()=>{notify();window.dispatchEvent(new CustomEvent("shuhud-remote",{detail:remoteAt}))});const readyOf=c=>RC[c]||ready;setInterval(refresh,10*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
 
   /* photos: kept in this browser as data URLs */
   const assets={async upload(blob){const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(blob)});return {id:uid(),url,sizeBytes:blob.size,contentType:blob.type}},async delete(){},async list(){return {assets:[],usage:{}}}};

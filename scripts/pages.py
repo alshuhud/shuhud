@@ -716,3 +716,13 @@ with open(OG_PATH, "w", encoding="utf8") as fh:
     json.dump(OG, fh, ensure_ascii=False, indent=0)
 with open(WIKI_PATH, "w", encoding="utf8") as fh:
     json.dump(WIKI, fh, ensure_ascii=False, indent=0)
+
+# pieces-lite.json: the home page's first draw (cards only: no full texts, no English), so the site shows its pieces
+# after ~50 KB instead of ~530 KB; local.js swaps in the full pieces.json as soon as it arrives (19 Dec 2026)
+try:
+  _all=json.load(open('data/pieces.json',encoding='utf8'))
+  _drop={'en','dispatch','figures','sources','impacts','fact','question','cineText'}
+  _lite=[{k:v for k,v in p.items() if k not in _drop} for p in _all if isinstance(p,dict)]
+  open('data/pieces-lite.json','w',encoding='utf8').write(json.dumps(_lite,ensure_ascii=False,separators=(',',':')))
+except Exception as _e:
+  print('pieces-lite.json not written:',_e)
