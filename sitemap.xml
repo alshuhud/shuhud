@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://alshuhud.org/</loc><lastmod>2026-12-19</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://alshuhud.org/p/</loc><lastmod>2026-12-19</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alshuhud.org/p/cardinaltetra-barcelos</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+  <url><loc>https://alshuhud.org/en/p/cardinaltetra-barcelos</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/p/indochineseleopard-dawna</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/en/p/indochineseleopard-dawna</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/p/yellowleggedgull-beirut</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
@@ -366,16 +368,16 @@
   <url><loc>https://alshuhud.org/en/tag/gulf</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/indonesia</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/indonesia</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
-  <url><loc>https://alshuhud.org/tag/india</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
-  <url><loc>https://alshuhud.org/en/tag/india</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/brazil</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/brazil</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/tag/india</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/en/tag/india</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/tag/amazon</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/en/tag/amazon</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/uk</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/uk</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/australia</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/australia</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
-  <url><loc>https://alshuhud.org/tag/amazon</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
-  <url><loc>https://alshuhud.org/en/tag/amazon</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/ecuador</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/ecuador</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/uae</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
