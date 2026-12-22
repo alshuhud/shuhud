@@ -1,6 +1,7 @@
 // Hourly free tracker: reads environmental RSS feeds and writes data/feed.json.
 // Runs on GitHub Actions; needs no AI and no Claude credit.
 import { readFileSync, writeFileSync } from "node:fs";
+import { confWatch } from "./confwatch.mjs";
 
 // [name, url, language, filter]: filter true = keep only environmental stories (general news feeds); a RegExp = keep titles matching it
 const FEEDS = [
@@ -135,6 +136,8 @@ const hash = (s) => { let h = 5381; for (const c of s) h = ((h << 5) + h + c.cha
 // ReliefWeb (10 Dec 2026) goes through the general filter: many of its reports are about fighting, not nature
 // sports sections of news sites (Al Jazeera's "بيئات متنوعة" for Ronaldo read as environment, 19 Dec 2026)
 const SPORT_URL = /\/(?:sports?|football|soccer)\//i;
+// every fetched headline, before the topic filter, for the war watch (confwatch.mjs)
+export const RAW = [];
 const TRUSTED = new Set(["GDACS", "USGS", "NASA Earth Observatory", "UNEP", "WMO", "NOAA"]);
 export function parse(xml, [source, , lang, filter]) {
   const blocks = xml.match(/<item[\s>][\s\S]*?<\/item>|<entry[\s>][\s\S]*?<\/entry>/gi) || [];
@@ -143,6 +146,7 @@ export function parse(xml, [source, , lang, filter]) {
     const when = tag(b, "pubDate") || tag(b, "published") || tag(b, "updated") || tag(b, "dc:date");
     const d = new Date(when); const at = isNaN(d) ? new Date().toISOString() : d.toISOString();
     if (!title || !url || SPORT_URL.test(url)) return null;
+    RAW.push({ t: title, at, src: source });
     const txt = title + " " + summary;
     // every outlet must name a subject of the platform in the headline itself; disaster monitors and science agencies are trusted as they are
     if (filter instanceof RegExp ? !filter.test(title) : TRUSTED.has(source) ? !keepTrusted(title, source) : !keepGeneral(title)) return null;
@@ -210,6 +214,7 @@ async function main() {
   console.log("duplicates merged", sorted.length - kept.length);
   const all = kept.sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 500);
   writeFileSync(path, JSON.stringify(all));
+  try { confWatch(RAW.filter((r) => Date.parse(r.at) > cutoff)); } catch (e) { console.log("conf-watch failed", e.message); }
   console.log("added", added, "total", all.length);
 }
 if (process.argv[1] && process.argv[1].endsWith("feed.mjs")) main();
