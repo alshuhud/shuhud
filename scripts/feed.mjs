@@ -92,7 +92,12 @@ const offExtra = (t) => OFFTOPIC5.test(t) || (STRIKES.test(t) && !OILX.test(t)) 
 // (unless oil or tankers), coal-industry business, rumour denials, prizes of other fields, stunts and oddities
 const OFFTOPIC8 = /mining accidents|coal miners|coal tragedy|miners keep getting trapped|rescue efforts at (?:a )?(?:coal )?mine|(?:عامل|عاملاً|عمال)\S* (?:\S+ ){0,2}(?:داخل|في) منجم|خبيئة|أثرية|رمسيس|archaeolog|pharaoh|^سيول(?:\s*:|\s+(?:تنفي|تعتزم|وواشنطن|تؤكد|تدين|تحتج|تستدعي|ترد|تطالب))|كوريا الشمالية|North Korea|ballistic|باليستي|mln tons|transport tariff|bln losses|coal companies|Gazprom|railway terminal|PIK reactor|(?:defensive|attacking) AI|Kaspersky|French Bee|إشارة طوارئ|وزير الخارجية|العلاقات الثنائية|يقين|شائعات|name change|Trump.s Face|Former marine|extradit|مدينة ملاه|نوبل|\bNobel\b|wider conflict|holiday cards|honors the legacy|Congressman|أوراق (?:ال)?عملة|banknotes|ثلث الإسرائيليين|الصحفيون يدفعون|marathon|ماراثون|طعام الكلاب|إلى طائرات مسيّرة|جيل زد|\bGen Z\b|question of caste|fly spacecraft|بلسعات النحل|accidents mortels|la fusion entre/i;
 const WAR8 = /Russian (?:forces|strikes?)|Geran drones|boat strike|حرب ظل|مصانع (?:ال)?سلاح|مصنع للمتفجرات|explosion at (?:a )?factory/i;
-const off8 = (t) => OFFTOPIC8.test(t) || (WAR8.test(t) && !OILX.test(t));
+// 22 Dec 2026 (the editor: "drone attack on a tanker is an intruder"): attacks on tankers, ships or oil sites are security news;
+// they stay only when the headline itself names a spill, pollution or environmental harm
+const ATK = /هجوم|بمسي|مسيّرة|مسيرة|استهداف|يستهدف|قصف|ضرب(?:ة|ات)|\bdrones?\b|attack|\bstrikes?\b|struck|missile|صاروخ/i;
+const SHIP = /ناقل|tanker|سفين|\bships?\b|vessel|ميناء|منشأ(?:ة|ات) نفط|oil (?:field|facility|terminal)/i;
+const ENVX = /تسرب|بقع|تلوث|spill|leak|slick|pollut|environment|بيئ|نفوق|wildlife|marine life/i;
+const off8 = (t) => OFFTOPIC8.test(t) || (WAR8.test(t) && !OILX.test(t)) || (ATK.test(t) && SHIP.test(t) && !ENVX.test(t));
 export const keepGeneral = (title) => !off8(title) && (KW.test(title) || WILD.test(title) || isGood(title)) && !offExtra(title) && !OFFTOPIC.test(title) && !OFFTOPIC_CS.test(title) && !OFFTOPIC6.test(title) && !OFFTOPIC7.test(title) && !(DRUGS.test(title) && !DRUG_ENV.test(title)) && !OFFTOPIC2.test(title) && !OFFTOPIC3.test(title) && !OFFTOPIC4.test(title) && quakeOK(title) && !(MARKET.test(title) && !STRONG.test(title));
 // trusted monitors pass as they are, except small earthquakes (USGS lists every M4+)
 export const keepTrusted = (title, source) => !SPACE.test(title) && !off8(title) && (source === "USGS" ? quakeMag(title) >= 6.5 || QUAKE_ENV.test(title) : quakeOK(title));
