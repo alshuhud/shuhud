@@ -111,6 +111,7 @@ button{font-family:inherit;cursor:pointer}
 .st-info img{width:100%;display:block}
 .st-video{display:flex;justify-content:center}
 .st-video canvas{max-width:100%;max-height:58vh;width:auto;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+#st-size-w{max-width:100%;display:inline-flex;align-items:center;gap:8px}#st-size-w>span{flex:none}#st-size{min-width:0;flex:0 1 auto;max-width:100%;text-overflow:ellipsis}
 #studio.nlm #st-size-w,#studio.nlm #st-style-w,#studio.nlm #st-tone-w,#studio.nlm #st-theme-w{display:none!important}
 .nl-ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 14px;margin:6px 0 14px}.nl-f{display:grid;gap:4px;font-size:13px;color:var(--dim)}
 .nl-f input[type=text],.nl-f textarea{width:100%;font:inherit;font-size:15px;color:var(--parchment);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:8px;padding:7px 9px;resize:vertical}
@@ -888,8 +889,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
 <button type="button" class="narr-stop" id="narr-stop" hidden>■ <span data-i18n="nStopAll">إيقاف القراءة</span></button>
 
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1798146131"</script>
-<script src="local.js?v=1798146131"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1798151200"</script>
+<script src="local.js?v=1798151200"></script>
 <script>
 window.__m="start";const __nil=new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>"":k==="then"?undefined:k==="length"?0:(k==="hidden"||k==="disabled")?true:["value","textContent","innerHTML","innerText","src","href","className"].includes(k)?"":["files","options","children"].includes(k)?[]:__nil,set:()=>true,apply:()=>__nil});
 const __CUT=new Set(["az-key", "az-note", "az-region", "az-save", "b-clip", "b-copy", "b-open", "b-paste", "b-use", "d-adv", "d-angle", "d-az-box", "d-bridge", "d-bridge-box", "d-file", "d-go", "d-key-box", "d-len", "d-manual", "d-manual-box", "d-narr", "d-note", "d-out", "d-src", "d-text", "d-tone", "d-url", "drop", "files", "gh-box", "gh-link", "gh-save", "gh-tok", "gh-unlink", "k-key", "k-save", "m-angle", "m-caption", "m-cat", "m-crisis", "m-dispatch", "m-emoji", "m-fact", "m-figures", "m-files", "m-hab", "m-headline", "m-impacts", "m-name", "m-place", "m-preview", "m-question", "m-save", "m-title", "m-type", "media-add", "media-add-btn", "p-add-btn", "p-form", "p-logo", "p-name", "p-name-en", "p-save", "p-type", "p-url", "photo-in", "picks", "run-live", "run-pick", "run-track", "s-add-btn", "s-form", "s-plat", "s-save", "s-url", "scene-in", "st-actions", "st-amb", "st-amb-w", "st-audio-w", "st-body", "st-cap", "st-close", "st-dur", "st-dur-w", "st-mlist", "st-motion", "st-motion-w", "st-mpop", "st-mprev", "st-music", "st-note", "st-photo", "st-res", "st-res-w", "st-size", "st-size-w", "st-style", "st-style-w", "st-theme", "st-theme-w", "st-title", "st-tone", "st-tone-w", "studio", "tr-all", "tr-order", "tr-status", "track", "v-desk", "v-guide", "v-track"]);
@@ -943,7 +944,8 @@ ar:{
   notTranslated:"هذه القطعة بلا نسخة إنجليزية بعد.",
   /* studio */
   stTitle:"",close:"إغلاق",tCards:"بطاقات سوشيال",tInfo:"إنفوجراف",tVideo:"فيديو",tSs:"Substack / مقال",ssThumb:"غلاف الفيديو (Thumbnail)",ssSave:"⬇ احفظ الغلاف (JPG)",ssHint:"للمقالة في Substack: ارفع الفيديو العرضي 16:9 في المشغّل، ثم ارفع هذا الغلاف صورةً مصغّرة له (Thumbnail). أول لقطة في الفيديو هي الغلاف نفسه. والفيديو الطولي 9:16 لتيك توك وإنستغرام باقٍ في تبويب «فيديو».",tNl:"أغلفة المنصات",tClip:"🎬 مقطع حي",tStory:"🎨 فيديو قصصي",size:"المقاس",audio:"خلفية صوتية من الغابة",
-  sizes:{"og":"صورة المشاركة 1200×630","long":"طولي · الموقع وتيليغرام وواتساب","4x5":"عمودي 4:5 · إنستغرام وفيسبوك ولينكدإن (الأفضل)","3x4":"عمودي 3:4 · شبكة إنستغرام الجديدة","1x1":"مربع 1:1 · إكس وتيليغرام وواتساب","9x16":"عمودي كامل 9:16 · تيك توك وريلز إنستغرام وشورتس وفيديو بنترست والستوري","2x3":"عمودي 2:3 · بنترست (المقاس القياسي للدبوس)","16x9":"أفقي 16:9 · يوتيوب وإكس والموقع","16x9v":"أفقي 16:9 · Substack ويوتيوب العادي والموقع","4x5v":"عمودي 4:5 · فيسبوك ولينكدإن (لا لإنستغرام: يقصّ جانبيه)","1x1v":"مربع 1:1 · واتساب وتيليغرام وإكس وفيسبوك (لا لإنستغرام: يقصّ جانبيه)","a4":"ورقة A4 · طباعة وPDF للجهات"},res:"الدقة",resOpts:{"1":"عادية","2":"عالية ×2","3":"فائقة ×3 (4K)"},drawing:"نرسم…",
+  sizeGr:["موقعنا","مقاس واحد للكل","بحسب المنصة","أخرى"],
+  sizes:{"16x9":"أفقي 16:9","16x9v":"أفقي 16:9 · Substack ويوتيوب العادي والموقع","site":"🌐 موقع شهود (ميديا)","all":{i:"مشاركة لكل المنصات",v:"كل منصات الفيديو القصير"},"i":{i:"إنستغرام · منشور وكاروسيل",v:"إنستغرام · ريلز"},"t":{i:"تيك توك · صور",v:"تيك توك"},"story":"ستوري وحالة واتساب","f":{i:"فيسبوك · منشور",v:"فيسبوك · ريلز"},"in":"لينكدإن","x":"إكس","wa":"واتساب · قناة ومحادثات","tg":"تيليغرام","yt":{i:"يوتيوب · منشور المجتمع",v:"يوتيوب Shorts"},"yt-wide":"يوتيوب · فيديو عادي","p":"بنترست","s":"Substack","long":"طولي للقراءة بالتمرير · للمحادثات والملفات","a4":"ورقة A4 · طباعة وPDF للجهات"},res:"الدقة",resOpts:{"1":"عادية","2":"عالية ×2","3":"فائقة ×3 (4K)"},drawing:"نرسم…",
   noSave:"الحفظ غير متاح في هذا العرض. اضغط مطولاً على الصورة لحفظها.",save:"حفظ",saveZip:"حفظ كل البطاقات (ZIP)",zipping:"نجمع البطاقات…",zipFail:"تعذر تجهيز الملف المضغوط",
   savePng:"حفظ الإنفوجراف (PNG)",preview:"معاينة",makeVideo:s=>`صناعة الفيديو (${s} ثانية)`,recording:"نصنع الفيديو إطاراً إطاراً، أبقِ الصفحة مفتوحة…",
   recStopped:"توقف التسجيل.",recReady:(mb,ext)=>`جاهز: ${mb} ميغابايت بصيغة ${ext}`,saveVideo:ext=>`حفظ الفيديو (${ext})`,recFail:"تعذر تسجيل الفيديو في هذا المتصفح.",
@@ -1008,7 +1010,8 @@ en:{
   translate:"Translate to English",translating:"Translating…",translated:"English version added",trFail:"Couldn't translate",
   notTranslated:"This piece has no English version yet.",
   stTitle:"",close:"Close",tCards:"Social cards",tInfo:"Infographic",tVideo:"Video",tSs:"Substack / article",ssThumb:"Video cover (Thumbnail)",ssSave:"⬇ Save cover (JPG)",ssHint:"For the Substack article: upload the 16:9 landscape video to the player, then upload this cover as its thumbnail. The video opens on this same cover. The 9:16 vertical video for TikTok and Instagram stays in the «Video» tab.",tNl:"Platform covers",tClip:"🎬 Live clip",tStory:"🎨 Story video",size:"Size",audio:"Forest soundscape",
-  sizes:{"og":"Social preview 1200×630","long":"Long · website, Telegram, WhatsApp","4x5":"Portrait 4:5 · Instagram, Facebook, LinkedIn (best)","3x4":"Portrait 3:4 · new Instagram grid","1x1":"Square 1:1 · X, Telegram, WhatsApp","9x16":"Full vertical 9:16 · TikTok, Instagram Reels, Shorts, Pinterest video, Stories","2x3":"Portrait 2:3 · Pinterest (standard pin)","16x9":"Landscape 16:9 · YouTube, X, website","16x9v":"Landscape 16:9 · Substack, YouTube, website","4x5v":"Portrait 4:5 · Facebook, LinkedIn (not Instagram: it crops the sides)","1x1v":"Square 1:1 · WhatsApp, Telegram, X, Facebook (not Instagram: it crops the sides)","a4":"A4 page · print and PDF for funders"},res:"Resolution",resOpts:{"1":"Standard","2":"High ×2","3":"Ultra ×3 (4K)"},drawing:"Drawing…",
+  sizeGr:["Our website","One size for all","By platform","Other"],
+  sizes:{"16x9":"Landscape 16:9","16x9v":"Landscape 16:9 · Substack, YouTube, website","site":"🌐 Shuhud website (Media)","all":{i:"All platforms",v:"All short-video platforms"},"i":{i:"Instagram post / carousel",v:"Instagram Reels"},"t":{i:"TikTok photos",v:"TikTok"},"story":"Stories & WhatsApp status","f":{i:"Facebook post",v:"Facebook Reels"},"in":"LinkedIn","x":"X","wa":"WhatsApp (channel, chats)","tg":"Telegram","yt":{i:"YouTube community post",v:"YouTube Shorts"},"yt-wide":"YouTube (regular video)","p":"Pinterest","s":"Substack","long":"Long, read by scrolling · chats and documents","a4":"A4 page · print and PDF for funders"},res:"Resolution",resOpts:{"1":"Standard","2":"High ×2","3":"Ultra ×3 (4K)"},drawing:"Drawing…",
   noSave:"Saving isn't available in this view. Long-press the image to save it.",save:"Save",saveZip:"Save all cards (ZIP)",zipping:"Packing the cards…",zipFail:"Couldn't build the ZIP file",
   savePng:"Save infographic (PNG)",preview:"Preview",makeVideo:s=>`Make the video (${s} seconds)`,recording:"Building the video frame by frame. Keep this page open…",
   recStopped:"Recording stopped.",recReady:(mb,ext)=>`Ready: ${mb} MB, ${ext}`,saveVideo:ext=>`Save video (${ext})`,recFail:"This browser couldn't record the video.",
@@ -2019,7 +2022,21 @@ const DIR=()=>CL==="en"?"ltr":"rtl";
 const FR=(ctx,x,y,w,h)=>ctx.fillRect(CL==="en"?CWd-x-w:x,y,w,h);
 window.__m=7;function setCanvasLang(i,W){CWd=W;CL=isEn()&&i.en?"en":"ar"}
 let downloads=null,stItem=null,stMode="cards",stUrls=[],stAbort=null;
-const SIZES={info:[["long",1080,0],["4x5",1080,1350],["2x3",1000,1500],["1x1",1080,1080],["9x16",1080,1920],["16x9",1920,1080],["a4",1240,1754]],cards:[["4x5",1080,1350],["3x4",1080,1440],["2x3",1000,1500],["1x1",1080,1080],["9x16",1080,1920]],video:[["9x16",1080,1920],["16x9v",1920,1080],["4x5v",1080,1350],["1x1v",1080,1080]],nl:[["16x9",1600,900]],ss:[["16x9v",1920,1080]]};
+/* one entry per place it is posted, so the editor picks the platform and never has to know the ratio (25 Dec 2026).
+   The codes also start the file name: i- Instagram, t- TikTok, f- Facebook… «site» is for the Media section of our own website. */
+const S45=[1080,1350],S34=[1080,1440],S916=[1080,1920],S11=[1080,1080],S23=[1000,1500],S169=[1920,1080];
+const VID_SIZES=[["all",...S916],["yt",...S916],["i",...S916],["t",...S916],["f",...S916],["story",...S916],["p",...S916],["in",...S45],["x",...S11],["wa",...S11],["tg",...S11],["yt-wide",...S169],["s",...S169]];
+const SIZES={info:[["site",...S45],["all",...S45],["i",...S34],["t",...S916],["story",...S916],["f",...S45],["in",...S45],["x",...S169],["wa",...S45],["tg",...S45],["yt",...S11],["p",...S23],["s",...S169],["long",1080,0],["a4",1240,1754]],
+  cards:[["site",...S45],["all",...S45],["i",...S34],["t",...S916],["story",...S916],["f",...S45],["in",...S45],["x",...S11],["wa",...S45],["tg",...S45],["yt",...S11],["p",...S23],["s",...S45]],
+  video:VID_SIZES,nl:[["16x9",1600,900]],ss:[["16x9v",1920,1080]]};
+/* the edges TikTok and Stories cover with their own buttons and captions (t top, b bottom, s sides), kept empty in a 9:16 infographic */
+const INFO_SAFE={t:{t:130,b:460,s:140},story:{t:250,b:340,s:80}};
+const vmSize=()=>["video","clip","story"].includes(stMode);
+const sizeName=s=>{const n=T("sizes")[s[0]];if(s[0]==="long"||s[0]==="a4"||/^\d/.test(s[0]))return n;const[,w,h]=s,q=w/h,rt=[["4:5",.8],["3:4",.75],["9:16",.5625],["1:1",1],["2:3",2/3],["16:9",16/9]].find(x=>Math.abs(x[1]-q)<.01)[0];
+  return (typeof n==="object"?(vmSize()?n.v:n.i):n)+` · \u2066${rt}\u2069 · \u2066${w}×${h}\u2069`};
+const sizeOpts=m=>{const L=SIZES[m],o=s=>`<option value="${s[0]}">${sizeName(s)}</option>`;if(L.length<3)return L.map(o).join("");
+  const G=T("sizeGr"),A=L.filter(s=>s[0]==="site"),B=L.filter(s=>s[0]==="all"),C=L.filter(s=>!["site","all","long","a4"].includes(s[0])),D=L.filter(s=>s[0]==="long"||s[0]==="a4");
+  return [[G[0],A],[G[1],B],[G[2],C],[G[3],D]].map(([g,x])=>x.length?`<optgroup label="${g}">${x.map(o).join("")}</optgroup>`:"").join("")};
 
 async function fontsReady(){try{await Promise.all(['700 64px "Aref Ruqaa"','700 64px "Shuhud Camel"','800 64px "Shuhud Camel"','500 32px "Shuhud Camel"','400 32px "IBM Plex Sans Arabic"','600 32px "IBM Plex Sans Arabic"','700 64px "Fraunces"','400 32px "IBM Plex Sans"','600 32px "IBM Plex Sans"'].map(f=>document.fonts.load(f)))}catch(e){}}
 function paw(ctx,cx,top,size,color){const s=size/404,cy=top+245*s;ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(cx,cy+30*s,115*s,90*s,0,0,Math.PI*2);ctx.fill();[[-150,-95,52,66],[-62,-175,54,70],[62,-175,54,70],[150,-95,52,66]].forEach(([dx,dy,rx,ry])=>{ctx.beginPath();ctx.ellipse(cx+dx*s,cy+dy*s,rx*s,ry*s,0,0,Math.PI*2);ctx.fill()})}
@@ -2323,14 +2340,15 @@ function drawSceneBg(ctx,W,H,img,alpha=1,zoom=1,pp=.5,key=""){
 function pLink(i){const id=(i&&i.id)||(stItem&&stItem.id)||"",sid=(typeof SHORTID==="object"&&SHORTID[id])||"";return "alshuhud.org"+(sid?(CL==="en"?"/en/p/":"/p/")+sid:"")}
 function signoff(ctx,cx,top,s,lnk){paw(ctx,cx,top,70*s,XC.amber);ctx.font=`700 ${(CL==="en"?36:40)*s}px ${FLf()}`;ctx.fillStyle=XC.parch;ctx.textAlign="center";ctx.direction=DIR();ctx.fillText(CT("brand"),cx,top+(CL==="en"?108:100)*s);ctx.font=`400 ${22*s}px ${FBf()}`;ctx.fillStyle=XC.dim;ctx.fillText(CT("eyebrow"),cx,top+140*s);if(lnk){ctx.font=`600 ${26*s}px ${FBf()}`;ctx.fillStyle=XC.amber;ctx.direction="ltr";ctx.fillText(lnk,cx,top+176*s)}}
 /* infographic: any size. Sections are laid out at a font scale k; fixed sizes search for the largest k that fits. */
-function infographic(i,W=1080,Hfix=0,res=1){
-  brand.total=0;const pad=72,r=whoC(i),FD=FDf(),FB=FBf(),en=CL==="en",landscape=Hfix&&W/Hfix>=.95;
+function infographic(i,W=1080,Hfix=0,res=1,safe=null){
+  const H0=Hfix;if(safe)Hfix-=safe.t+safe.b;
+  brand.total=0;const pad=safe?safe.s:72,r=whoC(i),FD=FDf(),FB=FBf(),en=CL==="en",landscape=Hfix&&W/Hfix>=.95;
   const sec={
     crisis:(c,d,xr,cw,y,k)=>{if(!i.crisis)return y;return txt(c,i.crisis,{x:xr,y:y+40*k,maxW:cw,font:`600 ${34*k}px ${FB}`,color:XC.parch,lh:50*k,measure:!d})+20*k},
     headline:(c,d,xr,cw,y,k)=>txt(c,i.headline,{x:xr,y:y+70*k,maxW:cw,font:`${CL==="en"?700:800} ${(en?64:72)*k}px ${FD}`,color:XC.parch,lh:(en?80:96)*k,measure:!d})+10*k,
-    photo:(c,d,xr,cw,y,k)=>{if(!stPhoto)return y;const h=cw*(cw>700?.5625:.66);if(d){const x=CL==="en"?CWd-xr:xr-cw;photoBox(c,x,y+10*k,cw,h,22*k,i.imageCredit||"",k)}return y+h+40*k},
+    photo:(c,d,xr,cw,y,k)=>{if(!stPhoto)return y;const h=PH?Math.min(cw*.5625,PH):cw*(cw>700?.5625:.66);if(d){const x=CL==="en"?CWd-xr:xr-cw;photoBox(c,x,y+10*k,cw,h,22*k,i.imageCredit||"",k)}return y+h+40*k},
     animal:(c,d,xr,cw,y,k)=>{if(d){c.font=`${88*k}px serif`;c.textAlign=AL("right");c.direction="ltr";c.fillText(r.e,MX(xr),y+96*k);
-      c.direction=DIR();c.textAlign=AL("right");c.font=`600 ${36*k}px ${FB}`;c.fillStyle=XC.amber;c.fillText(CT("voiceOf")(r.n),MX(xr-120*k),y+52*k);c.font=`400 ${28*k}px ${FB}`;c.fillStyle=XC.dim;c.fillText(r.b,MX(xr-120*k),y+94*k)}return y+150*k},
+      c.direction=DIR();c.textAlign=AL("right");const fitL=(s,w,z,col,yy)=>{c.font=`${w} ${z*k}px ${FB}`;const m=c.measureText(s).width,mx=cw-124*k;if(m>mx)c.font=`${w} ${z*k*Math.max(.6,mx/m)}px ${FB}`;c.fillStyle=col;c.fillText(s,MX(xr-120*k),yy,mx)};/* a long name shrinks to stay in its column */fitL(CT("voiceOf")(r.n),600,36,XC.amber,y+52*k);fitL(r.b,400,28,XC.dim,y+94*k)}return y+150*k},
     angle:(c,d,xr,cw,y,k)=>{if(!i.angle)return y;const y0=y;y=txt(c,i.angle,{x:xr-28*k,y:y+36*k,maxW:cw-28*k,font:`500 ${37*k}px ${FB}`,color:XC.leaf,lh:58*k,measure:!d})+10*k;if(d){c.fillStyle=XC.leaf;FR(c,xr-6*k,y0,6*k,y-y0-20*k)}return y+30*k},
     chain:(c,d,xr,cw,y,k)=>{const ch=(i.impacts||[]).filter(Boolean);if(!ch.length)return y;if(d)pill(c,CT("chain"),xr,y,k,XC.amber,XC.ink);y+=90*k;const cx=xr-30*k,mcx=MX(cx);
       ch.forEach((t,n)=>{const sy=y;const ny=txt(c,t,{x:cx-54*k,y:sy+12*k,maxW:cw-90*k,font:`500 ${35*k}px ${FB}`,color:XC.parch,lh:50*k,measure:!d})+30*k;
@@ -2355,31 +2373,35 @@ function infographic(i,W=1080,Hfix=0,res=1){
     sources:(c,d,xr,cw,y,k)=>{const names=srcNames(i);if(!names)return y;return txt(c,CT("sources")+": "+names,{x:xr,y:y+20*k,maxW:cw,font:`400 ${25*k}px ${FB}`,color:XC.faint,lh:38*k,measure:!d})+10*k}
   };
   let FIGN=99;
+  /* one column in a fixed frame: the photo may take under a quarter of the height, so the words stay readable on a phone (25 Dec 2026) */
+  const PH0=Hfix?Hfix*.23:0;let PH=0;
   const run=(c,d,list,xr,cw,y,k)=>{for(const s of list)y=sec[s](c,d,xr,cw,y,k);return y};
   const BASE=["crisis","headline","photo","animal","angle","chain","figures","fact","question","sources"];
   const top=Hfix?170:200,footH=Hfix?205:0,meas=document.createElement("canvas").getContext("2d");
   CWd=W;
   const gap=56,colW=(W-2*pad-gap)/2;
   /* height of a plan at scale k; a plan is one column, or two columns split at index sp */
-  const need=(pl,k)=>{FIGN=pl.fn||99;return need0(pl,k)};
+  const need=(pl,k)=>{FIGN=pl.fn||99;PH=W===1240?0:!pl.sp?PH0:W>H0*1.2?Hfix*.4:0;return need0(pl,k)};
   const need0=(pl,k)=>pl.sp?Math.max(run(meas,false,pl.list.slice(0,pl.sp),W-pad,colW,top,k),run(meas,false,pl.list.slice(pl.sp),colW+pad,colW,top,k)):run(meas,false,pl.list,W-pad,W-2*pad,top,k);
   const fit=(pl,limit)=>{let lo=.3,hi=1.4;if(need(pl,hi)<=limit)return hi;for(let n=0;n<16;n++){const m=(lo+hi)/2;if(need(pl,m)<=limit)lo=m;else hi=m}return lo};
   let plan={list:BASE,sp:0},k=1,H;
   if(!Hfix){H=Math.ceil(need(plan,1)+170+W*.2)}
-  else{H=Hfix;const limit=H-footH-24,ratio=W/H,cands=[];
+  else{H=Hfix;const limit=H-footH-24,ratio=W/(H0||H),cands=[];
     const drop=(...x)=>BASE.filter(s=>!x.includes(s));
     const tiers=[[BASE,99],[drop("fact"),99],[drop("fact","sources"),99],[drop("fact","sources"),4],[drop("fact","sources","chain"),4],[drop("fact","sources","chain","question"),4]];
-    const GOOD=W>=1500?.66:.72;let best=null;
+    /* platform frames are read on a phone: fewer sections in bigger type (the A4 page keeps its detail) */
+    if(W!==1240)tiers.push([drop("fact","sources","chain","question"),3],[drop("fact","sources","chain","question","angle"),4],[drop("fact","sources","chain","question","angle"),3],[drop("fact","sources","chain","question","angle"),2],[drop("fact","sources","chain","question","angle","crisis"),2]);
+    const GOOD=W>=1500?.72:W===1240?.72:.76;let best=null;
     for(const [list,fn] of tiers){const cs=[];
       if(ratio<1.2)cs.push({list,sp:0,fn});
       if(ratio>=.7)for(let sp=3;sp<list.length-1;sp++)cs.push({list,sp,fn});
-      let tb=null;for(const c of cs){const kk=fit(c,limit);if(!tb||kk>tb.k)tb={...c,k:kk}}
+      if(!cs.length)continue;let tb=null;for(const c of cs){const kk=fit(c,limit);if(!tb||kk>tb.k)tb={...c,k:kk}}
       if(!best||tb.k>best.k*1.04)best=tb;
       if(best.k>=GOOD)break}
     plan=best;k=fit(plan,limit)}
-  FIGN=plan.fn||99;
-  const cv=document.createElement("canvas");cv.width=Math.round(W*res);cv.height=Math.round(H*res);const ctx=cv.getContext("2d");ctx.scale(res,res);
-  xbg(ctx,W,H,0);brand(ctx,W,1);
+  FIGN=plan.fn||99;need(plan,k);
+  const cv=document.createElement("canvas");cv.width=Math.round(W*res);cv.height=Math.round((H0||H)*res);const ctx=cv.getContext("2d");ctx.scale(res,res);
+  xbg(ctx,W,H0||H,0);if(safe)ctx.translate(0,safe.t);brand(ctx,W,1);
   let end;
   if(plan.sp){run(ctx,true,plan.list.slice(0,plan.sp),W-pad,colW,top,k);run(ctx,true,plan.list.slice(plan.sp),colW+pad,colW,top,k);
     ctx.fillStyle="rgba(200,210,200,.14)";ctx.fillRect(W/2-1,top,2,H-footH-top-24)}
@@ -2828,7 +2850,7 @@ function proQuote(i){const p=stripMd(i.dispatch).split(/\n\s*\n/).map(s=>s.trim(
   const w=q.split(/\s+/);return w.length>38?w.slice(0,36).join(" ")+"…":q}
 function proSlides(i,W,H,forVideo,target=0){
   const u=W/1080,r=whoC(i),ratio=H/W,S=[],en=CL==="en",tall=ratio>1.5,sq=ratio<1.1;
-  const sz=forVideo&&ratio>1.7?szFor(W,H,en):null;SZ=sz;
+  const sz=ratio>1.7?szFor(W,H,en):null;SZ=sz;/* 9:16 cards too: TikTok photos and Stories put the same buttons over them */
   const pad=sz?sz.s:80*u,cw=sz?W-sz.s-sz.e:W-2*pad;
   const top=sz?sz.t+110*u:pad+130*u,bottom=sz?H-sz.b-130*u:H-140*u;
   /* 1 · cover: the event photo full-bleed (or the narrator's photo when there is no event photo) */
@@ -2910,7 +2932,7 @@ function proSlides(i,W,H,forVideo,target=0){
     if(names)fade(ctx,p,.3,.6,()=>txt(ctx,(en?"Sources: ":"المصادر: ")+names,{x:sz?(MX(W-sz.s)+MX(sz.e))/2:W/2,y:sz?H-sz.b-40*u:H-170*u,maxW:cw,font:proFont(400,22*u),color:PP.faint,lh:32*u,align:"center",maxLines:3}));
   }});
   if(forVideo&&target){const tot=S.reduce((a,x)=>a+x.d,0),f=Math.min(2.2,Math.max(.7,target/tot));S.forEach(x=>x.d*=f)}
-  S.forEach(x=>x.sz=sz);
+  S.forEach(x=>{x.sz=sz;x.still=!forVideo});
   return S;
 }
 /* one still card in the editorial style */
@@ -2918,7 +2940,7 @@ function proStill(i,W,H,slide,idx,total,res){const cv=document.createElement("ca
   proFrame(ctx,i,W,H,slide,idx,total,1,1,.5);return cv}
 function proFrame(ctx,i,W,H,s,idx,total,alpha,cp,pp){const u=W/1080;PRO_U=u;SZ=s.sz||null;const img=s.photo||(s.key&&sceneImgs[s.key]);
   const keep0=PP;if(s.ground==="color"&&!img)PP=proPal("color",PP.base||PP.acc);
-  const szg=!!(s.sz&&!img&&!GLASS()&&(stPhoto||stNarr));if(szg)PP={...PP,ink:"#FFFFFF",dim:"rgba(255,255,255,.8)",faint:"rgba(255,255,255,.62)",acc:PP.light||PP.color?(PP.base||PP.acc):PP.acc};
+  const szg=!!(s.sz&&!s.still&&!img&&!GLASS()&&(stPhoto||stNarr));if(szg)PP={...PP,ink:"#FFFFFF",dim:"rgba(255,255,255,.8)",faint:"rgba(255,255,255,.62)",acc:PP.light||PP.color?(PP.base||PP.acc):PP.acc};
   ctx.save();ctx.globalAlpha*=alpha;if(szg)szGround(ctx,W,H,u);else proGround(ctx,W,H);if(img)proPhoto(ctx,W,H,img,s.key||"cover",pp,1,s.photo?1:1.25);if(img&&s.dim){ctx.fillStyle=`rgba(8,8,8,${s.dim})`;ctx.fillRect(0,0,W,H)}ctx.restore();
   const keep=PP;if(img)PP={...PP,ink:"#FFFFFF",dim:"rgba(255,255,255,.78)",faint:"rgba(255,255,255,.62)"};
   ctx.save();ctx.globalAlpha*=alpha;if(!s.outro)proChrome(ctx,W,H,u,i,idx,total,!!img);const dy=s.sz&&!s.outro&&!s.noShift&&s.key!=="cover"?szShift(i,W,H,s):0;if(dy)ctx.translate(0,dy);s.draw(ctx,cp);ctx.restore();PP=keep0}
@@ -3018,7 +3040,7 @@ function drawCoverImg(ctx,img,x,y,w,h){const ir=img.width/img.height,r=w/h;let s
 function photoBox(ctx,x,y,w,h,rad,credit,u){ctx.save();rrect(ctx,x,y,w,h,rad);ctx.clip();if(MOTION&&stItem)animatePhoto(ctx,fitted(stPhoto,w,h),x,y,w,h,MOTION.t,motionFor(stItem,"cover"),MOTION.pp,"cover");else drawCoverImg(ctx,stPhoto,x,y,w,h);
   const g=ctx.createLinearGradient(0,y+h*.45,0,y+h);g.addColorStop(0,"rgba(7,18,13,0)");g.addColorStop(1,"rgba(7,18,13,.88)");ctx.fillStyle=g;ctx.fillRect(x,y,w,h);ctx.restore();
   ctx.strokeStyle="rgba(242,184,75,.35)";ctx.lineWidth=2*u;rrect(ctx,x,y,w,h,rad);ctx.stroke();
-  if(credit){ctx.font=`400 ${18*u}px ${FBf()}`;ctx.fillStyle="rgba(239,230,207,.75)";ctx.direction="ltr";ctx.textAlign=AL("left");ctx.fillText("📷 "+credit,CL==="en"?x+w-16*u:x+16*u,y+h-14*u)}}
+  if(credit){ctx.font=`400 ${18*u}px ${FBf()}`;ctx.fillStyle="rgba(239,230,207,.75)";ctx.direction="ltr";ctx.textAlign=AL("left");const cm=ctx.measureText("📷 "+credit).width,cx=w-32*u;if(cm>cx)ctx.font=`400 ${18*u*cx/cm}px ${FBf()}`;/* a long credit stays inside the photo */ctx.fillText("📷 "+credit,CL==="en"?x+w-16*u:x+16*u,y+h-14*u)}}
 function speciesQuery(raw){const k=raw.animal;return (raw.en&&raw.en.animalName)||(ROSTER_EN[k]&&ROSTER_EN[k][0])||raw.animalName||""}
 const commonsLink=raw=>"https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search="+encodeURIComponent(speciesQuery(raw));
 let photoTarget=null;
@@ -3365,10 +3387,11 @@ function setMode(m){
   {const ss=$("#st-style");if(ss&&ss.options){const co=[...ss.options].find(o=>o.value==="cine");const vm=m==="video"||m==="ss";if(co)co.hidden=!vm;if(vm&&!STY_TOUCHED&&ss.value==="pro")ss.value="cine";if(!vm&&ss.value==="cine")ss.value="pro"}}document.querySelectorAll("#studio .st-tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.m===m));
   const sel=$("#st-size");const vm=m==="video"||m==="ss";$("#st-audio-w").hidden=!vm&&m!=="clip"&&m!=="story";if(!$("#st-audio-w").hidden&&stItem)libLoad(trackFor(stItem));$("#studio").classList.toggle("clm",m==="clip");$("#st-amb-w").hidden=!vm&&m!=="story";$("#st-motion-w").hidden=!vm;$("#st-dur-w").hidden=!vm;$("#st-res-w").hidden=vm;$("#studio").classList.toggle("nlm",m==="nl");
   /* each tab opens on its own best size (4:5 cards, 9:16 video), and remembers what the editor picked in that tab (20 Nov 2026) */
-  sel.innerHTML=SIZES[m].map(s=>`<option value="${s[0]}">${T("sizes")[s[0]]}</option>`).join("");sel.value=(ST_SIZE[m]&&SIZES[m].some(s=>s[0]===ST_SIZE[m]))?ST_SIZE[m]:SIZES[m][0][0];
+  sel.innerHTML=sizeOpts(m);sel.value=(ST_SIZE[m]&&SIZES[m].some(s=>s[0]===ST_SIZE[m]))?ST_SIZE[m]:SIZES[m][0][0];
   renderStudio();
 }
 function curSize(){const L=SIZES[stMode];const s=L.find(x=>x[0]===$("#st-size").value)||L[0];return[s[1],s[2]]}
+const szCode=()=>$("#st-size").value;
 const curRes=()=>+$("#st-res").value||1;
 /* «نص المنشور»: ready-to-paste post text for each platform, built from the piece itself (no AI, no credit) */
 let capLang=null;
@@ -3496,7 +3519,7 @@ document.addEventListener("click",async e=>{const l=e.target.closest("[data-capl
 async function renderStudio(){
   if(stAbort)stAbort();
   const body=$("#st-body"),act=$("#st-actions"),note=$("#st-note");clearUrls();
-  [...$("#st-size").options].forEach(o=>o.textContent=T("sizes")[o.value]);[...$("#st-res").options].forEach(o=>o.textContent=T("resOpts")[o.value]);{const ms2=$("#st-motion"),mv=ms2.value||"auto";ms2.innerHTML=["auto","calm","water","waterfall","storm","cyclone","birds","fire","snow","sand","leaves","city"].map(k=>`<option value="${k}">${T("motions")[k]}</option>`).join("");ms2.value=mv}
+  {const z=$("#st-size"),v=z.value;z.innerHTML=sizeOpts(stMode);z.value=v}[...$("#st-res").options].forEach(o=>o.textContent=T("resOpts")[o.value]);{const ms2=$("#st-motion"),mv=ms2.value||"auto";ms2.innerHTML=["auto","calm","water","waterfall","storm","cyclone","birds","fire","snow","sand","leaves","city"].map(k=>`<option value="${k}">${T("motions")[k]}</option>`).join("");ms2.value=mv}
   {const as=$("#st-amb"),ac0=as.value||"none";as.innerHTML=["none","traffic","market","train","factory","escape","sirens","storm","birds","waves","wind","rain","fire"].map(k=>`<option value="${k}">${T("ambs")[k]}</option>`).join("");as.value=ac0;[...$("#st-dur").options].forEach(o=>o.textContent=T("durs")[o.value])}
   {const ms=$("#st-music"),cur=ms.value||"auto";ms.innerHTML=`<option value="auto">${esc(T("mtracks").auto+" ("+trackName(autoTrack(stItem))+")")}</option>`+libOptions()+`<optgroup label="🎹 ${isEn()?"Generated tunes":"ألحان مولّدة"}">`+TRACK_ORDER.filter(k=>k!=="auto").map(k=>`<option value="${k}">${T("mtracks")[k]}</option>`).join("")+`</optgroup>`;ms.value=cur;if(ms.value!==cur)ms.value="auto"}
   [...$("#st-theme").options].forEach(o=>o.textContent=o.value==="auto"?T("themes").auto+" ("+T("themes")[themeOf(stItem)]+")":T("themes")[o.value]);
@@ -3513,17 +3536,18 @@ async function renderStudio(){
     const [W,H]=curSize();setCanvasLang(stItem,W);const S=slidesFor(i,W,H,false),blobs=[];
     for(let k=0;k<S.length;k++){setCanvasLang(stItem,W);blobs.push(await toBlob(drawStill(i,W,H,S[k],k+1,S.length,0,curRes())))}
     body.innerHTML=`<div class="st-grid">${blobs.map((b,k)=>{const u=URL.createObjectURL(b);stUrls.push(u);return `<figure><img src="${u}" alt="${T("card")(k+1)}"><figcaption><span>${k+1} / ${blobs.length}</span>${sceneCtl(S[k].key)}${downloads?`<button class="btn" data-k="${k}" type="button">${T("save")}</button>`:""}</figcaption></figure>`}).join("")}</div><p class="note">${T("sceneHint")}</p>`;
-    body.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>saveBlob(blobs[+b.dataset.k],`shuhud-${slugOf(stItem)}${tag}-${+b.dataset.k+1}.png`));
+    body.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>saveBlob(blobs[+b.dataset.k],`${szCode()}-shuhud-${slugOf(stItem)}${tag}-${+b.dataset.k+1}.png`));
     if(downloads){act.innerHTML=`<button class="btn primary" id="st-zip" type="button">${T("saveZip")}</button>`;
-      $("#st-zip").onclick=async()=>{const b=$("#st-zip");b.disabled=true;b.textContent=T("zipping");try{if(!window.JSZip)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js");const z=new JSZip();blobs.forEach((bl,k)=>z.file(`shuhud-${slugOf(stItem)}${tag}-${k+1}.png`,bl));await saveBlob(await z.generateAsync({type:"blob"}),`shuhud-${slugOf(stItem)}${tag}-cards.zip`)}catch(e){toast(T("zipFail"))}b.disabled=false;b.textContent=T("saveZip")}}
+      $("#st-zip").onclick=async()=>{const b=$("#st-zip");b.disabled=true;b.textContent=T("zipping");try{if(!window.JSZip)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js");const z=new JSZip();blobs.forEach((bl,k)=>z.file(`${szCode()}-shuhud-${slugOf(stItem)}${tag}-${k+1}.png`,bl));await saveBlob(await z.generateAsync({type:"blob"}),`${szCode()}-shuhud-${slugOf(stItem)}${tag}-cards.zip`)}catch(e){toast(T("zipFail"))}b.disabled=false;b.textContent=T("saveZip")}}
     /* 6 Dec 2026 (the editor): Media keeps one size, so cards made at another size are drawn again at 4:5 for it; the downloads keep the platform size */
     studioMediaBtn(act,"card",async()=>{let out=blobs;if(W!==1080||H!==1350){const S2=slidesFor(i,1080,1350,false);out=[];for(let k=0;k<S2.length;k++){setCanvasLang(stItem,1080);out.push(await toBlob(drawStill(i,1080,1350,S2[k],k+1,S2.length,0,curRes())))}}
       return out.map((bl,k)=>new File([bl],`shuhud-${slugOf(stItem)}${tag}-${k+1}.png`,{type:"image/png"}))});
   }else if(stMode==="info"){
-    const [IW,IH]=curSize(),rs=curRes();setCanvasLang(stItem,IW);const icv=infographic(i,IW,IH,rs),blob=await toBlob(icv),u=URL.createObjectURL(blob);note.textContent=(downloads?"":T("noSave")+" ")+`${icv.width}×${icv.height}px`;stUrls.push(u);
+    const [IW,IH]=curSize(),rs=curRes();setCanvasLang(stItem,IW);const icv=infographic(i,IW,IH,rs,INFO_SAFE[$("#st-size").value]||null),blob=await toBlob(icv),u=URL.createObjectURL(blob);note.textContent=(downloads?"":T("noSave")+" ")+`${icv.width}×${icv.height}px`;stUrls.push(u);
     body.innerHTML=`<div class="st-info"><img src="${u}" alt="${T("infoAlt")}"></div>`;
-    if(downloads){act.innerHTML=`<button class="btn primary" id="st-png" type="button">${T("savePng")}</button>`;$("#st-png").onclick=()=>saveBlob(blob,`shuhud-${slugOf(stItem)}${tag}-infographic-${$("#st-size").value}.png`)}
-    studioMediaBtn(act,"info",async()=>[new File([blob],`shuhud-${slugOf(stItem)}${tag}-infographic.png`,{type:"image/png"})]);
+    if(downloads){act.innerHTML=`<button class="btn primary" id="st-png" type="button">${T("savePng")}</button>`;$("#st-png").onclick=()=>saveBlob(blob,`${szCode()}-shuhud-${slugOf(stItem)}${tag}-infographic.png`)}
+    /* Media always gets the website size, whatever platform is on screen (25 Dec 2026) */
+    studioMediaBtn(act,"info",async()=>{let b=blob;if(IW!==1080||IH!==1350){setCanvasLang(stItem,1080);b=await toBlob(infographic(i,1080,1350,rs))}return [new File([b],`shuhud-${slugOf(stItem)}${tag}-infographic.png`,{type:"image/png"})]});
   }else if(stMode==="nl"){
     await pcRender(body,act,note);
   }else if(stMode==="story"){
@@ -3540,7 +3564,7 @@ async function renderStudio(){
     const mime=pickMime(),can=!!(mime&&cv.captureStream)||!!window.VideoEncoder;
     act.innerHTML=`<button class="btn" id="st-play" type="button">${T("preview")}</button>${vz?`<button class="btn" id="st-sz" type="button" aria-pressed="${SZ_SHOW}">${CT0("szBtn")}</button>`:""}${SS?"":`<button class="btn" id="st-ig" type="button" aria-pressed="${IG_SHOW}">${CT0("igBtn")}</button>`}${can?`<button class="btn primary" id="st-rec" type="button">${T("makeVideo")(Math.round(total))}</button>`:""}<button class="btn${SS?" primary":""}" id="st-cover" type="button">${SS?T("ssSave"):CE("cover")}</button><span class="note" id="st-vnote"></span>`;
     if(SS){const u0=URL.createObjectURL(ssBlob);stUrls.push(u0);$("#ss-th").src=u0}
-    $("#st-cover").onclick=async()=>{if(SS)return saveBlob(ssBlob,`shuhud-${slugOf(stItem)}${vtag}-thumbnail.jpg`);setCanvasLang(stItem,W);/* Instagram shows every video as a 9:16 reel and crops a 4:5 or square cover at the sides (the editor, 6 Dec 2026): a portrait cover is always 9:16 */const[cW,cH]=CINE()&&W<H&&H/W<1.7?[1080,1920]:[W,H],s0=CINE()?cineSlides(i,cW,cH,0,true)[0]:S[0],c=drawStill(i,cW,cH,s0,1,S.length,0,1),b=await new Promise(r=>c.toBlob(r,"image/jpeg",.92));saveBlob(b,`shuhud-${slugOf(stItem)}${tag}-cover.jpg`)};
+    $("#st-cover").onclick=async()=>{if(SS)return saveBlob(ssBlob,`shuhud-${slugOf(stItem)}${vtag}-thumbnail.jpg`);setCanvasLang(stItem,W);/* Instagram shows every video as a 9:16 reel and crops a 4:5 or square cover at the sides (the editor, 6 Dec 2026): a portrait cover is always 9:16 */const[cW,cH]=CINE()&&W<H&&H/W<1.7?[1080,1920]:[W,H],s0=CINE()?cineSlides(i,cW,cH,0,true)[0]:S[0],c=drawStill(i,cW,cH,s0,1,S.length,0,1),b=await new Promise(r=>c.toBlob(r,"image/jpeg",.92));saveBlob(b,`${szCode()}-shuhud-${slugOf(stItem)}${tag}-cover.jpg`)};
     if(!can)note.textContent=T("noRecorder");
     if($("#st-ig"))$("#st-ig").onclick=()=>{IG_SHOW=!IG_SHOW;$("#st-ig").setAttribute("aria-pressed",IG_SHOW);$("#st-body .sz-wrap").classList.toggle("ig",IG_SHOW)};
     if(vz)$("#st-sz").onclick=()=>{SZ_SHOW=!SZ_SHOW;$("#st-sz").setAttribute("aria-pressed",SZ_SHOW);$(".sz-wrap").classList.toggle("on",SZ_SHOW)};
@@ -3556,7 +3580,7 @@ async function renderStudio(){
         const u=URL.createObjectURL(res.blob);stUrls.push(u);
         vn.textContent=T("recReady")((res.blob.size/1048576).toFixed(1),res.ext.toUpperCase());
         body.insertAdjacentHTML("beforeend",`<video class="st-out" controls playsinline src="${u}"></video>`);
-        if(downloads){b.outerHTML=`<button class="btn primary" id="st-vsave" type="button">${T("saveVideo")(res.ext.toUpperCase())}</button>`;$("#st-vsave").onclick=()=>saveBlob(res.blob,`shuhud-${slugOf(stItem)}${vtag}.${res.ext}`)}
+        if(downloads){b.outerHTML=`<button class="btn primary" id="st-vsave" type="button">${T("saveVideo")(res.ext.toUpperCase())}</button>`;$("#st-vsave").onclick=()=>saveBlob(res.blob,`${SS?"s":szCode()}-shuhud-${slugOf(stItem)}${vtag}.${res.ext}`)}
         studioMediaBtn(act,"video",async()=>[new File([res.blob],`shuhud-${slugOf(stItem)}${tag}.${res.ext}`,{type:res.blob.type||("video/"+res.ext)})],async()=>{setCanvasLang(stItem,W);return new File([await toBlob(drawStill(i,W,H,S[0],1,S.length,0,curRes()))],`shuhud-${slugOf(stItem)}${tag}-cover.png`,{type:"image/png"})});
       }catch(e){vn.textContent=T("recFail")}
       finally{const p=$("#st-play");if(p)p.disabled=false;if($("#st-rec"))$("#st-rec").disabled=false}};
@@ -3567,7 +3591,7 @@ async function renderStudio(){
    sources, the chain of impact, the question, the alshuhud.org card) with the studio's own generated music; nothing uses Claude credit.
    The narrator is drawn for the dugong only (phase 1); other narrators appear in their photo circle. The words on screen are the piece's
    own sentences, editable per scene; the drawing is labelled «رسوم توضيحية» and the figures carry their source and date. */
-SIZES.story=[["16x9v",1920,1080],["9x16",1080,1920]];
+SIZES.story=[...VID_SIZES.filter(s=>s[1]>s[2]),...VID_SIZES.filter(s=>s[2]===1920)];
 const SY={key:null,scenes:[],bi:true,map:null,mapFor:null,busy:false,hab:"auto",style:"photo"};
 const SYX={ar:{
   intro:"فيديو مرسوم من القطعة نفسها: بيئة الراوي، وخريطة المكان، والأرقام بمصادرها، وسلسلة الأثر، والسؤال، وبطاقة الختام. بلا لقطات ولا حقوق، ولا يستهلك رصيداً. عدّل نص أي مشهد أو أطفئه، ثم صدّر.",
@@ -4113,7 +4137,7 @@ async function storyRender(i,body,act,note,tag){const raw=stItem,lgKey=raw.id+"|
    and an alshuhud.org card. Source checker (the editor's request): every shot needs a source link (or «my own footage"), and so does uploaded music.
    Open sources pass and are credited, agencies and channels block the export, anything else needs the editor to confirm the licence;
    each file's hidden metadata is read for warnings only. */
-SIZES.clip=[["9x16",1080,1920],["16x9v",1920,1080],["4x5",1080,1350],["1x1",1080,1080]];
+SIZES.clip=VID_SIZES;
 const CLIP_MAX=10;
 const CLIP={pid:null,lang:null,shots:[],sel:0,pk:0,frame:"bar",logo:true,orig:true,ov:100,mv:35,xf:false,
   mfile:null,mbuf:null,msrc:"",mconf:false,mwho:"",mmeta:null,outro:true,items:null,touched:false,playing:false,ac:null,stopM:null,last:null,busy:false,again:false,args:null};
@@ -4535,8 +4559,8 @@ async function clipRender(i,body,act,note,tag){
       body.insertAdjacentHTML("beforeend",`<video class="st-out cl-vout" controls playsinline src="${u}"></video><div class="cl-box cl-res"><p class="note"><b>▶ YouTube:</b> ${CX("yt")}</p><h4>${CX("credH")}</h4><textarea readonly rows="${Math.min(8,clipCredLines().split("\n").length+1)}" dir="auto" id="cl-cred">${esc(clipCredLines())}</textarea><div><button class="btn" type="button" id="cl-ccp">${CX("copy")}</button></div></div>`);
       $("#cl-ccp").onclick=async()=>{const ta=$("#cl-cred");try{await navigator.clipboard.writeText(ta.value)}catch(e){ta.select();try{document.execCommand("copy")}catch(_){}}toast(CX("copied"))};
       act.querySelectorAll("#cl-save").forEach(x=>x.remove());b.classList.remove("primary");CLIP.again=true;
-      if(downloads){act.insertAdjacentHTML("afterbegin",`<button class="btn primary" id="cl-save" type="button">${CX("save")}</button>`);$("#cl-save").onclick=()=>saveBlob(res.blob,`shuhud-${slugOf(stItem)}${tag}-clip-${$("#st-size").value}.${res.ext}`)}
-      else{const a=document.createElement("a");a.href=u;a.download=`shuhud-${slugOf(stItem)}${tag}-clip-${$("#st-size").value}.${res.ext}`;a.id="cl-save";a.className="btn primary";a.textContent=CX("save");act.prepend(a)}
+      if(downloads){act.insertAdjacentHTML("afterbegin",`<button class="btn primary" id="cl-save" type="button">${CX("save")}</button>`);$("#cl-save").onclick=()=>saveBlob(res.blob,`${szCode()}-shuhud-${slugOf(stItem)}${tag}-clip.${res.ext}`)}
+      else{const a=document.createElement("a");a.href=u;a.download=`${szCode()}-shuhud-${slugOf(stItem)}${tag}-clip.${res.ext}`;a.id="cl-save";a.className="btn primary";a.textContent=CX("save");act.prepend(a)}
     }catch(e){console.error(e);vn.textContent=CX("fail")}finally{CLIP.busy=false;clipGateUI();clipPaint()}};
 }
 
