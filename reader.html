@@ -889,8 +889,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
 <button type="button" class="narr-stop" id="narr-stop" hidden>■ <span data-i18n="nStopAll">إيقاف القراءة</span></button>
 
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1798151200"</script>
-<script src="local.js?v=1798151200"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1798151481"</script>
+<script src="local.js?v=1798151481"></script>
 <script>
 window.__m="start";const __nil=new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>"":k==="then"?undefined:k==="length"?0:(k==="hidden"||k==="disabled")?true:["value","textContent","innerHTML","innerText","src","href","className"].includes(k)?"":["files","options","children"].includes(k)?[]:__nil,set:()=>true,apply:()=>__nil});
 const __CUT=new Set(["az-key", "az-note", "az-region", "az-save", "b-clip", "b-copy", "b-open", "b-paste", "b-use", "d-adv", "d-angle", "d-az-box", "d-bridge", "d-bridge-box", "d-file", "d-go", "d-key-box", "d-len", "d-manual", "d-manual-box", "d-narr", "d-note", "d-out", "d-src", "d-text", "d-tone", "d-url", "drop", "files", "gh-box", "gh-link", "gh-save", "gh-tok", "gh-unlink", "k-key", "k-save", "m-angle", "m-caption", "m-cat", "m-crisis", "m-dispatch", "m-emoji", "m-fact", "m-figures", "m-files", "m-hab", "m-headline", "m-impacts", "m-name", "m-place", "m-preview", "m-question", "m-save", "m-title", "m-type", "media-add", "media-add-btn", "p-add-btn", "p-form", "p-logo", "p-name", "p-name-en", "p-save", "p-type", "p-url", "photo-in", "picks", "run-live", "run-pick", "run-track", "s-add-btn", "s-form", "s-plat", "s-save", "s-url", "scene-in", "st-actions", "st-amb", "st-amb-w", "st-audio-w", "st-body", "st-cap", "st-close", "st-dur", "st-dur-w", "st-mlist", "st-motion", "st-motion-w", "st-mpop", "st-mprev", "st-music", "st-note", "st-photo", "st-res", "st-res-w", "st-size", "st-size-w", "st-style", "st-style-w", "st-theme", "st-theme-w", "st-title", "st-tone", "st-tone-w", "studio", "tr-all", "tr-order", "tr-status", "track", "v-desk", "v-guide", "v-track"]);
@@ -2027,7 +2027,7 @@ let downloads=null,stItem=null,stMode="cards",stUrls=[],stAbort=null;
 const S45=[1080,1350],S34=[1080,1440],S916=[1080,1920],S11=[1080,1080],S23=[1000,1500],S169=[1920,1080];
 const VID_SIZES=[["all",...S916],["yt",...S916],["i",...S916],["t",...S916],["f",...S916],["story",...S916],["p",...S916],["in",...S45],["x",...S11],["wa",...S11],["tg",...S11],["yt-wide",...S169],["s",...S169]];
 const SIZES={info:[["site",...S45],["all",...S45],["i",...S34],["t",...S916],["story",...S916],["f",...S45],["in",...S45],["x",...S169],["wa",...S45],["tg",...S45],["yt",...S11],["p",...S23],["s",...S169],["long",1080,0],["a4",1240,1754]],
-  cards:[["site",...S45],["all",...S45],["i",...S34],["t",...S916],["story",...S916],["f",...S45],["in",...S45],["x",...S11],["wa",...S45],["tg",...S45],["yt",...S11],["p",...S23],["s",...S45]],
+  cards:[["all",...S45],["i",...S34],["t",...S916],["story",...S916],["f",...S45],["in",...S45],["x",...S11],["wa",...S45],["tg",...S45],["yt",...S11],["p",...S23],["s",...S45]],
   video:VID_SIZES,nl:[["16x9",1600,900]],ss:[["16x9v",1920,1080]]};
 /* the edges TikTok and Stories cover with their own buttons and captions (t top, b bottom, s sides), kept empty in a 9:16 infographic */
 const INFO_SAFE={t:{t:130,b:460,s:140},story:{t:250,b:340,s:80}};
@@ -3543,10 +3543,10 @@ async function renderStudio(){
     studioMediaBtn(act,"card",async()=>{let out=blobs;if(W!==1080||H!==1350){const S2=slidesFor(i,1080,1350,false);out=[];for(let k=0;k<S2.length;k++){setCanvasLang(stItem,1080);out.push(await toBlob(drawStill(i,1080,1350,S2[k],k+1,S2.length,0,curRes())))}}
       return out.map((bl,k)=>new File([bl],`shuhud-${slugOf(stItem)}${tag}-${k+1}.png`,{type:"image/png"}))});
   }else if(stMode==="info"){
-    const [IW,IH]=curSize(),rs=curRes();setCanvasLang(stItem,IW);const icv=infographic(i,IW,IH,rs,INFO_SAFE[$("#st-size").value]||null),blob=await toBlob(icv),u=URL.createObjectURL(blob);note.textContent=(downloads?"":T("noSave")+" ")+`${icv.width}×${icv.height}px`;stUrls.push(u);
+    const [IW,IH]=curSize(),rs=curRes();setCanvasLang(stItem,IW);const icv=infographic(i,IW,IH,rs,INFO_SAFE[$("#st-size").value]||null),blob=await toBlob(icv);if(stMode!=="info")return;/* the editor moved to another tab while it was drawing */const u=URL.createObjectURL(blob);note.textContent=(downloads?"":T("noSave")+" ")+`${icv.width}×${icv.height}px`;stUrls.push(u);
     body.innerHTML=`<div class="st-info"><img src="${u}" alt="${T("infoAlt")}"></div>`;
     if(downloads){act.innerHTML=`<button class="btn primary" id="st-png" type="button">${T("savePng")}</button>`;$("#st-png").onclick=()=>saveBlob(blob,`${szCode()}-shuhud-${slugOf(stItem)}${tag}-infographic.png`)}
-    /* Media always gets the website size, whatever platform is on screen (25 Dec 2026) */
+    /* Media (infographics only) always gets the website size, whatever platform is on screen (25 Dec 2026) */
     studioMediaBtn(act,"info",async()=>{let b=blob;if(IW!==1080||IH!==1350){setCanvasLang(stItem,1080);b=await toBlob(infographic(i,1080,1350,rs))}return [new File([b],`shuhud-${slugOf(stItem)}${tag}-infographic.png`,{type:"image/png"})]});
   }else if(stMode==="nl"){
     await pcRender(body,act,note);
@@ -5629,6 +5629,7 @@ async function mediaPublish(type,title,caption,files,extra={}){
 }
 /* the export studio's button: send what was just made straight to Media */
 function studioMediaBtn(act,type,getFiles,getPoster){
+  if(type!=="info"||stMode!=="info")return;/* only infographics go to the website; carousels and videos are for the platforms (the editor, 25 Dec 2026) */
   if(!stItem||stItem.id==="draft")return;
   /* standalone app not linked to GitHub yet (each browser and the home-screen app keep their own copy of the key) */
   if(!canAddMedia()&&typeof ghMode==="function"&&ghMode()&&!ghTok()){
