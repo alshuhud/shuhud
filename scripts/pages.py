@@ -990,7 +990,7 @@ STD_AR = """<h1>معاييرنا التحريرية</h1><p class="meta">آخر �
 <h2>الأرقام</h2><p>نستعمل أحدث رقم متاح، ونذكر تاريخ كل رقم يتغيّر (الضحايا، المساحات، الأعداد) ومصدره. وحين تختلف التقديرات نذكر ذلك.</p>
 <h2>الاقتباس</h2><p>لا نضع بين علامتي تنصيص إلا كلاماً قاله صاحبه فعلاً، منقولاً من مصدره، ولا نخترع أقوالاً ولا نعيد صياغتها بين علامتي تنصيص.</p>
 <h2>الصور</h2><p>نستعمل الصور الحرة (الملكية العامة ورخص المشاع الإبداعي التي تسمح بالاستعمال) أو الصور التي أذن أصحابها بنشرها، مع ذكر المصوّر والرخصة، ونكتب «صورة أرشيفية» حين لا تكون الصورة من الحدث نفسه. ولا ننشر صوراً مولّدة أو معدّلة على أنها حقيقية، ولا صور العنف والدماء.</p>
-<h2>الاستقلال</h2><p>القرار التحريري لفريق التحرير وحده. لا نتلقى حالياً أي تمويل، وسنعلن أي شراكة أو دعم في صفحة «من نحن». ونستعين بأدوات رقمية، منها الذكاء الاصطناعي، في الرصد والترجمة، وتبقى المراجعة والقرار للمحرر.</p>
+<h2>الاستقلال</h2><p>القرار التحريري لفريق التحرير وحده. لا نتلقى حالياً أي تمويل، وسنعلن أي شراكة أو دعم في صفحة «من نحن». ونستعمل، كأي غرفة أخبار حديثة، أدوات رقمية مساعدة في الرصد والترجمة، منها الذكاء الاصطناعي.</p>
 <h2>الأخطاء</h2><p>نصحح أخطاءنا علناً، بحسب <a href="/corrections/">سياسة التصحيح</a>.</p>
 <h2>تواصل معنا</h2><p><a href="mailto:contact@alshuhud.org">contact@alshuhud.org</a></p>"""
 STD_EN = """<h1>Editorial standards</h1><p class="meta">Last updated: 27 December 2026</p>
@@ -999,7 +999,7 @@ STD_EN = """<h1>Editorial standards</h1><p class="meta">Last updated: 27 Decembe
 <h2>Figures</h2><p>We use the latest figure available, and give the date and source of every figure that changes (casualties, areas, counts). Where estimates differ, we say so.</p>
 <h2>Quotations</h2><p>Only words a person actually said, taken from their source, appear in quotation marks. We never invent or paraphrase a quote.</p>
 <h2>Images</h2><p>We use free images (public domain and Creative Commons licences that allow reuse) or images published with their owner's permission, credited with the photographer and licence, and marked "Archive photo" when they do not show the event itself. We never present generated or altered images as real, and we do not publish images of violence or blood.</p>
-<h2>Independence</h2><p>Editorial decisions belong to the editorial team alone. We receive no funding at present, and will name any partner or supporter on our About page. We use digital tools, including AI, for monitoring and translation; review and decisions stay with the editor.</p>
+<h2>Independence</h2><p>Editorial decisions belong to the editorial team alone. We receive no funding at present, and will name any partner or supporter on our About page. Like any modern newsroom, we use digital tools for monitoring and translation, AI among them.</p>
 <h2>Mistakes</h2><p>We correct our mistakes openly, under our <a href="/en/corrections/">corrections policy</a>.</p>
 <h2>Contact</h2><p><a href="mailto:contact@alshuhud.org">contact@alshuhud.org</a></p>"""
 COR_AR = """<h1>سياسة التصحيح</h1><p class="meta">آخر تحديث: 27 ديسمبر 2026</p>
