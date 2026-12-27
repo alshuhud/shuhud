@@ -1266,8 +1266,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1798151481"</script>
-<script src="local.js?v=1798151481"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1798410319"</script>
+<script src="local.js?v=1798410319"></script>
 <script>
 window.__m="start";const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
@@ -1950,12 +1950,12 @@ $("#feed").addEventListener("click",async e=>{
   if(act==="photo")pickPhoto(raw.id);
   if(act==="unphoto"){
     if(armedPhoto!==id){armedPhoto=id;renderFeed();setTimeout(()=>{if(armedPhoto===id){armedPhoto=null;renderFeed()}},4000);return}
-    armedPhoto=null;try{const oldId=raw.imageId;if(typeof ghMode==="function"&&ghMode()&&ghTok())await ghSetPiecePhoto(id,"");await db.collection("dispatches").doc(id).update({imageUrl:"",imageId:"",imageCredit:""});if(oldId&&assets){try{await assets.delete(oldId)}catch(e){}}toast(T("photoRemoved"))}catch(e){toast(T("photoFail"))}}
+    armedPhoto=null;try{const oldId=raw.imageId;if(typeof ghMode==="function"&&ghMode()&&ghTok())await ghSetPiecePhoto(id,"");await db.collection("dispatches").doc(id).update({imageUrl:"",imageId:"",imageCredit:""});toast(T("photoRemoved"))}catch(e){toast(T("photoFail"))}}
   if(act==="tr")translateItem(raw);
   if(act==="say"){if(NARR.playing&&b.textContent===T("nStop")){stopNarration();return}stopNarration();const lang=i._missing||!isEn()?"ar":"en";const card=b.closest(".card");const bar=narrBar(card,i,lang);b.textContent=T("nStop");playNarration(i,lang,bar)}
   if(act==="del"){
     if(armed!==id){armed=id;renderFeed();setTimeout(()=>{if(armed===id){armed=null;renderFeed()}},4000);return}
-    armed=null;stopNarration();try{if(typeof ghMode==="function"&&ghMode()&&ghTok()&&String(id).startsWith("g_"))await ghSaveList(l=>l.filter(x=>x.id!==id),"Piece: remove "+(raw.headline||id),GH.pieces);await db.collection("dispatches").doc(id).delete();toast(T("deleted"))}catch(err){toast(T("delFail"))}
+    armed=null;stopNarration();try{if(typeof ghMode==="function"&&ghMode()&&ghTok()&&String(id).startsWith("g_"))/* nothing is ever deleted (27 Dec 2026): "delete" archives the piece with _del, every version hides it */await ghSaveList(l=>l.map(x=>x.id===id?{...x,_del:true}:x),"Piece: archive "+(raw.headline||id),GH.pieces);await db.collection("dispatches").doc(id).update({_del:true,deletedAt:new Date().toISOString()});toast(T("deleted"))}catch(err){toast(T("delFail"))}
   }
 });
 async function copy(t){try{await navigator.clipboard.writeText(t);toast(T("copied"))}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(T("copied"))}catch(_){}ta.remove()}}
@@ -3564,7 +3564,7 @@ async function setSceneImage(key,file){
   if(assets&&db&&stItem.id!=="draft"){toast(T("uploading"));try{const up=await assets.upload(file);entry={url:up.url,id:up.id,credit:""};const map={...(stItem.sceneImages||{}),[key]:entry};await db.collection("dispatches").doc(stItem.id).update({sceneImages:map});toast(T("photoSaved"))}catch(e){toast(T("photoFail"))}}
   stItem={...stItem,sceneImages:{...(stItem.sceneImages||{}),[key]:entry}};renderStudio()}
 async function removeSceneImage(key){const m={...(stItem.sceneImages||{})};const old=m[key];delete m[key];stItem={...stItem,sceneImages:m};
-  if(db&&stItem.id!=="draft"){try{await db.collection("dispatches").doc(stItem.id).update({sceneImages:m});if(old&&old.id&&assets){try{await assets.delete(old.id)}catch(e){}}}catch(e){}}renderStudio()}
+  if(db&&stItem.id!=="draft"){try{await db.collection("dispatches").doc(stItem.id).update({sceneImages:m});}catch(e){}}renderStudio()}
 $("#scene-in").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f&&sceneTarget)setSceneImage(sceneTarget,f)};
 $("#st-body").addEventListener("click",e=>{const a=e.target.closest("[data-sadd]"),d=e.target.closest("[data-sdel]");
   if(a){sceneTarget=a.dataset.sadd;$("#scene-in").click()}if(d)removeSceneImage(d.dataset.sdel)});
@@ -5818,7 +5818,7 @@ $("#red-chips").addEventListener("click",e=>{const b=e.target.closest("[data-rs]
 document.querySelectorAll(".sp-q:not(#feed-q)").forEach(inp=>inp.addEventListener("input",()=>{spQuery=inp.value;document.querySelectorAll(".sp-q:not(#feed-q)").forEach(o=>{if(o!==inp)o.value=inp.value});renderSpecies()}));
 $("#sp-photo-in").onchange=async e=>{const f=e.target.files[0];e.target.value="";const k=spPhotoKey;spPhotoKey=null;if(!f||!k||!assets||!db)return;
   toast(T("uploading"));
-  try{const old=spDocs[k]&&spDocs[k].imageId;const up=await assets.upload(f);await spSave(k,{imageUrl:up.url,imageId:up.id});if(old){try{await assets.delete(old)}catch(_){}}toast(T("photoSaved"))}
+  try{const old=spDocs[k]&&spDocs[k].imageId;const up=await assets.upload(f);await spSave(k,{imageUrl:up.url,imageId:up.id});toast(T("photoSaved"))}
   catch(err){toast(T("photoFail"))}};
 /* ---------- media & about ---------- */
 Object.assign(DICT.ar,{
@@ -5985,7 +5985,7 @@ $("#media-grid").addEventListener("click",async e=>{const b=e.target.closest("[d
   if(mArmed!==id){mArmed=id;renderMedia();setTimeout(()=>{if(mArmed===id){mArmed=null;renderMedia()}},4000);return}
   mArmed=null;try{if(ghMode()){
       /* items made in the Claude copy live in data/media.json, which the sync rewrites: hide them with a small tombstone in media-gh.json (20 Nov 2026, the editor) */
-      if(String(m.id).startsWith("g_"))await ghDel(m);else{await ghSaveList(l=>[...l.filter(x=>x.id!==m.id),{id:m.id,_del:true}],"Media: hide "+(m.title||m.id));try{await db.collection("media").doc(m.id).delete()}catch(e){}}}else{await db.collection("media").doc(id).delete();for(const f of m.files||[]){try{await assets.delete(f.id)}catch(_){}}}toast(T("mDeleted"))}catch(err){toast(ghErrTxt(err))}});
+      if(String(m.id).startsWith("g_"))await ghDel(m);else{await ghSaveList(l=>[...l.filter(x=>x.id!==m.id),{id:m.id,_del:true}],"Media: hide "+(m.title||m.id));try{await db.collection("media").doc(m.id).update({_del:true,deletedAt:new Date().toISOString()})}catch(e){}}}else{await db.collection("media").doc(id).update({_del:true,deletedAt:new Date().toISOString()})}toast(T("mDeleted"))}catch(err){toast(ghErrTxt(err))}});
 /* one place that publishes to Media, used by the form and by the export studio */
 const mMax=()=>(typeof ghMode==="function"&&ghMode()?45:20)*1024*1024;
 /* the site keeps a high-quality JPEG of each large PNG instead of the PNG itself: 5–10× lighter on GitHub, same look (20 Nov 2026, the editor);
@@ -6065,9 +6065,9 @@ async function ghAdd(type,title,caption,files,ext0={}){
   try{const {id,...rest}=item;await db.collection("media").doc(id).set(rest)}catch(e){}
 }
 async function ghDel(m){
-  await ghSaveList(l=>l.filter(x=>x.id!==m.id),"Media: remove "+(m.title||m.id));
-  for(const f of m.files||[]){try{const j=await ghApi(f.url);if(j)await ghApi(f.url,"DELETE",{message:"Media: remove file",sha:j.sha})}catch(e){}}
-  try{await db.collection("media").doc(m.id).delete()}catch(e){}
+  /* archived, never deleted (27 Dec 2026): the item and its files stay, marked _del */
+  await ghSaveList(l=>l.map(x=>x.id===m.id?{...x,_del:true}:x),"Media: archive "+(m.title||m.id));
+  try{await db.collection("media").doc(m.id).update({_del:true,deletedAt:new Date().toISOString()})}catch(e){}
 }
 /* a photo added in the standalone newsroom to a piece that came from Claude: kept in pieces-gh.json as a small overlay {id,imageUrl,_photo} (local.js merges it over the piece) */
 async function ghSetPiecePhoto(id,url,cr="",src=""){await ghSaveList(l=>{const k=l.findIndex(x=>x.id===id);if(k>=0){l[k]={...l[k],imageUrl:url,imageCredit:cr,imageSrc:src};return l}return [...l,{id,imageUrl:url,imageCredit:cr,imageSrc:src,_photo:true}]},(url?"Piece photo: ":"Piece photo removed: ")+id,GH.pieces)}
@@ -6103,8 +6103,8 @@ function renderPartners(){
 $("#p-add-btn").onclick=()=>{$("#p-form").hidden=!$("#p-form").hidden};
 $("#partners").addEventListener("click",async e=>{const b=e.target.closest("[data-pd]");if(!b)return;e.preventDefault();const id=b.closest(".pt").dataset.pid,p=partners.find(x=>x.id===id);if(!p)return;
   if(pArmed!==id){pArmed=id;renderPartners();setTimeout(()=>{if(pArmed===id){pArmed=null;renderPartners()}},4000);return}
-  pArmed=null;try{if(typeof ghMode==="function"&&ghMode()){await ghSaveList(l=>l.filter(x=>x.id!==id),"Partners: remove "+(p.name||id),GH.plist);if(p.logo){try{const j=await ghApi(p.logo.url);if(j)await ghApi(p.logo.url,"DELETE",{message:"Partners: remove logo",sha:j.sha})}catch(_){}}try{await db.collection("partners").doc(id).delete()}catch(_){}}
-    else{await db.collection("partners").doc(id).delete();if(p.logo&&p.logo.id){try{await assets.delete(p.logo.id)}catch(_){}}}toast(T("pDeleted"))}catch(err){toast(ghErrTxt(err))}});
+  pArmed=null;try{if(typeof ghMode==="function"&&ghMode()){await ghSaveList(l=>l.map(x=>x.id===id?{...x,_del:true}:x),"Partners: archive "+(p.name||id),GH.plist);try{await db.collection("partners").doc(id).update({_del:true,deletedAt:new Date().toISOString()})}catch(_){}}
+    else{await db.collection("partners").doc(id).update({_del:true,deletedAt:new Date().toISOString()})}toast(T("pDeleted"))}catch(err){toast(ghErrTxt(err))}});
 $("#p-save").onclick=async()=>{
   if(pBusy||!canEditPartners())return;const f=$("#p-logo").files[0],name=$("#p-name").value.trim();
   if(!f||!name){toast(T("pNeed"));return}if(f.size>5*1024*1024){toast(T("mTooBig"));return}
@@ -6141,8 +6141,8 @@ function renderSocials(){
 $("#s-add-btn").onclick=()=>{$("#s-form").hidden=!$("#s-form").hidden};
 $("#socials").addEventListener("click",async e=>{const b=e.target.closest("[data-sd]");if(!b)return;e.preventDefault();const id=b.closest(".sc").dataset.sid,p=partners.find(x=>x.id===id);if(!p)return;
   if(sArmed!==id){sArmed=id;renderSocials();setTimeout(()=>{if(sArmed===id){sArmed=null;renderSocials()}},4000);return}
-  sArmed=null;try{if(typeof ghMode==="function"&&ghMode()){await ghSaveList(l=>l.filter(x=>x.id!==id),"Social: remove "+(p.platform||id),GH.plist);try{await db.collection("partners").doc(id).delete()}catch(_){}}
-    else await db.collection("partners").doc(id).delete();toast(T("sDeleted"))}catch(err){toast(ghErrTxt(err))}});
+  sArmed=null;try{if(typeof ghMode==="function"&&ghMode()){await ghSaveList(l=>l.map(x=>x.id===id?{...x,_del:true}:x),"Social: archive "+(p.platform||id),GH.plist);try{await db.collection("partners").doc(id).update({_del:true,deletedAt:new Date().toISOString()})}catch(_){}}
+    else await db.collection("partners").doc(id).update({_del:true,deletedAt:new Date().toISOString()});toast(T("sDeleted"))}catch(err){toast(ghErrTxt(err))}});
 $("#s-save").onclick=async()=>{
   if(sBusy||!canEditPartners())return;const url=$("#s-url").value.trim(),platform=$("#s-plat").value;if(!url){toast(T("sNeed"));return}
   sBusy=true;const b=$("#s-save");b.disabled=true;b.textContent=T("mSaving");
@@ -6189,12 +6189,12 @@ window.__m="end";applyStatic();renderCats();renderFeed();renderRoster();updateSt
   c.use("mcp").then(m=>{mcp=m;runNotes()}).catch(()=>{});
   db=await c.use("db");
   if(!db){statusMsg="signIn";dbReady=true;updateStatus();renderFeed();return}
-  db.collection("dispatches").orderBy("createdAt","desc").limit(200).onSnapshot(snap=>{
-    dbReady=true;items=snap.docs.map(d=>({id:d.id,...d.data()}));try{renderPicks()}catch(_){}
+  db.collection("dispatches").orderBy("createdAt","desc").limit(5000).onSnapshot(snap=>{
+    dbReady=true;items=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>!x._del);try{renderPicks()}catch(_){}
     try{const nw=Math.max(0,...items.filter(x=>x.kind==="live").map(x=>Date.parse(x.createdAt)||0));if(nw)runSeen("daily",nw)}catch(_){}
     updateStatus();renderCats();renderFeed();renderRoster();renderTrack();renderSpecies();
   },()=>{dbReady=true;statusMsg="feedFail";updateStatus();renderFeed()});
-  db.collection("partners").onSnapshot(snap=>{partners=snap.docs.map(d=>({id:d.id,...d.data()}));renderPartners()},()=>{});
+  db.collection("partners").onSnapshot(snap=>{partners=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>!x._del);renderPartners()},()=>{});
   db.collection("media").orderBy("createdAt","desc").limit(300).onSnapshot(snap=>{mediaDb=snap.docs.map(d=>({id:d.id,...d.data()}));mergeMedia()},()=>{});
   /* media made on the website (newsroom.html with the GitHub key) sit in data/media-gh.json: show them here too, read-only */
   if(!window.SHUHUD_STANDALONE)fetch("https://alshuhud.org/data/media-gh.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():[]).then(l=>{if(Array.isArray(l)){mediaSite=l.filter(x=>x&&x.id&&!x._del).map(x=>({...x,_site:true}));mediaHidden=new Set(l.filter(x=>x&&x._del).map(x=>x.id));mergeMedia()}}).catch(()=>{});

@@ -22,7 +22,9 @@ for f in ("data/pieces.json", "data/pieces-gh.json"):
     for p in load(f):
         if isinstance(p, dict) and p.get("id"):
             pieces[p["id"]] = {**pieces.get(p["id"], {}), **p}
-pieces = {k: v for k, v in pieces.items() if v.get("headline")}
+# archived pieces (_del) are not listed, but their page files are kept as they are (27 Dec 2026)
+ARCHIVED = {k for k, v in pieces.items() if v.get("_del")}
+pieces = {k: v for k, v in pieces.items() if v.get("headline") and not v.get("_del")}
 species = {}
 for s in load("data/species.json"):
     for k in (s.get("id"), s.get("key")):
@@ -31,7 +33,7 @@ for s in load("data/species.json"):
 
 ICONS = json.load(open("scripts/social_icons.json", encoding="utf8"))
 ORDER = ["x","facebook","instagram","youtube","tiktok","pinterest","telegram","whatsapp","linkedin","threads","bluesky","substack","email","web"]
-socials = [x for f in ("data/partners.json", "data/partners-gh.json") for x in load(f) if isinstance(x, dict) and x.get("type") == "social" and x.get("url")]
+socials = [x for f in ("data/partners.json", "data/partners-gh.json") for x in load(f) if isinstance(x, dict) and x.get("type") == "social" and x.get("url") and not x.get("_del")]
 socials.sort(key=lambda x: (ORDER.index(x.get("platform")) if x.get("platform") in ORDER else 99, str(x.get("createdAt") or "")))
 SAME_AS = [href0 for href0 in dict.fromkeys(str(x["url"]).strip() for x in socials if x.get("platform") not in ("email", "web", "whatsapp")) if href0.startswith("http")]
 ORG = {"@type": "NewsMediaOrganization", "name": "شهود", "alternateName": "Shuhud", "url": "https://alshuhud.org/", "logo": {"@type": "ImageObject", "url": "https://alshuhud.org/icon-512.png"}, "email": "contact@alshuhud.org", "sameAs": SAME_AS}
@@ -390,15 +392,16 @@ for p in items:
             fh.write("\n".join(b))
         en_files.add(sid)
 
-# pages of pieces that were deleted are removed
+# pages of pieces that were deleted are removed (an archived piece keeps its page)
+KEEP = {SHORT.get(k, k) for k in ARCHIVED} | ARCHIVED
 for f in glob.glob("p/*.html"):
     n = os.path.basename(f)[:-5]
-    if n != "index" and n not in files:
+    if n != "index" and n not in files and n not in KEEP:
         os.remove(f)
 
 for f in glob.glob("en/p/*.html"):
     n = os.path.basename(f)[:-5]
-    if n != "index" and n not in en_files:
+    if n != "index" and n not in en_files and n not in KEEP:
         os.remove(f)
 
 # archive
@@ -722,7 +725,7 @@ with open(WIKI_PATH, "w", encoding="utf8") as fh:
 try:
   _all=json.load(open('data/pieces.json',encoding='utf8'))
   _drop={'en','dispatch','figures','sources','impacts','fact','question','cineText'}
-  _lite=[{k:v for k,v in p.items() if k not in _drop} for p in _all if isinstance(p,dict)]
+  _lite=[{k:v for k,v in p.items() if k not in _drop} for p in _all if isinstance(p,dict) and not p.get('_del')]
   open('data/pieces-lite.json','w',encoding='utf8').write(json.dumps(_lite,ensure_ascii=False,separators=(',',':')))
 except Exception as _e:
   print('pieces-lite.json not written:',_e)
