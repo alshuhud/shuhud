@@ -686,14 +686,14 @@ PRIV_AR = """<h1>سياسة الخصوصية</h1><p class="meta">آخر تحدي
 <h2>الإحصاءات</h2><p>نستعمل Cloudflare Web Analytics لمعرفة أعداد الزيارات إجمالاً (كم زائراً، وأي الصفحات تُقرأ). هذه الخدمة لا تضع ملفات تعريف ارتباط (cookies) ولا تتتبع الزائر بين المواقع أو تحدد هويته.</p>
 <h2>ما يُحفظ في متصفحك</h2><p>يحفظ الموقع في متصفحك وحده تفضيلات بسيطة، مثل لغة العرض وإعدادات القراءة الصوتية، حتى لا تختارها كل مرة. لا تصل إلينا، ويمكنك مسحها من إعدادات المتصفح.</p>
 <h2>خدمات خارجية</h2><p>يحمّل الموقع الخطوط من Google Fonts وبعض المكتبات والصور من خدمات عامة (مثل jsDelivr وويكيميديا)، وتستقبل هذه الخدمات، كأي طلب على الإنترنت، عنوان جهازك التقني. والروابط إلى المصادر والمنصات الأخرى (يوتيوب، فيسبوك، إكس، Substack…) تخضع لسياسات تلك المواقع.</p>
-<h2>النشرة البريدية</h2><p>الاشتراك في نشرتنا الأسبوعية يتم على منصة Substack وتخضع بياناته لسياستها، ويمكنك إلغاؤه في أي وقت من رابط أسفل كل رسالة.</p>
+<h2>النشرة البريدية</h2><p>الاشتراك في نشرتنا الأسبوعية يتم على منصة Substack وتخضع بياناته لسياستها، ويمكنك إلغاؤه في أي وقت من رابط أسفل كل رسالة. والبريد الذي تكتبه في مربع الاشتراك يصل مباشرة إلى Substack، ولا يحفظه موقع «شهود».</p>
 <h2>تواصل معنا</h2><p>لأي سؤال عن الخصوصية: <a href="mailto:contact@alshuhud.org">contact@alshuhud.org</a></p>"""
 PRIV_EN = """<h1>Privacy policy</h1><p class="meta">Last updated: 5 December 2026</p>
 <p>Shuhud is an independent journalism platform for reading. We do not ask you to create an account, we do not collect your name, email or any personal data, we show no ads, and we never sell or share data.</p>
 <h2>Statistics</h2><p>We use Cloudflare Web Analytics to count visits in aggregate (how many visitors, which pages are read). It sets no cookies and does not track or identify visitors across sites.</p>
 <h2>What is kept in your browser</h2><p>The site keeps simple preferences, such as the display language and read-aloud settings, in your browser only, so you need not choose them each time. They never reach us, and you can clear them in your browser settings.</p>
 <h2>Outside services</h2><p>The site loads fonts from Google Fonts and some libraries and images from public services (such as jsDelivr and Wikimedia); like any web request, these services receive your device's network address. Links to sources and other platforms (YouTube, Facebook, X, Substack…) are subject to those sites' policies.</p>
-<h2>Newsletter</h2><p>Our weekly newsletter runs on Substack and its subscriber data follows Substack's policy; you can unsubscribe at any time from the link in every email.</p>
+<h2>Newsletter</h2><p>Our weekly newsletter runs on Substack and its subscriber data follows Substack's policy; you can unsubscribe at any time from the link in every email. The email you type in the subscribe box goes straight to Substack; the Shuhud site does not store it.</p>
 <h2>Contact</h2><p>For any privacy question: <a href="mailto:contact@alshuhud.org">contact@alshuhud.org</a></p>"""
 os.makedirs("privacy", exist_ok=True); os.makedirs("en/privacy", exist_ok=True)
 _palt = {"ar": BASE + "privacy/", "en": BASE + "en/privacy/", "x-default": BASE + "privacy/"}
