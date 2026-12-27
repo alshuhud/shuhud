@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://alshuhud.org/sitemap.xml
+Sitemap: https://alshuhud.org/sitemap-news.xml

@@ -81,6 +81,18 @@ if _m:
       open('data/reserves.json','w',encoding='utf8').write(json.dumps(_d,ensure_ascii=False,indent=1))
   except Exception as _e: print('reserves.json not written:',_e)
 
+# species cards: ROSTER, ROSTER_EN, SPX (scientific name, Red List status) and EXTRA of the page are saved as
+# data/species-cards.json, from which scripts/pages.py builds one page per creature (s/<name>.html) (27 Dec 2026)
+try:
+  _sc={}
+  for _k,_rx in (("ROSTER",r'const ROSTER=(\{.*?\n\});'),("ROSTER_EN",r'const ROSTER_EN=(\{.*?\});\n'),("SPX",r'const SPX=(\{.*?\});\n'),("EXTRA",r'const EXTRA=(\{.*?\n\});')):
+    _m=re.search(_rx,src,re.S)
+    if not _m: raise ValueError(_k+' not found')
+    _j=subprocess.run(['node','-e','process.stdout.write(JSON.stringify(eval("("+require("fs").readFileSync(0,"utf8")+")")))'],input=_m.group(1),capture_output=True,text=True,timeout=30).stdout
+    _sc[_k]=json.loads(_j)
+  open('data/species-cards.json','w',encoding='utf8').write(json.dumps(_sc,ensure_ascii=False,indent=1))
+except Exception as _e: print('species-cards.json not written:',_e)
+
 # extinctions: EXT_MASS / EXT_HUMAN / EXT_SIXTH of the page are saved as data/extinct.json for scripts/pages.py (x/ and en/x/)
 try:
   _mm={}

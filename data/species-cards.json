@@ -1,0 +1,1204 @@
+{
+ "ROSTER": {
+  "oryx": {
+   "e": "🦌",
+   "n": "المها العربي",
+   "b": "صحراء الربع الخالي",
+   "r": "arabia"
+  },
+  "arleopard": {
+   "e": "🐆",
+   "n": "النمر العربي",
+   "b": "جبال ظفار والسروات واليمن",
+   "r": "arabia"
+  },
+  "camel": {
+   "e": "🐪",
+   "n": "الجمل",
+   "b": "صحارى الجزيرة العربية",
+   "r": "arabia"
+  },
+  "houbara": {
+   "e": "🐦",
+   "n": "طائر الحبارى",
+   "b": "سهول الجزيرة العربية الرملية",
+   "r": "arabia"
+  },
+  "hoopoe": {
+   "e": "🐦",
+   "n": "الهدهد",
+   "b": "اليمن ومأرب ومدرجات الجبال",
+   "r": "arabia"
+  },
+  "dugong": {
+   "e": "🌊",
+   "n": "الأطوم",
+   "b": "مروج الأعشاب البحرية في الخليج",
+   "r": "arabia"
+  },
+  "whaleshark": {
+   "e": "🦈",
+   "n": "قرش الحوت",
+   "b": "البحر الأحمر وخليج عدن",
+   "r": "arabia"
+  },
+  "flamingo": {
+   "e": "🦩",
+   "n": "النحام الوردي",
+   "b": "سبخات الخليج وأهوار العراق",
+   "r": "arabia"
+  },
+  "otter": {
+   "e": "🦦",
+   "n": "ثعلب الماء الأملس",
+   "b": "أهوار جنوب العراق",
+   "r": "arabia"
+  },
+  "ibis": {
+   "e": "🐦",
+   "n": "أبو منجل الأصلع",
+   "b": "منحدرات تدمر والساحل المغربي",
+   "r": "arabia"
+  },
+  "socotra": {
+   "e": "🐦",
+   "n": "زرزور سقطرى",
+   "b": "جزيرة سقطرى",
+   "r": "arabia"
+  },
+  "mangrove": {
+   "e": "🦀",
+   "n": "سرطان القرم",
+   "b": "غابات المانغروف على سواحل البحر الأحمر والخليج",
+   "r": "arabia"
+  },
+  "gorilla": {
+   "e": "🦍",
+   "n": "غوريلا الجبال",
+   "b": "غابات فيرونغا في الكونغو",
+   "r": "africa"
+  },
+  "elephant": {
+   "e": "🐘",
+   "n": "فيل الغابة الأفريقي",
+   "b": "حوض الكونغو وسافانا أفريقيا",
+   "r": "africa"
+  },
+  "croc": {
+   "e": "🐊",
+   "n": "تمساح النيل",
+   "b": "النيل والسدود",
+   "r": "africa"
+  },
+  "shoebill": {
+   "e": "🐦",
+   "n": "أبو مركوب",
+   "b": "مستنقعات السد في جنوب السودان",
+   "r": "africa"
+  },
+  "lion": {
+   "e": "🦁",
+   "n": "الأسد",
+   "b": "سافانا شرق أفريقيا",
+   "r": "africa"
+  },
+  "cheetah": {
+   "e": "🐆",
+   "n": "الفهد الصياد",
+   "b": "الصحراء الكبرى والساحل",
+   "r": "africa"
+  },
+  "locust": {
+   "e": "🦗",
+   "n": "الجراد الصحراوي",
+   "b": "من القرن الأفريقي إلى اليمن",
+   "r": "africa"
+  },
+  "rhino": {
+   "e": "🦏",
+   "n": "وحيد القرن الأسود",
+   "b": "سافانا جنوب أفريقيا",
+   "r": "africa"
+  },
+  "lemur": {
+   "e": "🐒",
+   "n": "الليمور",
+   "b": "غابات مدغشقر",
+   "r": "africa"
+  },
+  "donkey": {
+   "e": "🐴",
+   "n": "الحمار",
+   "b": "قرى السودان والساحل",
+   "r": "africa"
+  },
+  "tiger": {
+   "e": "🐅",
+   "n": "نمر البنغال",
+   "b": "غابات سونداربان في الهند وبنغلاديش",
+   "r": "asia"
+  },
+  "asiaele": {
+   "e": "🐘",
+   "n": "الفيل الآسيوي",
+   "b": "غابات الغات الغربية في الهند",
+   "r": "asia"
+  },
+  "snowleo": {
+   "e": "🐆",
+   "n": "نمر الثلوج",
+   "b": "جبال الهيمالايا",
+   "r": "asia"
+  },
+  "panda": {
+   "e": "🐼",
+   "n": "الباندا العملاقة",
+   "b": "غابات الخيزران في سيتشوان",
+   "r": "asia"
+  },
+  "amur": {
+   "e": "🐅",
+   "n": "نمر سيبيريا",
+   "b": "غابات التايغا في الشرق الأقصى الروسي",
+   "r": "asia"
+  },
+  "crane": {
+   "e": "🐦",
+   "n": "الكركي السيبيري",
+   "b": "تندرا سيبيريا وأهوار الصين",
+   "r": "asia"
+  },
+  "orangutan": {
+   "e": "🦧",
+   "n": "إنسان الغاب",
+   "b": "غابات بورنيو وسومطرة",
+   "r": "asia"
+  },
+  "irrawaddy": {
+   "e": "🐬",
+   "n": "دلفين إيراوادي",
+   "b": "نهر الميكونغ",
+   "r": "asia"
+  },
+  "saiga": {
+   "e": "🦌",
+   "n": "ظبي السايغا",
+   "b": "سهوب كازاخستان",
+   "r": "asia"
+  },
+  "komodo": {
+   "e": "🦎",
+   "n": "تنين كومودو",
+   "b": "جزر إندونيسيا الشرقية",
+   "r": "asia"
+  },
+  "brownbear": {
+   "e": "🐻",
+   "n": "الدب البني",
+   "b": "غابات الكاربات",
+   "r": "europe"
+  },
+  "lynx": {
+   "e": "🐈",
+   "n": "الوشق الإيبيري",
+   "b": "غابات إسبانيا والبرتغال",
+   "r": "europe"
+  },
+  "bison": {
+   "e": "🐂",
+   "n": "البيسون الأوروبي",
+   "b": "غابة بياوفيجا",
+   "r": "europe"
+  },
+  "monkseal": {
+   "e": "🐟",
+   "n": "فقمة الراهب",
+   "b": "سواحل البحر المتوسط",
+   "r": "europe"
+  },
+  "stork": {
+   "e": "🐦",
+   "n": "اللقلق الأبيض",
+   "b": "طرق الهجرة بين أوروبا وأفريقيا",
+   "r": "europe"
+  },
+  "jaguar": {
+   "e": "🐆",
+   "n": "اليغور",
+   "b": "غابات الأمازون",
+   "r": "americas"
+  },
+  "boto": {
+   "e": "🐬",
+   "n": "دلفين الأمازون الوردي",
+   "b": "أنهار الأمازون",
+   "r": "americas"
+  },
+  "monarch": {
+   "e": "🦋",
+   "n": "فراشة الملك",
+   "b": "غابات ميتشواكان في المكسيك",
+   "r": "americas"
+  },
+  "salmon": {
+   "e": "🐟",
+   "n": "السلمون",
+   "b": "أنهار شمال المحيط الهادئ",
+   "r": "americas"
+  },
+  "condor": {
+   "e": "🦅",
+   "n": "كندور الأنديز",
+   "b": "جبال الأنديز",
+   "r": "americas"
+  },
+  "sloth": {
+   "e": "🦥",
+   "n": "الكسلان",
+   "b": "غابات أمريكا الوسطى",
+   "r": "americas"
+  },
+  "warbler": {
+   "e": "🐦",
+   "n": "الهازجة السماوية",
+   "b": "غابات الأبلاش الناضجة",
+   "r": "americas"
+  },
+  "bear": {
+   "e": "🐻",
+   "n": "الدب القطبي",
+   "b": "جليد القطب الشمالي",
+   "r": "poles"
+  },
+  "penguin": {
+   "e": "🐧",
+   "n": "البطريق الإمبراطوري",
+   "b": "جليد القارة القطبية الجنوبية",
+   "r": "poles"
+  },
+  "reindeer": {
+   "e": "🦌",
+   "n": "الرنة",
+   "b": "تندرا القطب الشمالي",
+   "r": "poles"
+  },
+  "coral": {
+   "e": "🐚",
+   "n": "المرجان",
+   "b": "الشعاب المرجانية الدافئة",
+   "r": "oceans"
+  },
+  "turtle": {
+   "e": "🐢",
+   "n": "السلحفاة البحرية",
+   "b": "المحيطات والشواطئ",
+   "r": "oceans"
+  },
+  "whale": {
+   "e": "🐋",
+   "n": "الحوت الأزرق",
+   "b": "المحيطات المفتوحة",
+   "r": "oceans"
+  },
+  "shark": {
+   "e": "🦈",
+   "n": "القرش",
+   "b": "أعالي البحار",
+   "r": "oceans"
+  },
+  "krill": {
+   "e": "🦐",
+   "n": "الكريل",
+   "b": "المحيط الجنوبي",
+   "r": "oceans"
+  },
+  "albatross": {
+   "e": "🐦",
+   "n": "القطرس",
+   "b": "سماء المحيطات الجنوبية",
+   "r": "oceans"
+  },
+  "octopus": {
+   "e": "🐙",
+   "n": "الأخطبوط",
+   "b": "قيعان البحار",
+   "r": "oceans"
+  },
+  "koala": {
+   "e": "🐨",
+   "n": "الكوالا",
+   "b": "غابات الأوكالبتوس في أستراليا",
+   "r": "oceania"
+  },
+  "kangaroo": {
+   "e": "🦘",
+   "n": "الكنغر",
+   "b": "مراعي أستراليا الداخلية",
+   "r": "oceania"
+  },
+  "ant": {
+   "e": "🐜",
+   "n": "النملة",
+   "b": "ما تحت الأرض في كل مكان",
+   "r": "global"
+  },
+  "bee": {
+   "e": "🐝",
+   "n": "النحلة",
+   "b": "الحقول والبساتين",
+   "r": "global"
+  },
+  "bat": {
+   "e": "🦇",
+   "n": "الخفاش",
+   "b": "الكهوف والغابات، وعلى خط الأوبئة",
+   "r": "global"
+  },
+  "frog": {
+   "e": "🐸",
+   "n": "الضفدع",
+   "b": "البرك والأنهار",
+   "r": "global"
+  },
+  "cow": {
+   "e": "🐄",
+   "n": "البقرة",
+   "b": "المراعي والمزارع",
+   "r": "global"
+  },
+  "cat": {
+   "e": "🐈",
+   "n": "القطة",
+   "b": "المدن والأحياء",
+   "r": "global"
+  },
+  "vulture": {
+   "e": "🦅",
+   "n": "النسر",
+   "b": "سماء الكوارث التي صنعها البشر",
+   "r": "global"
+  }
+ },
+ "ROSTER_EN": {
+  "oryx": [
+   "Arabian oryx",
+   "Rub' al Khali desert"
+  ],
+  "arleopard": [
+   "Arabian leopard",
+   "Dhofar, Sarawat and Yemen highlands"
+  ],
+  "camel": [
+   "Camel",
+   "Arabian deserts"
+  ],
+  "houbara": [
+   "Houbara bustard",
+   "Arabian sandy plains"
+  ],
+  "hoopoe": [
+   "Hoopoe",
+   "Yemen, Marib and the terraced mountains"
+  ],
+  "dugong": [
+   "Dugong",
+   "Gulf seagrass meadows"
+  ],
+  "whaleshark": [
+   "Whale shark",
+   "Red Sea and Gulf of Aden"
+  ],
+  "flamingo": [
+   "Greater flamingo",
+   "Gulf salt flats and Iraqi marshes"
+  ],
+  "otter": [
+   "Smooth-coated otter",
+   "Mesopotamian marshes"
+  ],
+  "ibis": [
+   "Northern bald ibis",
+   "Cliffs of Palmyra and the Moroccan coast"
+  ],
+  "socotra": [
+   "Socotra starling",
+   "Socotra island"
+  ],
+  "mangrove": [
+   "Mangrove crab",
+   "Red Sea and Gulf mangroves"
+  ],
+  "gorilla": [
+   "Mountain gorilla",
+   "Virunga forests, Congo"
+  ],
+  "elephant": [
+   "African elephant",
+   "Congo Basin and African savanna"
+  ],
+  "croc": [
+   "Nile crocodile",
+   "The Nile and its dams"
+  ],
+  "shoebill": [
+   "Shoebill",
+   "Sudd wetlands, South Sudan"
+  ],
+  "lion": [
+   "Lion",
+   "East African savanna"
+  ],
+  "cheetah": [
+   "Cheetah",
+   "Sahara and Sahel"
+  ],
+  "locust": [
+   "Desert locust",
+   "Horn of Africa to Yemen"
+  ],
+  "rhino": [
+   "Black rhino",
+   "Southern African savanna"
+  ],
+  "lemur": [
+   "Lemur",
+   "Madagascar forests"
+  ],
+  "donkey": [
+   "Donkey",
+   "Villages of Sudan and the Sahel"
+  ],
+  "tiger": [
+   "Bengal tiger",
+   "Sundarbans, India and Bangladesh"
+  ],
+  "asiaele": [
+   "Asian elephant",
+   "Western Ghats forests, India"
+  ],
+  "snowleo": [
+   "Snow leopard",
+   "The Himalaya"
+  ],
+  "panda": [
+   "Giant panda",
+   "Sichuan bamboo forests"
+  ],
+  "amur": [
+   "Amur tiger",
+   "Siberian taiga, Russian Far East"
+  ],
+  "crane": [
+   "Siberian crane",
+   "Siberian tundra and Chinese wetlands"
+  ],
+  "orangutan": [
+   "Orangutan",
+   "Borneo and Sumatra rainforests"
+  ],
+  "irrawaddy": [
+   "Irrawaddy dolphin",
+   "The Mekong river"
+  ],
+  "saiga": [
+   "Saiga antelope",
+   "Kazakh steppe"
+  ],
+  "komodo": [
+   "Komodo dragon",
+   "Eastern Indonesian islands"
+  ],
+  "brownbear": [
+   "Brown bear",
+   "Carpathian forests"
+  ],
+  "lynx": [
+   "Iberian lynx",
+   "Spanish and Portuguese woodlands"
+  ],
+  "bison": [
+   "European bison",
+   "Białowieża Forest"
+  ],
+  "monkseal": [
+   "Mediterranean monk seal",
+   "Mediterranean coasts"
+  ],
+  "stork": [
+   "White stork",
+   "Migration routes between Europe and Africa"
+  ],
+  "jaguar": [
+   "Jaguar",
+   "Amazon rainforest"
+  ],
+  "boto": [
+   "Amazon river dolphin",
+   "Amazon rivers"
+  ],
+  "monarch": [
+   "Monarch butterfly",
+   "Michoacán forests, Mexico"
+  ],
+  "salmon": [
+   "Pacific salmon",
+   "North Pacific rivers"
+  ],
+  "condor": [
+   "Andean condor",
+   "The Andes"
+  ],
+  "sloth": [
+   "Sloth",
+   "Central American forests"
+  ],
+  "warbler": [
+   "Cerulean warbler",
+   "Mature Appalachian forests"
+  ],
+  "bear": [
+   "Polar bear",
+   "Arctic sea ice"
+  ],
+  "penguin": [
+   "Emperor penguin",
+   "Antarctic ice"
+  ],
+  "reindeer": [
+   "Reindeer",
+   "Arctic tundra"
+  ],
+  "coral": [
+   "Coral",
+   "Warm-water coral reefs"
+  ],
+  "turtle": [
+   "Sea turtle",
+   "Oceans and nesting beaches"
+  ],
+  "whale": [
+   "Blue whale",
+   "The open ocean"
+  ],
+  "shark": [
+   "Shark",
+   "The high seas"
+  ],
+  "krill": [
+   "Krill",
+   "The Southern Ocean"
+  ],
+  "albatross": [
+   "Albatross",
+   "Southern ocean skies"
+  ],
+  "octopus": [
+   "Octopus",
+   "The sea floor"
+  ],
+  "koala": [
+   "Koala",
+   "Australian eucalyptus forests"
+  ],
+  "kangaroo": [
+   "Kangaroo",
+   "The Australian outback"
+  ],
+  "ant": [
+   "Ant",
+   "Underground, everywhere"
+  ],
+  "bee": [
+   "Bee",
+   "Fields and orchards"
+  ],
+  "bat": [
+   "Bat",
+   "Caves and forests, on the front line of epidemics"
+  ],
+  "frog": [
+   "Frog",
+   "Ponds and rivers"
+  ],
+  "cow": [
+   "Cow",
+   "Pastures and farms"
+  ],
+  "cat": [
+   "Cat",
+   "Cities and neighbourhoods"
+  ],
+  "vulture": [
+   "Vulture",
+   "Above human-made disasters"
+  ]
+ },
+ "SPX": {
+  "oryx": [
+   "Oryx leucoryx",
+   "VU"
+  ],
+  "arleopard": [
+   "Panthera pardus nimr",
+   "CR"
+  ],
+  "camel": [
+   "Camelus dromedarius",
+   "DOM"
+  ],
+  "houbara": [
+   "Chlamydotis macqueenii",
+   "VU"
+  ],
+  "hoopoe": [
+   "Upupa epops",
+   "LC"
+  ],
+  "dugong": [
+   "Dugong dugon",
+   "VU"
+  ],
+  "whaleshark": [
+   "Rhincodon typus",
+   "EN"
+  ],
+  "flamingo": [
+   "Phoenicopterus roseus",
+   "LC"
+  ],
+  "otter": [
+   "Lutrogale perspicillata",
+   "VU"
+  ],
+  "ibis": [
+   "Geronticus eremita",
+   "EN"
+  ],
+  "socotra": [
+   "Onychognathus frater",
+   "LC"
+  ],
+  "mangrove": [
+   "Scylla serrata",
+   "NE"
+  ],
+  "gorilla": [
+   "Gorilla beringei beringei",
+   "EN"
+  ],
+  "elephant": [
+   "Loxodonta cyclotis",
+   "CR"
+  ],
+  "croc": [
+   "Crocodylus niloticus",
+   "LC"
+  ],
+  "shoebill": [
+   "Balaeniceps rex",
+   "VU"
+  ],
+  "lion": [
+   "Panthera leo",
+   "VU"
+  ],
+  "cheetah": [
+   "Acinonyx jubatus",
+   "VU"
+  ],
+  "locust": [
+   "Schistocerca gregaria",
+   "NE"
+  ],
+  "rhino": [
+   "Diceros bicornis",
+   "CR"
+  ],
+  "lemur": [
+   "Lemur catta",
+   "EN"
+  ],
+  "donkey": [
+   "Equus asinus",
+   "DOM"
+  ],
+  "tiger": [
+   "Panthera tigris tigris",
+   "EN"
+  ],
+  "asiaele": [
+   "Elephas maximus",
+   "EN"
+  ],
+  "snowleo": [
+   "Panthera uncia",
+   "VU"
+  ],
+  "panda": [
+   "Ailuropoda melanoleuca",
+   "VU"
+  ],
+  "amur": [
+   "Panthera tigris altaica",
+   "EN"
+  ],
+  "crane": [
+   "Leucogeranus leucogeranus",
+   "CR"
+  ],
+  "orangutan": [
+   "Pongo pygmaeus",
+   "CR"
+  ],
+  "irrawaddy": [
+   "Orcaella brevirostris",
+   "EN"
+  ],
+  "saiga": [
+   "Saiga tatarica",
+   "NT"
+  ],
+  "komodo": [
+   "Varanus komodoensis",
+   "EN"
+  ],
+  "brownbear": [
+   "Ursus arctos",
+   "LC"
+  ],
+  "lynx": [
+   "Lynx pardinus",
+   "VU"
+  ],
+  "bison": [
+   "Bison bonasus",
+   "NT"
+  ],
+  "monkseal": [
+   "Monachus monachus",
+   "VU"
+  ],
+  "stork": [
+   "Ciconia ciconia",
+   "LC"
+  ],
+  "jaguar": [
+   "Panthera onca",
+   "NT"
+  ],
+  "boto": [
+   "Inia geoffrensis",
+   "EN"
+  ],
+  "monarch": [
+   "Danaus plexippus plexippus",
+   "VU"
+  ],
+  "salmon": [
+   "Oncorhynchus spp.",
+   "NE"
+  ],
+  "condor": [
+   "Vultur gryphus",
+   "VU"
+  ],
+  "sloth": [
+   "Bradypus variegatus",
+   "LC"
+  ],
+  "warbler": [
+   "Setophaga cerulea",
+   "NT"
+  ],
+  "bear": [
+   "Ursus maritimus",
+   "VU"
+  ],
+  "penguin": [
+   "Aptenodytes forsteri",
+   "NT"
+  ],
+  "reindeer": [
+   "Rangifer tarandus",
+   "VU"
+  ],
+  "coral": [
+   "Scleractinia",
+   "NE"
+  ],
+  "turtle": [
+   "Caretta caretta",
+   "VU"
+  ],
+  "whale": [
+   "Balaenoptera musculus",
+   "EN"
+  ],
+  "shark": [
+   "Carcharhinus longimanus",
+   "CR"
+  ],
+  "krill": [
+   "Euphausia superba",
+   "LC"
+  ],
+  "albatross": [
+   "Diomedea exulans",
+   "VU"
+  ],
+  "octopus": [
+   "Octopoda",
+   "NE"
+  ],
+  "koala": [
+   "Phascolarctos cinereus",
+   "VU"
+  ],
+  "kangaroo": [
+   "Osphranter rufus",
+   "LC"
+  ],
+  "ant": [
+   "Formicidae",
+   "NE"
+  ],
+  "bee": [
+   "Apis mellifera",
+   "DD"
+  ],
+  "bat": [
+   "Chiroptera",
+   "NE"
+  ],
+  "frog": [
+   "Anura",
+   "NE"
+  ],
+  "cow": [
+   "Bos taurus",
+   "DOM"
+  ],
+  "cat": [
+   "Felis catus",
+   "DOM"
+  ],
+  "vulture": [
+   "Neophron percnopterus",
+   "EN"
+  ]
+ },
+ "EXTRA": {
+  "vaquita": [
+   "🐬",
+   "الفاكيتا (خنزير البحر الصغير)",
+   "Vaquita",
+   "خليج كاليفورنيا في المكسيك",
+   "Gulf of California, Mexico",
+   "Phocoena sinus",
+   "CR",
+   "americas",
+   "تموت في شباك الصيد غير القانونية لسمك التوتوابا، ولم يبق منها إلا نحو عشرة أفراد.",
+   "Drowns in illegal gillnets set for totoaba; only about ten remain."
+  ],
+  "javanrhino": [
+   "🦏",
+   "وحيد القرن الجاوي",
+   "Javan rhino",
+   "منتزه أوجونغ كولون في جاوة",
+   "Ujung Kulon, Java",
+   "Rhinoceros sondaicus",
+   "CR",
+   "asia",
+   "تجمع وحيد صغير في مكان واحد، يهدده الصيد الجائر والكوارث.",
+   "A single small population in one park, exposed to poaching and disasters."
+  ],
+  "sumatranrhino": [
+   "🦏",
+   "وحيد القرن السومطري",
+   "Sumatran rhino",
+   "غابات سومطرة وبورنيو",
+   "Sumatra and Borneo forests",
+   "Dicerorhinus sumatrensis",
+   "CR",
+   "asia",
+   "أقل من خمسين فرداً متفرقين في الغابات، يصعب أن يلتقوا ليتكاثروا.",
+   "Fewer than fifty, scattered so thinly they rarely meet to breed."
+  ],
+  "amurleopard": [
+   "🐆",
+   "نمر آمور",
+   "Amur leopard",
+   "غابات الشرق الأقصى الروسي وشمال الصين",
+   "Russian Far East and northeast China",
+   "Panthera pardus orientalis",
+   "CR",
+   "asia",
+   "تجمع صغير جداً يهدده الصيد وحرائق الغابات وضيق المساحة.",
+   "A tiny population threatened by poaching, forest fires and shrinking range."
+  ],
+  "saola": [
+   "🦌",
+   "الساولا",
+   "Saola",
+   "جبال أنام بين فيتنام ولاوس",
+   "Annamite Mountains, Vietnam and Laos",
+   "Pseudoryx nghetinhensis",
+   "CR",
+   "asia",
+   "تقتله الأفخاخ السلكية المنصوبة لحيوانات أخرى، ولم يُرَ في البرية منذ سنوات.",
+   "Killed by wire snares set for other animals; not seen in the wild for years."
+  ],
+  "pangolin": [
+   "🦔",
+   "البنغول الصيني",
+   "Chinese pangolin",
+   "غابات جنوب الصين وجنوب شرق آسيا",
+   "Southern China and Southeast Asia",
+   "Manis pentadactyla",
+   "CR",
+   "asia",
+   "أكثر الثدييات تهريباً في العالم، من أجل حراشفه ولحمه.",
+   "Among the most trafficked mammals on Earth, for its scales and meat."
+  ],
+  "gharial": [
+   "🐊",
+   "الغاريال",
+   "Gharial",
+   "أنهار شمال الهند ونيبال",
+   "Rivers of northern India and Nepal",
+   "Gavialis gangeticus",
+   "CR",
+   "asia",
+   "السدود واستخراج الرمال من الأنهار وشباك الصيد.",
+   "Dams, river sand mining and fishing nets."
+  ],
+  "yangtze": [
+   "🐬",
+   "خنزير البحر اليانغتسي عديم الزعنفة",
+   "Yangtze finless porpoise",
+   "نهر اليانغتسي في الصين",
+   "Yangtze River, China",
+   "Neophocaena asiaeorientalis asiaeorientalis",
+   "CR",
+   "asia",
+   "حركة السفن والتلوث والصيد في نهر مزدحم.",
+   "Ship traffic, pollution and fishing on a crowded river."
+  ],
+  "redpanda": [
+   "🐼",
+   "الباندا الحمراء",
+   "Red panda",
+   "غابات الهيمالايا الشرقية",
+   "Eastern Himalayan forests",
+   "Ailurus fulgens",
+   "EN",
+   "asia",
+   "قطع الغابات والصيد وتجارة الحيوانات الأليفة.",
+   "Deforestation, poaching and the pet trade."
+  ],
+  "phileagle": [
+   "🦅",
+   "العقاب الفلبيني",
+   "Philippine eagle",
+   "غابات الفلبين المطيرة",
+   "Philippine rainforests",
+   "Pithecophaga jefferyi",
+   "CR",
+   "asia",
+   "إزالة الغابات المطيرة وإطلاق النار عليه.",
+   "Rainforest loss and shooting."
+  ],
+  "arabtahr": [
+   "🐐",
+   "الطهر العربي",
+   "Arabian tahr",
+   "جبال الحجر في عُمان والإمارات",
+   "Hajar Mountains, Oman and the UAE",
+   "Arabitragus jayakari",
+   "EN",
+   "arabia",
+   "الرعي الجائر للماعز الأليف ينافسه على الكلأ والماء، إضافة إلى الجفاف.",
+   "Overgrazing by domestic goats competing for food and water, plus drought."
+  ],
+  "nubianibex": [
+   "🐐",
+   "الوعل النوبي",
+   "Nubian ibex",
+   "جبال الجزيرة العربية وسيناء وشمال شرق أفريقيا",
+   "Mountains of Arabia, Sinai and NE Africa",
+   "Capra nubiana",
+   "VU",
+   "arabia",
+   "الصيد الجائر وتراجع المراعي.",
+   "Hunting and shrinking pastures."
+  ],
+  "hawksbill": [
+   "🐢",
+   "السلحفاة صقرية المنقار",
+   "Hawksbill turtle",
+   "الشعاب المرجانية الاستوائية ومنها البحر الأحمر والخليج",
+   "Tropical reefs, including the Red Sea and the Gulf",
+   "Eretmochelys imbricata",
+   "CR",
+   "oceans",
+   "تجارة صدفتها، وموت الشعاب المرجانية، وتخريب شواطئ التعشيش.",
+   "The shell trade, dying reefs and lost nesting beaches."
+  ],
+  "egtortoise": [
+   "🐢",
+   "السلحفاة المصرية",
+   "Egyptian tortoise",
+   "سواحل ليبيا ومصر الصحراوية",
+   "Desert coasts of Libya and Egypt",
+   "Testudo kleinmanni",
+   "CR",
+   "africa",
+   "تجارة الحيوانات الأليفة وتدهور موطنها الساحلي.",
+   "The pet trade and degraded coastal habitat."
+  ],
+  "addax": [
+   "🦌",
+   "المها أداكس",
+   "Addax",
+   "الصحراء الكبرى في النيجر وتشاد",
+   "Sahara, Niger and Chad",
+   "Addax nasomaculatus",
+   "CR",
+   "africa",
+   "الصيد والنزاعات المسلحة والتنقيب عن النفط في آخر معاقله.",
+   "Hunting, armed conflict and oil exploration in its last refuges."
+  ],
+  "hirola": [
+   "🦌",
+   "الهيرولا",
+   "Hirola",
+   "الحدود بين كينيا والصومال",
+   "Kenya–Somalia border",
+   "Beatragus hunteri",
+   "CR",
+   "africa",
+   "الجفاف ومنافسة الماشية على المراعي.",
+   "Drought and competition with livestock for grazing."
+  ],
+  "wilddog": [
+   "🐕",
+   "الكلب البري الأفريقي",
+   "African wild dog",
+   "سافانا شرق أفريقيا وجنوبها",
+   "East and southern African savanna",
+   "Lycaon pictus",
+   "EN",
+   "africa",
+   "تقطّع موطنه والصراع مع الرعاة والأمراض.",
+   "Fragmented habitat, conflict with herders and disease."
+  ],
+  "grevy": [
+   "🦓",
+   "حمار الوحش غريفي",
+   "Grévy's zebra",
+   "شمال كينيا وإثيوبيا",
+   "Northern Kenya and Ethiopia",
+   "Equus grevyi",
+   "EN",
+   "africa",
+   "الجفاف ومنافسة الماشية على الماء والكلأ.",
+   "Drought and competition with livestock for water and grazing."
+  ],
+  "ethwolf": [
+   "🐺",
+   "الذئب الإثيوبي",
+   "Ethiopian wolf",
+   "مرتفعات إثيوبيا",
+   "Ethiopian Highlands",
+   "Canis simensis",
+   "EN",
+   "africa",
+   "داء الكلب ينتقل إليه من الكلاب، وتقلص مراعيه الجبلية.",
+   "Rabies caught from domestic dogs and shrinking mountain pastures."
+  ],
+  "bonobo": [
+   "🐒",
+   "البونوبو",
+   "Bonobo",
+   "غابات الكونغو الديمقراطية",
+   "Forests of DR Congo",
+   "Pan paniscus",
+   "EN",
+   "africa",
+   "الصيد من أجل اللحم والحروب وقطع الغابات.",
+   "Bushmeat hunting, war and deforestation."
+  ],
+  "angelshark": [
+   "🦈",
+   "قرش الملاك",
+   "Angelshark",
+   "سواحل جزر الكناري والبحر المتوسط",
+   "Canary Islands and the Mediterranean",
+   "Squatina squatina",
+   "CR",
+   "europe",
+   "يعلق في شباك الجر القاعية.",
+   "Caught as bycatch in bottom trawls."
+  ],
+  "eel": [
+   "🐍",
+   "ثعبان الماء الأوروبي",
+   "European eel",
+   "أنهار أوروبا وبحر سارغاسو",
+   "European rivers and the Sargasso Sea",
+   "Anguilla anguilla",
+   "CR",
+   "europe",
+   "السدود تقطع طريق هجرته، والصيد والتهريب.",
+   "Dams block its migration; overfishing and trafficking."
+  ],
+  "rightwhale": [
+   "🐋",
+   "حوت شمال الأطلسي الصائب",
+   "North Atlantic right whale",
+   "الساحل الشرقي لأمريكا الشمالية",
+   "Eastern seaboard of North America",
+   "Eubalaena glacialis",
+   "CR",
+   "oceans",
+   "اصطدام السفن والاشتباك بحبال معدات الصيد.",
+   "Ship strikes and entanglement in fishing gear."
+  ],
+  "axolotl": [
+   "🦎",
+   "الأكسولوتل",
+   "Axolotl",
+   "قنوات سوتشيميلكو في مدينة مكسيكو",
+   "Xochimilco canals, Mexico City",
+   "Ambystoma mexicanum",
+   "CR",
+   "americas",
+   "تلوث القنوات وتمدد المدينة والأسماك الدخيلة.",
+   "Polluted canals, urban sprawl and invasive fish."
+  ],
+  "kakapo": [
+   "🦜",
+   "الكاكابو",
+   "Kākāpō",
+   "جزر محمية في نيوزيلندا",
+   "Predator-free islands, New Zealand",
+   "Strigops habroptila",
+   "CR",
+   "oceania",
+   "ببغاء لا يطير، أبادته القطط والجرذان الدخيلة، ويعيش اليوم على جزر خالية منها.",
+   "A flightless parrot wiped out by introduced cats and rats; it now survives only on predator-free islands."
+  ],
+  "wombat": [
+   "🐨",
+   "الومبت الشمالي ذو الأنف المشعر",
+   "Northern hairy-nosed wombat",
+   "كوينزلاند في أستراليا",
+   "Queensland, Australia",
+   "Lasiorhinus krefftii",
+   "CR",
+   "oceania",
+   "الجفاف والحرائق والمنافسة على العشب في موطن صغير.",
+   "Drought, fire and competition for grass in a tiny range."
+  ]
+ }
+}
