@@ -140,6 +140,7 @@ html[lang=en] body{font-family:Georgia,"Segoe UI",system-ui,serif}.en{direction:
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:18px 0 40px;margin-top:30px}
 .list{list-style:none;padding:0}.list li{border-bottom:1px solid var(--line);padding:14px 0}.list a{text-decoration:none;color:var(--ink);font-weight:700;font-size:19px}.list small{display:block;color:var(--mute)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 4px}.tags a{font-size:14px;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;color:var(--ink)}.tags a:hover{border-color:var(--acc);color:var(--acc)}.tags b{width:100%;font-size:14px;color:var(--mute);font-weight:600}
+@media (max-width:420px){header.top .wrap{flex-wrap:wrap;row-gap:4px}.top nav a{margin-inline-start:10px;font-size:14px}}.aka{color:var(--mute);font-size:15px;margin:6px 0 14px}.faq h3{font-size:18px;color:var(--acc);margin:18px 0 4px}.faq p{margin:0}
 .sc{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}.sc a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--ink)}.sc svg{width:19px;height:19px;fill:currentColor}"""
 
 def head(title, desc, url, img, extra="", lang="ar", alt=None):
@@ -426,6 +427,25 @@ for d in load("data/reserves-db.json"):
             r["en"] = {**(r.get("en") or {}), **(d.get("en") or {})}
             if isinstance(d.get("src"), list): r["src"] = d["src"]
             if d.get("img"): r["img"], r["credit"] = d["img"], d.get("credit") or ""
+# search titles, descriptions, other spellings and FAQ answers for each reserve (data/reserves-seo.json); a reserve without one keeps the old wording
+RS_SEO = {x["id"]: x for x in load("data/reserves-seo.json") if isinstance(x, dict) and x.get("id")}
+def rs_seo(r, lang): return (RS_SEO.get(r["id"]) or {}).get(lang) or {}
+def rs_faq(r, x, lang):
+    """visible FAQ block and FAQPage data, built only from the reserve's own fields"""
+    ar, s = lang == "ar", rs_seo(r, lang)
+    n = s.get("qn") or x.get("name") or ""
+    qa = []
+    if s.get("where"): qa.append((f"أين تقع {n}؟" if ar else f"Where {'are' if s.get('pl') else 'is'} {n}?", s["where"]))
+    if s.get("area"): qa.append((f"كم مساحة {n}؟" if ar else f"How big {'are' if s.get('pl') else 'is'} {n}?", s["area"]))
+    sp = [str(v[0]) for v in (x.get("sp") or []) if v]
+    if sp: qa.append((f"ما أبرز الكائنات في {n}؟" if ar else f"What wildlife lives in {n}?", ("، ".join(sp) if ar else ", ".join(sp)) + "."))
+    if x.get("th"): qa.append((f"ما الذي يهدد {n}؟" if ar else f"What threatens {n}?", str(x["th"])))
+    if x.get("st"): qa.append((f"ما وضع {n}؟" if ar else f"What is the status of {n}?", str(x["st"]) + ("" if str(x["st"]).endswith(".") else ".")))
+    if len(qa) < 2: return "", ""
+    html = f'<h2>{"أسئلة شائعة" if ar else "Frequently asked questions"}</h2><div class="faq">' + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in qa) + "</div>"
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang,
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
+    return html, '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
 def rs_slug(r): return RS_SLUG.get(r["id"], r["id"])
 def rs_norm(t): return re.sub(r"[ً-ْـ]", "", str(t or "")).lower()
 def rs_pieces(r):
@@ -440,6 +460,8 @@ def rs_pieces(r):
 def rs_block(x, ar, r, ps):
     t = (lambda a, b: a if ar else b)
     o = [f'<div class="angle">{rich(x.get("about"))}</div>']
+    aka = rs_seo(r, "ar" if ar else "en").get("aka")
+    if aka: o.append(f'<p class="aka">{e(aka)}</p>')
     figs = [f for f in (x.get("figs") or []) if isinstance(f, list) and len(f) >= 2]
     if figs:
         o.append('<div class="figs">' + "".join(f'<div class="fig"><b>{e(v)}</b><small>{e(l)}</small></div>' for v, l, *_ in figs) + "</div>")
@@ -465,8 +487,9 @@ for r in reserves:
     slug = rs_slug(r)
     url = f"{BASE}r/{slug}"
     img = str(r.get("img") or "")
-    title = f'{ar.get("name")}{" | " + en["name"] if en.get("name") else ""} — محمية في {ar.get("cty")} | شهود'
-    desc = short(plain(ar.get("about")))
+    title = rs_seo(r, "ar").get("t") or f'{ar.get("name")}{" | " + en["name"] if en.get("name") else ""} — محمية في {ar.get("cty")} | شهود'
+    desc = rs_seo(r, "ar").get("d") or short(plain(ar.get("about")))
+    faq_ar, faq_ld = rs_faq(r, ar, "ar")
     share = og_image("r-" + slug, img) if img.startswith("http") else ""
     ps = rs_pieces(r)
     ld = {"@context": "https://schema.org", "@type": "Place", "name": ar.get("name"), "alternateName": en.get("name"),
@@ -477,7 +500,7 @@ for r in reserves:
     goto = ('<script>if(!/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|twitter|discord|linkedin|skype|preview|lighthouse|headless/i.test(navigator.userAgent)){'
             'document.documentElement.style.background="#0b1712";document.write("<style>body{visibility:hidden}</style>");'
             f'location.replace("/?r={r["id"]}")}}</script>\n')
-    extra = goto + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    extra = goto + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n" + faq_ld
     url_en = f"{BASE}en/r/{slug}"
     alt = {"ar": url, "en": url_en, "x-default": url} if en.get("name") else None
     body = [head(title, desc, url, share or img, extra, "ar", alt), '<main class="wrap"><article>']
@@ -485,6 +508,7 @@ for r in reserves:
     if img:
         body.append(f'<figure><img src="{e(img)}" alt="{e(ar.get("name"))}" loading="eager">{f"<figcaption>{e(r.get("credit"))}</figcaption>" if r.get("credit") else ""}</figure>')
     body.append(rs_block(ar, True, r, ps))
+    if faq_ar: body.append(faq_ar)
     if en.get("name"):
         body.append(f'<section class="en" lang="en" dir="ltr"><h1>{e(en["name"])}</h1><div class="meta">{e(en.get("cty"))} · {e(en.get("st"))}</div>{rs_block(en, False, r, ps)}</section>')
     srcs = [x for x in (r.get("src") or []) if isinstance(x, list) and len(x) >= 2 and str(x[1]).startswith("http")]
@@ -496,16 +520,18 @@ for r in reserves:
         fh.write("\n".join(body))
     rs_files.add(slug)
     if en.get("name"):
-        t_en = f'{en["name"]}, a nature reserve in {en.get("cty")} | Shuhud'
-        d_en = short(plain(en.get("about"))) or desc
+        t_en = rs_seo(r, "en").get("t") or f'{en["name"]}, a nature reserve in {en.get("cty")} | Shuhud'
+        d_en = rs_seo(r, "en").get("d") or short(plain(en.get("about"))) or desc
+        faq_en, faq_ld_en = rs_faq(r, en, "en")
         ld_en = {**ld, "name": en["name"], "alternateName": ar.get("name"), "description": d_en, "url": url_en}
         go_en = goto.replace(f'/?r={r["id"]}', f'/?r={r["id"]}&lang=en')
-        x_en = go_en + '<script type="application/ld+json">' + json.dumps(ld_en, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+        x_en = go_en + '<script type="application/ld+json">' + json.dumps(ld_en, ensure_ascii=False).replace("</", "<\\/") + "</script>\n" + faq_ld_en
         b = [head(t_en, d_en, url_en, share or img, x_en, "en", alt), '<main class="wrap"><article lang="en" dir="ltr" style="text-align:left">']
         b.append(f'<div class="kick"><svg width="18" height="18" style="vertical-align:-3px" aria-hidden="true" viewBox="0 0 24 24"><path d="M2.6 10.2L10.6 16.6h2.8l8-6.4z" fill="#a4855a"/><path d="M12 16.4L3.6 10.4M12 16.4L6.4 10.4M12 16.4L9.2 10.4M12 16.4V10.4M12 16.4l2.8-6M12 16.4l5.6-6M12 16.4l8.4-6" stroke="#6e5333" stroke-width=".9" stroke-linecap="round"/><path d="M.7 10.6C1.4 2.6 22.6 2.6 23.3 10.6C21.6 11.4 2.4 11.4.7 10.6Z" fill="#7cbf4e"/><path d="M2.6 8.2C6 5.6 18 5.6 21.4 8.2" stroke="#a8dc6f" stroke-width=".7" fill="none" stroke-linecap="round" opacity=".8"/><path d="M10.7 16.2h2.6l.4 6.4h-3.4z" fill="#7a5a36"/><path d="M8.8 22.8h6.4" stroke="#7a5a36" stroke-width="1.2" stroke-linecap="round"/></svg> {r.get("cc","")} {e(en.get("cty"))} · Reserves</div><h1>{e(en["name"])}</h1><div class="meta">{e(en.get("st"))}</div>')
         if img:
             b.append(f'<figure><img src="{e(img)}" alt="{e(en["name"])}" loading="eager">{f"<figcaption>{e(r.get("credit"))}</figcaption>" if r.get("credit") else ""}</figure>')
         b.append(rs_block(en, False, r, ps).replace(f'{BASE}p/', f'{BASE}en/p/'))
+        if faq_en: b.append(faq_en)
         if srcs:
             b.append('<h2>Sources</h2><ul>' + "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a></li>' for n, u, *_ in srcs) + "</ul>")
         b.append(f'<p class="meta"><a href="{url}" lang="ar">اقرأ بالعربية ←</a></p>')

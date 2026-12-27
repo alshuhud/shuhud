@@ -9,6 +9,7 @@ on:
       - data/species.json
       - data/reserves.json
       - data/reserves-db.json
+      - data/reserves-seo.json
       - data/extinct.json
       - data/extinct-db.json
       - data/partners.json
