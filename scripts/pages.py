@@ -987,21 +987,21 @@ with open("en/privacy/index.html", "w", encoding="utf8") as fh:
              + '<main class="wrap"><article lang="en" dir="ltr" style="text-align:left">' + PRIV_EN + '</article></main>' + FOOT_EN)
 
 # editorial standards and corrections policy (27 Dec 2026): what the site already does, said plainly
-STD_AR = """<h1>معاييرنا التحريرية</h1><p class="meta">آخر تحديث: 27 ديسمبر 2026</p>
+STD_AR = """<h1>معاييرنا التحريرية</h1><p class="meta">آخر تحديث: 28 ديسمبر 2026</p>
 <p>«شهود» منصة صحفية مستقلة تقرأ أزمات البشر من زاويتها البيئية. كل شهادة تُروى بصوت كائن يعيش الأزمة، وهذا الصوت أسلوب سردي: الوقائع والأرقام فيها كلها منسوبة إلى مصادر موثّقة، ولا يُنسب إلى الكائن شيء يخالف المعرفة العلمية عنه.</p>
-<h2>المصادر</h2><p>نبدأ من المصدر الأصلي: الدراسة أو التقرير أو البيان نفسه، ونذكره أولاً. ونتحقق من الحدث بمصدرين مستقلين على الأقل، ونقرأ المصادر المحلية بلغة المكان حين نستطيع. نفضّل الوكالات الكبرى والجهات الرسمية والهيئات العلمية، ولا نعتمد ويكيبيديا مصدراً، بل نعود إلى ما تستند إليه.</p>
+<h2>عملنا الميداني ومصادرنا</h2><p>لا نكتفي بما تنقله وسائل الإعلام. نتعاون مع صحفيين ومصادر في الميدان، ونحصل منهم على معلومات وصور خاصة بـ«شهود»، ونتابع القصة بأنفسنا ونعود إليها حين يستجد فيها شيء.</p><p>ونبدأ من المصدر الأصلي: الدراسة أو التقرير أو البيان نفسه، ونذكره أولاً. ونتحقق من الحدث بمصدرين مستقلين على الأقل، ونقرأ المصادر المحلية بلغة المكان. ونرجع إلى الجهات الرسمية والهيئات العلمية، ولا نعتمد ويكيبيديا مصدراً، بل نعود إلى ما تستند إليه.</p>
 <h2>الأرقام</h2><p>نستعمل أحدث رقم متاح، ونذكر تاريخ كل رقم يتغيّر (الضحايا، المساحات، الأعداد) ومصدره. وحين تختلف التقديرات نذكر ذلك.</p>
 <h2>الاقتباس</h2><p>لا نضع بين علامتي تنصيص إلا كلاماً قاله صاحبه فعلاً، منقولاً من مصدره، ولا نخترع أقوالاً ولا نعيد صياغتها بين علامتي تنصيص.</p>
-<h2>الصور</h2><p>نستعمل الصور الحرة (الملكية العامة ورخص المشاع الإبداعي التي تسمح بالاستعمال) أو الصور التي أذن أصحابها بنشرها، مع ذكر المصوّر والرخصة، ونكتب «صورة أرشيفية» حين لا تكون الصورة من الحدث نفسه. ولا ننشر صوراً مولّدة أو معدّلة على أنها حقيقية، ولا صور العنف والدماء.</p>
+<h2>الصور</h2><p>ننشر صوراً خاصة بـ«شهود» يلتقطها متعاونون معنا في الميدان أو يرسلها أصحاب القصة أنفسهم. ونستعمل أيضاً الصور الحرة (الملكية العامة ورخص المشاع الإبداعي التي تسمح بالاستعمال) أو الصور التي أذن أصحابها بنشرها، مع ذكر المصوّر والرخصة، ونكتب «صورة أرشيفية» حين لا تكون الصورة من الحدث نفسه. ولا ننشر صوراً مولّدة أو معدّلة على أنها حقيقية، ولا صور العنف والدماء.</p>
 <h2>الاستقلال</h2><p>القرار التحريري لفريق التحرير وحده. لا نتلقى حالياً أي تمويل، وسنعلن أي شراكة أو دعم في صفحة «من نحن». ونستعمل، كأي غرفة أخبار حديثة، أدوات رقمية مساعدة في الرصد والترجمة، منها الذكاء الاصطناعي.</p>
 <h2>الأخطاء</h2><p>نصحح أخطاءنا علناً، بحسب <a href="/corrections/">سياسة التصحيح</a>.</p>
 <h2>تواصل معنا</h2><p><a href="mailto:contact@alshuhud.org">contact@alshuhud.org</a></p>"""
-STD_EN = """<h1>Editorial standards</h1><p class="meta">Last updated: 27 December 2026</p>
+STD_EN = """<h1>Editorial standards</h1><p class="meta">Last updated: 28 December 2026</p>
 <p>Shuhud is an independent journalism platform that reads human crises through their environmental angle. Each testimony is told in the voice of a creature living the crisis. That voice is a narrative device: every fact and figure in it is attributed to documented sources, and nothing is said of the creature that runs against what science knows of it.</p>
-<h2>Sources</h2><p>We start from the original source, the study, report or statement itself, and cite it first. We check each event against at least two independent sources, and read local sources in the local language where we can. We prefer major news agencies, official bodies and scientific institutions. We do not cite Wikipedia; we go back to what it relies on.</p>
+<h2>Our field work and sources</h2><p>We do not stop at what the media report. We work with journalists and sources on the ground, who give us information and photos exclusive to Shuhud, and we follow each story ourselves, returning to it when something new happens.</p><p>We start from the original source, the study, report or statement itself, and cite it first. We check each event against at least two independent sources, and read local sources in the local language. We rely on official bodies and scientific institutions. We do not cite Wikipedia; we go back to what it relies on.</p>
 <h2>Figures</h2><p>We use the latest figure available, and give the date and source of every figure that changes (casualties, areas, counts). Where estimates differ, we say so.</p>
 <h2>Quotations</h2><p>Only words a person actually said, taken from their source, appear in quotation marks. We never invent or paraphrase a quote.</p>
-<h2>Images</h2><p>We use free images (public domain and Creative Commons licences that allow reuse) or images published with their owner's permission, credited with the photographer and licence, and marked "Archive photo" when they do not show the event itself. We never present generated or altered images as real, and we do not publish images of violence or blood.</p>
+<h2>Images</h2><p>We publish photos exclusive to Shuhud, taken by our contributors in the field or sent by the people in the story. We also use free images (public domain and Creative Commons licences that allow reuse) or images published with their owner's permission, credited with the photographer and licence, and marked "Archive photo" when they do not show the event itself. We never present generated or altered images as real, and we do not publish images of violence or blood.</p>
 <h2>Independence</h2><p>Editorial decisions belong to the editorial team alone. We receive no funding at present, and will name any partner or supporter on our About page. Like any modern newsroom, we use digital tools for monitoring and translation, AI among them.</p>
 <h2>Mistakes</h2><p>We correct our mistakes openly, under our <a href="/en/corrections/">corrections policy</a>.</p>
 <h2>Contact</h2><p><a href="mailto:contact@alshuhud.org">contact@alshuhud.org</a></p>"""
@@ -1018,8 +1018,8 @@ COR_EN = """<h1>Corrections policy</h1><p class="meta">Last updated: 27 December
 <h2>Newer information</h2><p>When an official statement or a newer figure changes what we published, we update the piece, attribute each account to its source, and say plainly what the source did not state.</p>
 <h2>What we do not do</h2><p>We do not delete a piece to hide a mistake, and we do not change the meaning of what we published without saying so.</p>"""
 for slug_, t_ar, d_ar, t_en_, d_en_, b_ar, b_en in (
-        ("standards", "معاييرنا التحريرية | شهود", "كيف نعمل في «شهود»: المصادر الأصلية، والتحقق من مصدرين، وتاريخ كل رقم، والاقتباس الحقيقي، والصور الحرة، والاستقلال.",
-         "Editorial standards | Shuhud", "How Shuhud works: original sources, two-source checks, dated figures, real quotations, free images and independence.", STD_AR, STD_EN),
+        ("standards", "معاييرنا التحريرية | شهود", "كيف نعمل في «شهود»: المصادر الأصلية، والتحقق من مصدرين، وتاريخ كل رقم، والعمل الميداني والصور الخاصة، والاقتباس الحقيقي، والاستقلال.",
+         "Editorial standards | Shuhud", "How Shuhud works: original sources, two-source checks, dated figures, field work and exclusive photos, real quotations and independence.", STD_AR, STD_EN),
         ("corrections", "سياسة التصحيح | شهود", "كيف تبلغ «شهود» بخطأ، وكيف نصححه في القطعة نفسها ونذكر التصحيح وتاريخه.",
          "Corrections policy | Shuhud", "How to report an error to Shuhud, and how we correct it in the piece itself with a dated note.", COR_AR, COR_EN)):
     os.makedirs(slug_, exist_ok=True); os.makedirs("en/" + slug_, exist_ok=True)
