@@ -892,8 +892,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
 <button type="button" class="narr-stop" id="narr-stop" hidden>■ <span data-i18n="nStopAll">إيقاف القراءة</span></button>
 
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1798414532"</script>
-<script src="local.js?v=1798414532"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1798416754"</script>
+<script src="local.js?v=1798416754"></script>
 <script>
 window.__m="start";const __nil=new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>"":k==="then"?undefined:k==="length"?0:(k==="hidden"||k==="disabled")?true:["value","textContent","innerHTML","innerText","src","href","className"].includes(k)?"":["files","options","children"].includes(k)?[]:__nil,set:()=>true,apply:()=>__nil});
 const __CUT=new Set(["az-key", "az-note", "az-region", "az-save", "b-clip", "b-copy", "b-open", "b-paste", "b-use", "d-adv", "d-angle", "d-az-box", "d-bridge", "d-bridge-box", "d-file", "d-go", "d-key-box", "d-len", "d-manual", "d-manual-box", "d-narr", "d-note", "d-out", "d-src", "d-text", "d-tone", "d-url", "drop", "files", "gh-box", "gh-link", "gh-save", "gh-tok", "gh-unlink", "k-key", "k-save", "m-angle", "m-caption", "m-cat", "m-crisis", "m-dispatch", "m-emoji", "m-fact", "m-figures", "m-files", "m-hab", "m-headline", "m-impacts", "m-name", "m-place", "m-preview", "m-question", "m-save", "m-title", "m-type", "media-add", "media-add-btn", "p-add-btn", "p-form", "p-logo", "p-name", "p-name-en", "p-save", "p-type", "p-url", "photo-in", "picks", "run-live", "run-pick", "run-track", "s-add-btn", "s-form", "s-plat", "s-save", "s-url", "scene-in", "st-actions", "st-amb", "st-amb-w", "st-audio-w", "st-body", "st-cap", "st-close", "st-dur", "st-dur-w", "st-mlist", "st-motion", "st-motion-w", "st-mpop", "st-mprev", "st-music", "st-note", "st-photo", "st-res", "st-res-w", "st-size", "st-size-w", "st-style", "st-style-w", "st-theme", "st-theme-w", "st-title", "st-tone", "st-tone-w", "studio", "tr-all", "tr-order", "tr-status", "track", "v-desk", "v-guide", "v-track"]);
@@ -1148,7 +1148,7 @@ function fmtDate(iso){try{return new Date(iso).toLocaleDateString(isEn()?"en-GB"
 const VIEWS=["live","atlas","track","desk","corr","ids","red","media","about","guide"];
 /* switching tabs keeps the reader in place: the tab bar stays where it is and the new section starts right under it (no jump back to the top, no jump down) */
 function keepNav(){const m=document.getElementById("nav-mark");if(!m)return;const top=m.getBoundingClientRect().top+scrollY;if(scrollY>top)window.scrollTo({top,behavior:"instant"})}
-function show(v){try{if(NARR.playing)stopNarration()}catch(e){}keepNav();setTimeout(()=>{try{placeRadar()}catch(e){}},0);if(!VIEWS.includes(v)||(READER&&(v==="desk"||v==="track"||v==="guide")))v="live";VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});if(v==="atlas")setTimeout(()=>{try{atOpen()}catch(e){}},0);if(v==="media"&&MEDIA_DIRTY)setTimeout(()=>{try{renderMedia()}catch(e){}},0);document.querySelectorAll("nav.main [role=tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===v))}
+function show(v){try{if(NARR.playing)stopNarration()}catch(e){}keepNav();setTimeout(()=>{try{placeRadar()}catch(e){}},0);if(!VIEWS.includes(v)||(READER&&(v==="desk"||v==="track"||v==="guide")))v="live";VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});if(v==="ids"&&spWikiLater){spWikiLater=false;setTimeout(()=>{try{renderSpecies()}catch(e){}},0)}if(v==="atlas")setTimeout(()=>{try{atOpen()}catch(e){}},0);if(v==="media"&&MEDIA_DIRTY)setTimeout(()=>{try{renderMedia()}catch(e){}},0);document.querySelectorAll("nav.main [role=tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===v))}
 function clearHash(){if(window.NR_URLS_ON&&new URLSearchParams(location.search).get("p")){try{history.pushState(null,"",nrHref(null).replace(/#.*$/,""))}catch(e){}return}if(!location.hash&&!/^\/p\//.test(location.pathname))return;try{history.pushState(null,"",/^\/p\//.test(location.pathname)?"/":location.pathname+location.search)}catch(e){location.hash=""}}
 const HEAL="الطبيعة تتعافى";let REGION=false;
 /* the «Middle East» tab goes by the piece's place only (a headline word such as «أهوار» in Canada must not pull a piece in) */
@@ -4757,12 +4757,16 @@ window.__m=22;function spInfo(k){
   const withImg=spItems(k).find(ownShot),feedImg=withImg?pieceImg(withImg.imageUrl):"";
   b.img=pubImg(d.imageUrl)||feedImg||d.extImg||"";b.credit=feedImg&&b.img===feedImg?(withImg.imageCredit||""):(d.credit||"");
   b.filled=!!d.info;
-  if(!b.img){const w=spWiki[k];if(w&&w.img){b.img=w.img;b.credit="Wikipedia"}else spWikiFetch(k,b)}
+  if(!b.img){const w=spWiki[k];const wn=(EXTRA[k]&&EXTRA[k][2])||(ROSTER_EN[k]&&ROSTER_EN[k][0])||(spItems(k)[0]?.en?.animalName)||"";/* the saved list of Wikipedia photos first (wiki-img.json), so visitors do not ask Wikipedia again (28 Dec 2026) */
+    if(w&&w.img){b.img=w.img;b.credit="Wikipedia"}else if(wn&&WIKIIMG[wn]){b.img=WIKIIMG[wn];b.credit="Wikipedia"}else spWikiFetch(k,b)}
   return b;
 }
-const spWiki={};let spWikiOff=false,spLoaded=false;
+const spWiki={};let spWikiOff=false,spLoaded=false,spWikiLater=false;
 function spWikiFetch(k,b){
-  if(spWikiOff||!spLoaded||k in spWiki)return;spWiki[k]=null;
+  if(spWikiOff||!spLoaded||!WIKI_READY||k in spWiki)return;
+  /* only while the creatures tab is open: the cards are drawn hidden on every visit */
+  {const v=document.getElementById("v-ids");if(!v||v.hidden){spWikiLater=true;return}}
+  spWiki[k]=null;
   const q=(ROSTER_EN[k]&&b.sci&&!/^[A-Z][a-z]+(idae|ptera|ra|nia|oda)$/.test(b.sci)?b.sci:null)||b.sci||(EXTRA[k]&&EXTRA[k][2])||(spItems(k)[0]?.en?.animalName)||"";
   if(!q)return;
   fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(q.replace(/ /g,"_")))
