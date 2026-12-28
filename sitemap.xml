@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://alshuhud.org/</loc><lastmod>2026-12-28</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://alshuhud.org/p/</loc><lastmod>2026-12-28</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alshuhud.org/p/gazelle-hadramawt</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
+  <url><loc>https://alshuhud.org/en/p/gazelle-hadramawt</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/p/scallopedhammerhead-galapagos</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/en/p/scallopedhammerhead-galapagos</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/p/violetcarpenterbee-santangelolimosano</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
@@ -456,6 +458,8 @@
   <url><loc>https://alshuhud.org/en/tag/algeria</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/pacific</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/pacific</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/tag/yemen</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/en/tag/yemen</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/peru</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/peru</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/russia</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
@@ -466,10 +470,10 @@
   <url><loc>https://alshuhud.org/en/tag/malaysia</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/birds</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/birds</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://alshuhud.org/tag/sharks-fish</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://alshuhud.org/en/tag/sharks-fish</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/land-mammals</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/land-mammals</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/tag/sharks-fish</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/en/tag/sharks-fish</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/aquatic-mammals</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/aquatic-mammals</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/reptiles</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
