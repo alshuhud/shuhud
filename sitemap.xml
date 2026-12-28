@@ -2,6 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://alshuhud.org/</loc><lastmod>2026-12-28</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://alshuhud.org/p/</loc><lastmod>2026-12-28</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alshuhud.org/p/scallopedhammerhead-galapagos</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
+  <url><loc>https://alshuhud.org/en/p/scallopedhammerhead-galapagos</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
+  <url><loc>https://alshuhud.org/p/violetcarpenterbee-santangelolimosano</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
+  <url><loc>https://alshuhud.org/en/p/violetcarpenterbee-santangelolimosano</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/p/atlanticpuffin-farne</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/en/p/atlanticpuffin-farne</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/p/eurasianbeaver-boothby</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
@@ -384,10 +388,10 @@
   <url><loc>https://alshuhud.org/en/r/yellowstone</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/en/r/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/tag/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://alshuhud.org/tag/climate</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://alshuhud.org/en/tag/climate</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/extinction</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/extinction</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/tag/climate</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/en/tag/climate</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/nature-recovers</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/nature-recovers</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/pollution</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
@@ -430,6 +434,8 @@
   <url><loc>https://alshuhud.org/en/tag/indonesia</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/amazon</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/amazon</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/tag/ecuador</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/en/tag/ecuador</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/uk</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/uk</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/syria</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
@@ -438,8 +444,6 @@
   <url><loc>https://alshuhud.org/en/tag/canada</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/egypt</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/egypt</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://alshuhud.org/tag/ecuador</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://alshuhud.org/en/tag/ecuador</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/uae</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/uae</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/saudi-arabia</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
