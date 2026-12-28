@@ -1269,8 +1269,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1798448717"</script>
-<script src="local.js?v=1798448717"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1798471225"</script>
+<script src="local.js?v=1798471225"></script>
 <script>
 window.__m="start";const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
@@ -6202,11 +6202,22 @@ window.__m="end";applyStatic();renderCats();renderFeed();renderRoster();updateSt
   c.use("mcp").then(m=>{mcp=m;runNotes()}).catch(()=>{});
   db=await c.use("db");
   if(!db){statusMsg="signIn";dbReady=true;updateStatus();renderFeed();return}
-  db.collection("dispatches").orderBy("createdAt","desc").limit(5000).onSnapshot(snap=>{
-    dbReady=true;items=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>!x._del);try{renderPicks()}catch(_){}
+  /* pieces never vanish: the database caps one request at 1000 documents, so the newest 1000 come live
+     and anything older is fetched in further pages of 1000; a failed request retries smaller, never an empty page */
+  const DQ=window.SHUHUD_STANDALONE?1e6:1000;let dLive=[],dOld=[],dOldFrom=null,dTries=0;
+  const dApply=()=>{const seen=new Set(dLive.map(x=>x.id));items=dLive.concat(dOld.filter(x=>!seen.has(x.id))).filter(x=>!x._del);dbReady=true;try{renderPicks()}catch(_){}
     try{const nw=Math.max(0,...items.filter(x=>x.kind==="live").map(x=>Date.parse(x.createdAt)||0));if(nw)runSeen("daily",nw)}catch(_){}
-    updateStatus();renderCats();renderFeed();renderRoster();renderTrack();renderSpecies();
-  },()=>{dbReady=true;statusMsg="feedFail";updateStatus();renderFeed()});
+    updateStatus();renderCats();renderFeed();renderRoster();renderTrack();renderSpecies()};
+  const dOlder=before=>{if(!before||dOldFrom===before)return;dOldFrom=before;try{
+    db.collection("dispatches").where("createdAt","<",before).orderBy("createdAt","desc").limit(DQ).get().then(sn=>{
+      const xs=sn.docs.map(d=>({id:d.id,...d.data()}));dOld=dOld.concat(xs);dApply();
+      if(xs.length===DQ)dOlder(xs[xs.length-1].createdAt)}).catch(()=>{})}catch(_){}};
+  const dWatch=lim=>db.collection("dispatches").orderBy("createdAt","desc").limit(lim).onSnapshot(snap=>{
+    dTries=0;dLive=snap.docs.map(d=>({id:d.id,...d.data()}));statusMsg=statusMsg==="feedFail"?"":statusMsg;dApply();
+    if(snap.docs.length===lim){const last=dLive[dLive.length-1];if(last&&last.createdAt)dOlder(last.createdAt)}
+  },()=>{dTries++;if(dTries<=3){setTimeout(()=>dWatch(dTries===1?DQ:200),2000*dTries);return}
+    dbReady=true;statusMsg="feedFail";updateStatus();renderFeed()});
+  dWatch(DQ);
   db.collection("partners").onSnapshot(snap=>{partners=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>!x._del);renderPartners()},()=>{});
   db.collection("media").orderBy("createdAt","desc").limit(300).onSnapshot(snap=>{mediaDb=snap.docs.map(d=>({id:d.id,...d.data()}));mergeMedia()},()=>{});
   /* media made on the website (newsroom.html with the GitHub key) sit in data/media-gh.json: show them here too, read-only */
