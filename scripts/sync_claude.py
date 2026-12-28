@@ -55,9 +55,9 @@ def main(args):
     # /_blob/ images the site still lacks
     need = {}
     for p in json.load(open(OUT["dispatches"], encoding="utf-8")):
-        u = p.get("imageUrl") or ""
-        if u.startswith("/_blob/"):
-            need[u[7:].split("?")[0]] = ".jpg"
+        for u in (p.get("imageUrl") or "", p.get("narrImg") or ""):
+            if u.startswith("/_blob/"):
+                need[u[7:].split("?")[0]] = ".jpg"
     if os.path.exists(OUT["media"]):
         for m in json.load(open(OUT["media"], encoding="utf-8")):
             for f in m.get("files") or []:
