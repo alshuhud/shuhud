@@ -3533,7 +3533,7 @@ async function renderStudio(){
   try{renderCap()}catch(_){}
   body.innerHTML=`<div class="thinking"><span class="walker">🐾</span>${T("drawing")}</div>`;act.innerHTML="";note.textContent=downloads?"":T("noSave");
   await fontsReady();
-  if(!stPhoto&&stItem.imageUrl&&!stItem._noPhoto)stPhoto=await loadImg(stItem.imageUrl).catch(()=>null);
+  if(!stPhoto&&stItem.imageUrl&&!stItem._noPhoto)stPhoto=await loadImg(pieceImg(stItem.imageUrl)).catch(()=>null);
   {stNarr=null;try{const n=narrImg(stItem);stItem.__narrCredit=n.credit||"";if(n.img&&(!stItem.imageUrl||pieceImg(stItem.imageUrl)!==n.img))stNarr=await loadImg(bigImg(n.img)).catch(()=>loadImg(n.img).catch(()=>null))}catch(e){stNarr=null}}
   renderPhotoBar();await loadSceneImgs();try{ssCapPaint()}catch(_){}
   const i=L(stItem),tag=isEn()&&stItem.en?"-en":"";
