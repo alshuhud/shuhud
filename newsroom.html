@@ -928,7 +928,7 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
     <div class="sp-head"><div class="cats" id="media-chips" role="toolbar" style="flex:1;min-width:0"></div><button class="btn export" type="button" id="media-add-btn" hidden data-i18n="mAddBtn">➕ أضف مادة</button><button class="btn" type="button" id="gh-link" hidden data-i18n="ghLink">🔑 اربط GitHub</button><button class="btn" type="button" id="gh-unlink" hidden data-i18n="ghUnlink">افصل GitHub</button></div>
     <div class="panel" id="gh-box" hidden style="margin-bottom:14px">
       <label class="l" for="gh-tok" data-i18n="ghLbl">مفتاح GitHub</label>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" class="secret" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" id="gh-tok" autocapitalize="off" placeholder="github_pat_…" style="flex:1;min-width:200px"><button class="btn" type="button" id="gh-save" data-i18n="ghSave">احفظ</button></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" class="secret" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" id="gh-tok" dir="ltr" autocapitalize="off" placeholder="github_pat_…" style="flex:1;min-width:200px"><button class="btn" type="button" id="gh-save" data-i18n="ghSave">احفظ</button></div>
       <p class="note" data-i18n="ghHelp"></p>
     </div>
     <div class="panel" id="media-add" hidden style="margin-bottom:14px">
@@ -1269,8 +1269,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1798529958"</script>
-<script src="local.js?v=1798529958"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1798529989"</script>
+<script src="local.js?v=1798529989"></script>
 <script>
 window.__m="start";const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
@@ -6087,8 +6087,8 @@ async function ghSetPiecePhoto(id,url,cr="",src=""){await ghSaveList(l=>{const k
 function renderGh(){const box=$("#gh-box"),btn=$("#gh-link");if(!box)return;const on=ghMode();btn.hidden=!on||!!ghTok();$("#gh-unlink").hidden=!on||!ghTok();if(!on)box.hidden=true}
 $("#gh-link").onclick=()=>{$("#gh-box").hidden=!$("#gh-box").hidden};
 $("#gh-unlink").onclick=()=>{try{localStorage.removeItem(GH.key)}catch(e){}renderMedia();renderPartners()};
-/* phones: pasted keys can carry spaces, line breaks or invisible marks, and the keyboard can capitalise the first letter; clean them, then say exactly why a key is refused */
-$("#gh-save").onclick=async()=>{let t=$("#gh-tok").value.replace(/[\s\u00a0\u200b-\u200f\u2028\u2029\u2060\ufeff]+/g,"").replace(/^(github_pat_|ghp_)/i,m=>m.toLowerCase());if(!t)return;
+/* phones: pasted keys can carry spaces, line breaks or invisible direction marks (the field sits in a right-to-left page); a GitHub key holds only letters, digits and _, so everything else is dropped; and the keyboard can capitalise the first letter; clean them, then say exactly why a key is refused */
+$("#gh-save").onclick=async()=>{let t=$("#gh-tok").value.replace(/[^A-Za-z0-9_]/g,"").replace(/^(github_pat_|ghp_)/i,m=>m.toLowerCase());if(!t)return;
   let why="ghBad",r=null;try{r=await fetch("https://api.github.com/repos/"+GH.repo,{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},cache:"no-store"})}catch(e){why="ghNet"}
   try{if(r){if(r.status===401)why="ghExp";else if(r.status===404||r.status===403)why="ghRepo";else if(r.ok){const j=await r.json();if(j&&j.permissions&&j.permissions.push)why="";else why="ghRead"}}}catch(e){}
   if(!why){try{localStorage.setItem(GH.key,t)}catch(e){}$("#gh-tok").value="";$("#gh-box").hidden=true;toast(T("ghSaved"));renderMedia();renderPartners();return}
