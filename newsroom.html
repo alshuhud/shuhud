@@ -6029,7 +6029,7 @@ function studioMediaBtn(act,type,getFiles,getPoster){
   const b=$("#st-media");b.onclick=async()=>{if(b.disabled)return;b.disabled=true;b.textContent=T("mSaving");
     try{const i=L(stItem);const files=await getFiles();let posterFile=null;if(getPoster){try{posterFile=await getPoster()}catch(_){}}await mediaPublish(files.length>1&&type==="card"?"carousel":type,i.headline||"",i.crisis||i.angle||"",files,{pieceId:stItem.id,lang:isEn()&&stItem.en?"en":"ar",posterFile});
       b.textContent=T("toMediaDone");toast(T("mSaved")+(ghMode()?" · "+T("ghNote"):""))}
-    catch(e){b.disabled=false;b.textContent=T("toMedia");toast(e&&e.code==="too_big"?T("mTooBig"):T("mFail"))}};
+    catch(e){b.disabled=false;b.textContent=T("toMedia");toast(e&&e.code==="too_big"?T("mTooBig"):(typeof ghMode==="function"&&ghMode()?ghErrTxt(e):T("mFail")));try{console.warn("media publish failed",e)}catch(_){}}};
 }
 $("#m-save").onclick=async()=>{
   if(mBusy||!canAddMedia())return;const files=[...$("#m-files").files],title=$("#m-title").value.trim();
