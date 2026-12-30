@@ -22,7 +22,11 @@ jobs:
         with:
           node-version: 20
       - name: Refresh every hour (5 rounds)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # scheduled pieces (30 Dec 2026): every 15 minutes, rebuild the piece pages if a publish time has passed
+          due() { git pull -q --rebase || true; if python3 scripts/due.py; then gh workflow run pages.yml --ref main -R "$GITHUB_REPOSITORY" || true; fi; }
           git config user.name "shuhud-bot"
           git config user.email "shuhud-bot@users.noreply.github.com"
           for round in 1 2 3 4 5; do
@@ -35,7 +39,8 @@ jobs:
               git commit -q -m "Tracker: hourly feed update"
               for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 7; done
             fi
-            [ "$round" = 5 ] || sleep 3540
+            due
+            [ "$round" = 5 ] || for q in 1 2 3 4; do sleep 880; due; done
           done
       - name: Start the next run
         if: always()

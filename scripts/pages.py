@@ -25,6 +25,18 @@ for f in ("data/pieces.json", "data/pieces-gh.json"):
 # archived pieces (_del) are not listed, but their page files are kept as they are (27 Dec 2026)
 ARCHIVED = {k for k, v in pieces.items() if v.get("_del")}
 pieces = {k: v for k, v in pieces.items() if v.get("headline") and not v.get("_del")}
+# scheduled publishing (30 Dec 2026): a piece whose publishAt is still ahead gets no page, no list entry and no
+# sitemap line until that time (feed.yml checks every 15 minutes and reruns this job); once due, its publish time
+# stands in for createdAt, so it is dated and ordered as the moment readers first saw it
+def _ts(v):
+    try:
+        t = datetime.datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+        return t if t.tzinfo else t.replace(tzinfo=datetime.timezone.utc)
+    except Exception:
+        return None
+_NOW0 = datetime.datetime.now(datetime.timezone.utc)
+SCHEDULED = {k for k, v in pieces.items() if v.get("publishAt") and _ts(v["publishAt"]) and _ts(v["publishAt"]) > _NOW0}
+pieces = {k: ({**v, "createdAt": v["publishAt"]} if v.get("publishAt") and _ts(v["publishAt"]) else v) for k, v in pieces.items() if k not in SCHEDULED}
 species = {}
 for s in load("data/species.json"):
     for k in (s.get("id"), s.get("key")):
@@ -1120,7 +1132,7 @@ with open(WIKI_PATH, "w", encoding="utf8") as fh:
 try:
   _all=json.load(open('data/pieces.json',encoding='utf8'))
   _drop={'en','dispatch','figures','sources','impacts','fact','question','cineText'}
-  _lite=[{k:v for k,v in p.items() if k not in _drop} for p in _all if isinstance(p,dict) and not p.get('_del')]
+  _lite=[{k:v for k,v in p.items() if k not in _drop} for p in _all if isinstance(p,dict) and not p.get('_del') and p.get('id') not in SCHEDULED]
   open('data/pieces-lite.json','w',encoding='utf8').write(json.dumps(_lite,ensure_ascii=False,separators=(',',':')))
 except Exception as _e:
   print('pieces-lite.json not written:',_e)
