@@ -35,7 +35,16 @@ def _ts(v):
     except Exception:
         return None
 _NOW0 = datetime.datetime.now(datetime.timezone.utc)
-SCHEDULED = {k for k, v in pieces.items() if v.get("publishAt") and _ts(v["publishAt"]) and _ts(v["publishAt"]) > _NOW0}
+try:  # pieces readers already see stay public whatever publish time they get later
+    _LIVE0 = set(json.load(open("data/published.json", encoding="utf-8")))
+except Exception:
+    _LIVE0 = set()
+try:
+    _LIVE0 |= {x.get("id") for x in json.load(open("data/pieces-lite.json", encoding="utf-8"))}
+except Exception:
+    pass
+SCHEDULED = {k for k, v in pieces.items() if k not in _LIVE0 and v.get("publishAt") and _ts(v["publishAt"]) and _ts(v["publishAt"]) > _NOW0}
+pieces = {k: ({kk: vv for kk, vv in v.items() if kk != "publishAt"} if k in _LIVE0 and v.get("publishAt") and _ts(v["publishAt"]) and _ts(v["publishAt"]) > _NOW0 else v) for k, v in pieces.items()}
 pieces = {k: ({**v, "createdAt": v["publishAt"]} if v.get("publishAt") and _ts(v["publishAt"]) else v) for k, v in pieces.items() if k not in SCHEDULED}
 species = {}
 for s in load("data/species.json"):
@@ -1132,7 +1141,9 @@ with open(WIKI_PATH, "w", encoding="utf8") as fh:
 try:
   _all=json.load(open('data/pieces.json',encoding='utf8'))
   _drop={'en','dispatch','figures','sources','impacts','fact','question','cineText'}
-  _lite=[{k:v for k,v in p.items() if k not in _drop} for p in _all if isinstance(p,dict) and not p.get('_del') and p.get('id') not in SCHEDULED]
+  _lite=[{k:v for k,v in p.items() if k not in _drop and not (k=='publishAt' and p.get('id') in _LIVE0)} for p in _all if isinstance(p,dict) and not p.get('_del') and p.get('id') not in SCHEDULED]
   open('data/pieces-lite.json','w',encoding='utf8').write(json.dumps(_lite,ensure_ascii=False,separators=(',',':')))
+  # every piece readers have ever seen (never shrinks): such a piece is never hidden again by a publish time
+  open('data/published.json','w',encoding='utf8').write(json.dumps(sorted(_LIVE0|{p.get('id') for p in _lite if p.get('id')}),separators=(',',':')))
 except Exception as _e:
   print('pieces-lite.json not written:',_e)

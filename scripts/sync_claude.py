@@ -43,6 +43,22 @@ def main(args):
             docs.sort(key=lambda d: d["id"])
         if name == "dispatches" and len(docs) < 10:
             sys.exit("refusing: only %d pieces read, the export looks incomplete" % len(docs))
+        if name == "dispatches" and os.path.exists("data/pieces-lite.json"):
+            # a piece readers already see is never hidden again by a publish time (30 Dec 2026: two published pieces
+            # were given times by mistake and vanished from the site until then)
+            live = set()
+            for f in ("data/pieces-lite.json", "data/published.json"):
+                try:
+                    live |= {x.get("id") if isinstance(x, dict) else x for x in json.load(open(f, encoding="utf-8"))}
+                except Exception:
+                    pass
+            import datetime
+            now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+            for d in docs:
+                pa = d.get("publishAt")
+                if pa and d["id"] in live and str(pa).replace("Z", "+00:00") > now:
+                    d.pop("publishAt")
+                    print("KEPT PUBLIC %s (already on the site; its publish time was ignored)" % d["id"])
         oi = {d.get("id") for d in old}
         ni = {d["id"] for d in docs}
         txt = json.dumps(docs, ensure_ascii=False, separators=(",", ":"))
