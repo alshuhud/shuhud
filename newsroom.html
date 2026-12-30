@@ -1270,8 +1270,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1798584458"</script>
-<script src="local.js?v=1798584458"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1798630078"</script>
+<script src="local.js?v=1798630078"></script>
 <script>
 window.__m="start";const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
@@ -6051,17 +6051,21 @@ let THUMBS=new Set();fetch((window.SHUHUD_STANDALONE?"/":"https://alshuhud.org/"
 const mView=f=>{const u=mSrc(f),m=/\/media\/([^/?#]+)\.(png|jpe?g|webp)$/i.exec(u);return m&&THUMBS.has(m[1]+"."+m[2])?(window.SHUHUD_STANDALONE?"":"https://alshuhud.org")+"/media/t/"+m[1]+".webp":u};
 /* 24 Nov 2026 (the editor: website-made infographics showed as broken images in the Claude copy): the Claude page may not load images
    from other sites, but it may fetch them; so any <img>/poster pointing at alshuhud.org is fetched and shown as an embedded data URL */
-if(!window.SHUHUD_STANDALONE){const SIC=new Map(),sfx=u=>{if(!SIC.has(u))SIC.set(u,fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=no;fr.readAsDataURL(b)})).catch(()=>{SIC.delete(u);return ""}));return SIC.get(u)};
+if(!window.SHUHUD_STANDALONE){const SIC=new Map();
+  /* 30 Dec 2026 (the editor: some carousel and infographic covers stayed blank): at most 4 fetches at once, each retried 3 times, then the full image */
+  let run=0;const q=[],slot=()=>new Promise(ok=>{const go=()=>{run++;ok()};run<4?go():q.push(go)}),done=()=>{run--;const n=q.shift();if(n)n()};
+  const get1=async u=>{for(let k=0;k<3;k++){await slot();try{const r=await fetch(u);if(r.ok){const b=await r.blob();return await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=no;fr.readAsDataURL(b)})}}catch(e){}finally{done()}await new Promise(r=>setTimeout(r,1200*(k+1)))}return ""};
+  const sfx=u=>{if(!SIC.has(u))SIC.set(u,get1(u).then(d=>{if(!d)SIC.delete(u);return d}));return SIC.get(u)};
   const fix=el=>{for(const [attr,sel] of [["src","img"],["poster","video"]]){const nodes=el.matches&&el.matches(sel)?[el]:el.querySelectorAll?el.querySelectorAll(sel):[];
-    nodes.forEach(n=>{const u=n.getAttribute(attr)||"";if(!u.startsWith("https://alshuhud.org/"))return;n.dataset.site=u;n.removeAttribute(attr);sfx(u).then(d=>{if(d&&n.dataset.site===u)n.setAttribute(attr,d)})})}};
+    nodes.forEach(n=>{const u=n.getAttribute(attr)||"";if(!u.startsWith("https://alshuhud.org/"))return;n.dataset.site=u;n.removeAttribute(attr);sfx(u).then(d=>{const fu=n.dataset.full||"";return d||!fu||fu===u||!fu.startsWith("https://alshuhud.org/")?d:sfx(fu)}).then(d=>{if(d&&n.dataset.site===u)n.setAttribute(attr,d)})})}};
   new MutationObserver(ms=>ms.forEach(m=>{m.addedNodes.forEach(n=>{if(n.nodeType===1)fix(n)});if(m.type==="attributes")fix(m.target)})).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","poster"]})}
 const vidTag=(m,f)=>m.poster?`<video src="${esc(mSrc(f))}" poster="${esc(/^media\/g_/.test(m.poster.url||"")&&Date.now()-Date.parse(m.createdAt||0)<9e5?"https://raw.githubusercontent.com/alshuhud/shuhud/main/"+m.poster.url:mView(m.poster))}" controls playsinline preload="none"></video>`:(()=>{const mm=/\/media\/([^/?#]+)\.(mp4|webm)$/i.exec(mSrc(f));return mm&&THUMBS.has(mm[1]+"."+mm[2])?`<video src="${esc(mSrc(f))}" poster="/media/t/${esc(mm[1])}.webp" controls playsinline preload="none"></video>`:`<video src="${esc(mSrc(f))}#t=2" controls playsinline preload="metadata"></video>`})();
 function mediaHTML(m){
   const files=Array.isArray(m.files)?m.files:[];const isVid=f=>String(f.mime||"").startsWith("video/");
   let body="";
   const mdir=m.lang==="en"?"ltr":m.lang==="ar"?"rtl":(isEn()?"ltr":"rtl");
-  if(files.length>1)body=`<div class="md-car" dir="${mdir}">${files.map((f,k)=>isVid(f)?vidTag(m,f):`<img src="${esc(mView(f))}" alt="${esc((m.title||"")+" "+(k+1))}" loading="${k<2?"eager":"lazy"}" decoding="async" data-lb="${k}">`).join("")}</div><div class="md-n" dir="ltr">1 / ${files.length}</div><button dir="ltr" class="md-arw md-prev" type="button" data-step="-1" aria-label="${T("lbPrev")}">${mdir==="rtl"?"›":"‹"}</button><button dir="ltr" class="md-arw md-next" type="button" data-step="1" aria-label="${T("lbNext")}">${mdir==="rtl"?"‹":"›"}</button>`;
-  else if(files[0])body=isVid(files[0])?vidTag(m,files[0]):`<img src="${esc(mView(files[0]))}" alt="${esc(m.title||"")}" loading="lazy" decoding="async" data-lb="0">`;
+  if(files.length>1)body=`<div class="md-car" dir="${mdir}">${files.map((f,k)=>isVid(f)?vidTag(m,f):`<img src="${esc(mView(f))}" data-full="${esc(mSrc(f))}" alt="${esc((m.title||"")+" "+(k+1))}" loading="${k<2?"eager":"lazy"}" decoding="async" data-lb="${k}">`).join("")}</div><div class="md-n" dir="ltr">1 / ${files.length}</div><button dir="ltr" class="md-arw md-prev" type="button" data-step="-1" aria-label="${T("lbPrev")}">${mdir==="rtl"?"›":"‹"}</button><button dir="ltr" class="md-arw md-next" type="button" data-step="1" aria-label="${T("lbNext")}">${mdir==="rtl"?"‹":"›"}</button>`;
+  else if(files[0])body=isVid(files[0])?vidTag(m,files[0]):`<img src="${esc(mView(files[0]))}" data-full="${esc(mSrc(files[0]))}" alt="${esc(m.title||"")}" loading="lazy" decoding="async" data-lb="0">`;
   const t=isEn()&&m.en&&m.en.title?m.en.title:m.title,c=isEn()&&m.en&&m.en.caption?m.en.caption:m.caption;
   return `<article class="md md-t-${esc(m.type||"")}" data-mid="${esc(m.id)}"><div class="md-media">${body}</div><div class="md-bd">
     <span class="tag">${esc(T("mTypes")[m.type]||"")}</span>${t?`<h3>${esc(t)}</h3>`:""}${c?`<p>${esc(c)}</p>`:""}
@@ -6073,6 +6077,9 @@ function mFit(el){const w=el.naturalWidth||el.videoWidth,h=el.naturalHeight||el.
   /* the space left around a far-off shape takes the item's own edge colour, so it reads as part of it */
   if(fit&&el.tagName==="IMG")try{const c=document.createElement("canvas");c.width=c.height=1;const x=c.getContext("2d");x.drawImage(el,0,0,Math.min(8,w),Math.min(8,h),0,0,1,1);const d=x.getImageData(0,0,1,1).data;el.style.background=`rgb(${d[0]},${d[1]},${d[2]})`;el.parentElement.style.background=el.style.background}catch(e){}}
 document.addEventListener("load",e=>{const t=e.target;if(t.tagName==="IMG"&&t.closest&&t.closest(".md-media,.hm-i"))mFit(t)},true);
+document.addEventListener("error",e=>{const t=e.target;if(t.tagName!=="IMG"||!t.closest||!t.closest(".md-media,.hm-i"))return;const fu=t.dataset.full,src=t.getAttribute("src")||"";
+  if(!src||src.startsWith("data:"))return;const n=+(t.dataset.retry||0);if(n>=2)return;t.dataset.retry=n+1;
+  setTimeout(()=>{t.src=n===0&&fu&&fu!==src?fu:src.replace(/[?&]r=\d+$/,"")+(src.includes("?")?"&":"?")+"r="+Date.now()},n?2500:300)},true);
 document.addEventListener("loadedmetadata",e=>{const t=e.target;if(t.tagName==="VIDEO"&&t.closest&&t.closest(".md-media"))mFit(t)},true);
 document.addEventListener("play",e=>{const t=e.target;if(t.tagName==="VIDEO"&&t.closest&&t.closest(".md-media"))t.classList.add("md-contain")},true);
 let mediaDb=[],mediaSite=[],mediaHidden=new Set();
