@@ -902,8 +902,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
 <button type="button" class="narr-stop" id="narr-stop" hidden>■ <span data-i18n="nStopAll">إيقاف القراءة</span></button>
 
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1798836298"</script>
-<script src="local.js?v=1798836298"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1798836887"</script>
+<script src="local.js?v=1798836887"></script>
 <script>
 window.__m="start";const __nil=new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>"":k==="then"?undefined:k==="length"?0:(k==="hidden"||k==="disabled")?true:["value","textContent","innerHTML","innerText","src","href","className"].includes(k)?"":["files","options","children"].includes(k)?[]:__nil,set:()=>true,apply:()=>__nil});
 const __CUT=new Set(["az-key", "az-note", "az-region", "az-save", "b-clip", "b-copy", "b-open", "b-paste", "b-use", "d-adv", "d-angle", "d-az-box", "d-bridge", "d-bridge-box", "d-file", "d-go", "d-key-box", "d-len", "d-manual", "d-manual-box", "d-narr", "d-note", "d-out", "d-src", "d-text", "d-tone", "d-url", "dist-box", "dist-btn", "dist-live", "drop", "files", "gh-box", "gh-link", "gh-save", "gh-tok", "gh-unlink", "k-key", "k-save", "m-angle", "m-caption", "m-cat", "m-crisis", "m-dispatch", "m-emoji", "m-fact", "m-figures", "m-files", "m-hab", "m-headline", "m-impacts", "m-name", "m-place", "m-preview", "m-question", "m-save", "m-title", "m-type", "media-add", "media-add-btn", "p-add-btn", "p-form", "p-logo", "p-name", "p-name-en", "p-save", "p-type", "p-url", "photo-in", "picks", "run-live", "run-pick", "run-track", "s-add-btn", "s-form", "s-plat", "s-save", "s-url", "scene-in", "st-actions", "st-amb", "st-amb-w", "st-audio-w", "st-body", "st-cap", "st-close", "st-dur", "st-dur-w", "st-lay", "st-lay-l", "st-lay-w", "st-mlist", "st-motion", "st-motion-w", "st-mpop", "st-mprev", "st-music", "st-note", "st-photo", "st-res", "st-res-w", "st-size", "st-size-w", "st-style", "st-style-w", "st-theme", "st-theme-w", "st-title", "st-tone", "st-tone-w", "studio", "tr-all", "tr-order", "tr-status", "track", "v-desk", "v-guide", "v-track"]);
@@ -1167,13 +1167,15 @@ async function setPublish(map){const ids=Object.keys(map);if(!ids.length)return 
   for(const id of ids)await db.collection("dispatches").doc(id).update({publishAt:map[id]});return true}
 function schHTML(raw){const v=isFuture(raw)?istInput(raw.publishAt):istInput(new Date(Math.ceil((Date.now()+3600e3)/3600e3)*3600e3).toISOString());
   return `<div class="sch-box" data-sch><label>${T("schLbl")}<input type="datetime-local" class="sch-in" value="${v}" step="900"></label><div class="sch-acts"><button class="btn primary" data-act="sch-save">${T("schSave")}</button><button class="btn" data-act="sch-now">${T("schNow")}</button></div><p class="note">${T("schHint")}</p></div>`}
-function fmtDate(iso){try{return new Date(iso).toLocaleDateString(isEn()?"en-GB":"ar",{day:"numeric",month:"long",year:"numeric"})}catch(e){return""}}
+/* one date formatter per language, made once (building one for every card cost time on phones); the text is the same */
+const DTF={};const dtf=(k,o)=>DTF[k+isEn()]||(DTF[k+isEn()]=new Intl.DateTimeFormat(isEn()?"en-GB":"ar",o));
+function fmtDate(iso){try{return dtf("d",{day:"numeric",month:"long",year:"numeric"}).format(new Date(iso))}catch(e){return""}}
 
 /* ---------- views ---------- */
 const VIEWS=["live","atlas","track","desk","corr","ids","red","media","about","guide"];
 /* switching tabs keeps the reader in place: the tab bar stays where it is and the new section starts right under it (no jump back to the top, no jump down) */
 function keepNav(){const m=document.getElementById("nav-mark");if(!m)return;const top=m.getBoundingClientRect().top+scrollY;if(scrollY>top)window.scrollTo({top,behavior:"instant"})}
-function show(v){try{if(NARR.playing)stopNarration()}catch(e){}keepNav();setTimeout(()=>{try{placeRadar()}catch(e){}},0);if(!VIEWS.includes(v)||(READER&&(v==="desk"||v==="track"||v==="guide")))v="live";VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});if(v==="ids"&&spWikiLater){spWikiLater=false;setTimeout(()=>{try{renderSpecies()}catch(e){}},0)}if(v==="atlas")setTimeout(()=>{try{atOpen()}catch(e){}},0);if(v==="media"&&MEDIA_DIRTY)setTimeout(()=>{try{renderMedia()}catch(e){}},0);document.querySelectorAll("nav.main [role=tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===v))}
+function show(v){try{if(NARR.playing)stopNarration()}catch(e){}keepNav();setTimeout(()=>{try{placeRadar()}catch(e){}},0);if(!VIEWS.includes(v)||(READER&&(v==="desk"||v==="track"||v==="guide")))v="live";VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});if((v==="ids"||v==="red")&&SP_LATER){try{renderSpecies()}catch(e){}}if(v==="ids"&&spWikiLater){spWikiLater=false;setTimeout(()=>{try{renderSpecies()}catch(e){}},0)}if(v==="atlas")setTimeout(()=>{try{atOpen()}catch(e){}},0);if(v==="media"&&MEDIA_DIRTY)setTimeout(()=>{try{renderMedia()}catch(e){}},0);document.querySelectorAll("nav.main [role=tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===v))}
 function clearHash(){if(window.NR_URLS_ON&&new URLSearchParams(location.search).get("p")){try{history.pushState(null,"",nrHref(null).replace(/#.*$/,""))}catch(e){}return}if(!location.hash&&!/^\/p\//.test(location.pathname))return;try{history.pushState(null,"",/^\/p\//.test(location.pathname)?"/":location.pathname+location.search)}catch(e){location.hash=""}}
 const HEAL="الطبيعة تتعافى";let REGION=false;
 /* the «Middle East» tab goes by the piece's place only (a headline word such as «أهوار» in Canada must not pull a piece in) */
@@ -1517,7 +1519,9 @@ addEventListener("pageshow",()=>setTimeout(fqReset,0));addEventListener("DOMCont
   const guard=()=>{if(f.value&&!f.dataset.typed){f.value="";try{renderFeed(true)}catch(e){}}};let n=0;const t=setInterval(()=>{guard();if(++n>40)clearInterval(t)},250);
   addEventListener("pageshow",()=>{f.dataset.typed="";guard()});f.addEventListener("search",()=>{if(!f.value)f.dataset.typed=""})})();
 let fqT=null;document.addEventListener("input",e=>{if(e.target&&e.target.id==="feed-q"){clearTimeout(fqT);fqT=setTimeout(()=>{openId=null;shown=13;renderFeed(true)},200)}});
-window.__m=4;function renderFeed(force){
+/* speed (1 Jan 2027): the full pieces arrive a moment after the light list; when the cards come out the same, the page keeps the ones on screen (no new download, no flash, no layout work) */
+window.__m=4;function feedSet(f,h){if(f.__h===h&&f.__el&&f.firstElementChild===f.__el)return;f.innerHTML=h;f.__h=h;f.__el=f.firstElementChild}
+function renderFeed(force){
   if(!force&&editId&&document.querySelector("#feed [data-ed]"))return;
   try{if(NARR.playing)stopNarration()}catch(e){}
   let list=cat==="الكل"?items:items.filter(i=>i.category===cat);if(REGION)list=list.filter(isMena);
@@ -1533,9 +1537,9 @@ window.__m=4;function renderFeed(force){
   if(!dbReady&&!items.length){feed.innerHTML=`<div class="card empty loading"><div class="big">🔥</div>${T("emptyLoading")}</div>`;return}
   if(!list.length){feed.innerHTML=`<div class="card empty"><div class="big">${cat===HEAL&&!fq?"🌱":"🌙"}</div>${fq?T("noFound"):cat===HEAL?T("emptyHeal"):items.length?T("emptyCat"):T("emptyAll")}</div>`;return}
   /* home page in sections (4 Dec 2026, the editor): only for the plain home view; a category, a search, an animal or an open piece keep the list */
-  if(cat==="الكل"&&!REGION&&!fq&&!byAnimal&&!openId){feed.innerHTML=homeHTML(list);return}
+  if(cat==="الكل"&&!REGION&&!fq&&!byAnimal&&!openId){feedSet(feed,homeHTML(list));return}
   let vis=list.slice(0,shown);if(openId){const o=list.find(x=>x.id===openId);if(o)vis=[o,...vis.filter(x=>x.id!==openId)]}
-  feed.innerHTML=vis.map((raw,k)=>raw.id===openId?cardHTML(raw).replace('<div class="who">',`<div class="close-row"><button class="btn" type="button" data-act="close">${T("closePiece")}</button></div><div class="who">`):teaserHTML(raw,k===0)).join("")+(list.length>vis.length?`<button class="btn more" type="button" data-more>${T("showMore")} (${list.length-vis.length})</button>`:"");
+  feedSet(feed,vis.map((raw,k)=>raw.id===openId?cardHTML(raw).replace('<div class="who">',`<div class="close-row"><button class="btn" type="button" data-act="close">${T("closePiece")}</button></div><div class="who">`):teaserHTML(raw,k===0)).join("")+(list.length>vis.length?`<button class="btn more" type="button" data-more>${T("showMore")} (${list.length-vis.length})</button>`:""));
   if(window.__scrollTo){const c=feed.querySelector(`.card[data-id="${CSS.escape(window.__scrollTo)}"]`);if(c){window.__scrollTo=null;setTimeout(()=>c.scrollIntoView({block:"start"}),60)}}
 }
 /* the home page (4 Dec 2026, the editor: "not an archive"): latest testimonies, then the Middle East, nature heals, the studio and earlier testimonies.
@@ -1628,7 +1632,7 @@ async function copy(t){try{await navigator.clipboard.writeText(t);toast(T("copie
 
 /* ---------- tracker ---------- */
 let track=[],trackOld=false,fromTrack=null;
-function fmtDay(d){try{return new Date(d+"T12:00:00").toLocaleDateString(isEn()?"en-GB":"ar",{day:"numeric",month:"long"})}catch(e){return d}}
+function fmtDay(d){try{return dtf("m",{day:"numeric",month:"long"}).format(new Date(d+"T12:00:00"))}catch(e){return d}}
 function renderTrack(){
   $("#tr-order").textContent=trackOld?T("newestFirst"):T("oldestFirst");
   const list=trackOld?[...track].reverse():track;
@@ -5836,7 +5840,10 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-idv]");if(b){idsView(b.dataset.idv);return}
   const c=e.target.closest("[data-rssp]");if(c){const n=c.dataset.rssp;idsView("sp");spQuery=n;document.querySelectorAll(".sp-q:not(#feed-q)").forEach(o=>o.value=n);renderSpecies();const v=document.getElementById("v-ids");if(v)v.scrollIntoView({behavior:"smooth"});return}
   const o=e.target.closest("[data-rsopen]");if(o){if(o.tagName==="A"&&newTabClick(e))return;e.preventDefault();const id=o.dataset.rsopen;show("live");openId=null;openPiece(id)}});
+/* speed (1 Jan 2027): the creature cards are drawn when their tab opens, not behind the home page at every start */
+var SP_LATER=false;
 function renderSpecies(){
+  {const a=$("#v-ids"),b=$("#v-red");if(a&&b&&a.hidden&&b.hidden){SP_LATER=true;return}}SP_LATER=false;
   const ids=$("#ids-grid"),red=$("#red-grid");if(!ids||!red)return;
   const q=spQuery.trim().toLowerCase();
   const match=k=>{if(!q)return true;const s=spInfo(k);return [s.name,s.sci,ROSTER[k]?.n,ROSTER_EN[k]?.[0],EXTRA[k]?.[1],EXTRA[k]?.[2]].some(v=>v&&String(v).toLowerCase().includes(q))};
@@ -6449,7 +6456,10 @@ window.__m="end";applyStatic();renderCats();renderFeed();renderRoster();updateSt
   }
   function spawn(pool,x){const sz=(26+R()*22)*Math.max(1,H/900);return{e:pool[Math.floor(R()*pool.length)],x:x??W+60,sz,v:.25+R()*.45,p:R()*6,y:ground-4-R()*10}}
   let running=false;
+  /* speed (1 Jan 2027): in the first 5 seconds, while the page is still loading, the forest moves at about 8 frames a second, then smoothly again */
+  let lastF=-1e9;
   function frame(t){
+    if(t<5000&&t-lastF<120){requestAnimationFrame(frame);return}lastF=t;
     const s=t/1000;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.drawImage(bg,0,0,W,H);
     ctx.globalAlpha=1;
     for(const st of parts.stars){ctx.globalAlpha=(S.phase==="night"?1:.4)*(.35+.45*Math.abs(Math.sin(s*.8+st.p)));ctx.fillStyle="#efe6cf";ctx.fillRect(st.x,st.y,st.r,st.r)}
