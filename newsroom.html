@@ -19,11 +19,14 @@ body:not(.en) .voice{font-size:20px;line-height:2}body:not(.en) .angle{font-size
 @media (max-width:640px){body:not(.en) .voice{font-size:18.5px}body:not(.en) .angle{font-size:16.5px}}
 /* «رادار شهود» is a name with «شهود» in it: it keeps the logo's Ruqaa */
 .radar h2,.radar .rd-head h2{font-family:var(--f-logo)}
+/* speed (1 Jan 2027): while the pieces are on their way the empty list keeps its room, so the footer does not jump when they arrive */
+#feed:empty,#feed:has(> .empty.loading){min-height:120vh}
 </style>
 
 <title>شهود</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout: a living night forest on a fixed canvas behind everything; the news sits on bark-dark panels that float over it, one column, RTL. */
@@ -1276,8 +1279,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1798835880"</script>
-<script src="local.js?v=1798835880"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1798836298"</script>
+<script src="local.js?v=1798836298"></script>
 <script>
 window.__m="start";const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
@@ -1615,7 +1618,7 @@ function richHTML(i,editable){
   return `${i.crisis?`<div class="crisis"><b${ce("crisis")}>${esc(i.crisis)}</b></div>`:""}
     <h2${ce("headline")}>${esc(i.headline)}</h2>
     ${i.angle?`<p class="angle"${ce("angle")}>${esc(i.angle)}</p>`:""}
-    ${pieceImg(i.imageUrl)?`<div class="att-wrap"><img class="att" onerror="imgFail(this)" src="${esc(bigImg(pieceImg(i.imageUrl)))}" data-fb="${esc(pieceImg(i.imageUrl))}" alt="">${narrHTML(i._narr,who(i).n,narrWhole(i))}</div>${i.imageCredit?`<div class="credit">📷 ${esc(enCr(i.imageCredit))}</div>`:""}`:""}
+    ${pieceImg(i.imageUrl)?`<div class="att-wrap"><img class="att" onerror="imgFail(this)" fetchpriority="high" src="${esc(bigImg(pieceImg(i.imageUrl)))}"${tSet(bigImg(pieceImg(i.imageUrl)),900)} data-fb="${esc(pieceImg(i.imageUrl))}" alt="">${narrHTML(i._narr,who(i).n,narrWhole(i))}</div>${i.imageCredit?`<div class="credit">📷 ${esc(enCr(i.imageCredit))}</div>`:""}`:""}
     ${(()=>{const r=who(i);return `<div class="speaker"><span class="sp-e">${r.e}</span><span><span class="sp-l">${T("speaker")}</span> <b>${esc(r.n)}</b>${r.b?` <span class="sp-b">· ${esc(r.b)}</span>`:""}</span></div>`})()}
     ${editable?`<p class="voice"${ce("dispatch")}>${esc(i.dispatch)}</p>`:`<div class="voice rt">${richText(i.dispatch)}</div>`}
     ${chain.length?`<div class="chain"><div class="lbl">${T("chain")}</div><ol>${chain.map(c=>`<li>${esc(c)}</li>`).join("")}</ol></div>`:""}
@@ -1742,10 +1745,13 @@ window.__m=3;function pieceUrl(id){return "https://alshuhud.org/p/"+(SHORTID[id]
 function pieceHref(id){const u=pieceUrl(id);return isEn()&&SHORTID[id]?u.replace("/p/","/en/p/"):u}
 const newTabClick=e=>e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button>0;
 /* Wikimedia thumbnails come at 330/500px: ask for 960px; if that size does not exist, fall back to the original link */
+/* speed (1 Jan 2027): a site photo in media/ has a light WebP copy in media/t/ (960 px): small screens take it, large sharp ones the full photo; if the copy is missing, imgFail falls back to the full photo */
+function tSet(u,w){const m=window.SHUHUD_STANDALONE&&/^\/media\/(?!g_)([\w-]+)\.(?:jpe?g|png)$/i.exec(String(u||""));return m?` srcset="/media/t/${m[1]}.webp 960w, ${esc(u)} 2000w" sizes="(max-width:760px) 100vw, ${w}px"`:""}
 function bigImg(u){u=String(u||"");const m=/^(https:\/\/upload\.wikimedia\.org\/.+\/thumb\/.+\/)(\d+)px-([^\/]+)$/.exec(u);return m&&+m[2]<960?m[1]+"960px-"+m[3]:u}
 /* the original file behind a Wikimedia thumbnail (always there, even when Wikimedia refuses to render a new size) */
 function wikiOrig(u){const m=/^(https:\/\/upload\.wikimedia\.org\/wikipedia\/[\w-]+)\/thumb\/(.+?)\/\d+px-[^\/]+$/.exec(String(u||""));return m?m[1]+"/"+m[2]:""}
 function imgFail(el){
+  if(el.hasAttribute("srcset")){el.removeAttribute("srcset");return}
   {const o=wikiOrig(el.getAttribute("src"));if(o&&!el.dataset.orig){el.dataset.orig="1";el.src=o;return}}
   /* a photo just added on the website is on GitHub before the site has published it: show it from GitHub meanwhile */
   {const s0=el.getAttribute("src")||"",m=/(?:^\/?|alshuhud\.org\/)(media\/g_[\w.-]+)$/.exec(s0);if(m&&!el.dataset.raw){el.dataset.raw="1";el.src="https://raw.githubusercontent.com/alshuhud/shuhud/main/"+m[1];return}}
@@ -1809,7 +1815,7 @@ function narrHTML(u,name,hab){return u?`<img class="narr" ${hab?`data-hab="${hab
 function teaserHTML(raw,lead){
   const i=L(raw),r=who(i);const sh=shownImg(raw),img=sh.img;
   return `<article class="tz${lead?" lead":""}" style="--th:${THEMES[themeOf(raw)].ui}" data-open="${esc(raw.id)}" tabindex="0" role="link" aria-label="${esc(i.headline)}"><a class="tz-link" href="${esc(pieceHref(raw.id))}" tabindex="-1" aria-hidden="true"><span class="tz-lt">${esc(i.headline)}</span></a>
-    <div class="tz-img${img?"":" noimg"}">${img?`<img src="${esc(bigImg(img))}" data-fb="${esc(img)}" alt="" loading="${lead?"eager":"lazy"}" onerror="imgFail(this)">${narrHTML(sh.narr,r.n,narrWhole(i))}`:""}<span aria-hidden="true">${r.e}</span></div>
+    <div class="tz-img${img?"":" noimg"}">${img?`<img src="${esc(bigImg(img))}"${tSet(bigImg(img),lead?900:450)} data-fb="${esc(img)}" alt="" ${lead?`fetchpriority="high"`:`loading="lazy"`} decoding="async" onerror="imgFail(this)">${narrHTML(sh.narr,r.n,narrWhole(i))}`:""}<span aria-hidden="true">${r.e}</span></div>
     <div class="tz-b"><div class="tz-meta"><span class="tag">${esc(catName(raw.category||""))}</span><span>${fmtDate(i.createdAt||i.eventDate)}</span>${schBadge(raw)}</div>
       <h3>${esc(i.headline)}</h3>${i.angle?`<p>${esc(i.angle)}</p>`:""}
       <div class="tz-f"><span>${r.e} ${esc(r.n)}</span><span class="go">${T("readFull")}</span></div></div>
@@ -1886,7 +1892,7 @@ addEventListener("pageshow",()=>setTimeout(fqReset,0));addEventListener("DOMCont
   const guard=()=>{if(f.value&&!f.dataset.typed){f.value="";try{renderFeed(true)}catch(e){}}};let n=0;const t=setInterval(()=>{guard();if(++n>40)clearInterval(t)},250);
   addEventListener("pageshow",()=>{f.dataset.typed="";guard()});f.addEventListener("search",()=>{if(!f.value)f.dataset.typed=""})})();
 let fqT=null;document.addEventListener("input",e=>{if(e.target&&e.target.id==="feed-q"){clearTimeout(fqT);fqT=setTimeout(()=>{openId=null;shown=13;renderFeed(true)},200)}});
-function renderFeed(force){
+window.__m=4;function renderFeed(force){
   if(!force&&editId&&document.querySelector("#feed [data-ed]"))return;
   try{if(NARR.playing)stopNarration()}catch(e){}
   let list=cat==="الكل"?items:items.filter(i=>i.category===cat);if(REGION)list=list.filter(isMena);
@@ -1899,7 +1905,7 @@ function renderFeed(force){
   const pubT=i=>Date.parse(i.createdAt)||Date.parse(i.eventDate)||0,evT=i=>Date.parse(i.eventDate)||0;list=[...list].sort((a,b)=>(pubT(b)-pubT(a))||(evT(b)-evT(a)));
   const fb=$("#by-animal");if(fb){fb.hidden=!byAnimal;if(byAnimal){const sI=spInfo(byAnimal);fb.innerHTML=`<span>${safeE(sI.e)} ${T("piecesBy")(sI.name)}</span><button class="btn" type="button" id="by-clear">${T("showAll")}</button>`}const c=$("#by-clear");if(c)c.onclick=()=>{byAnimal=null;renderFeed()}}
   const feed=$("#feed");
-  if(!dbReady&&!items.length){feed.innerHTML=`<div class="card empty"><div class="big">🔥</div>${T("emptyLoading")}</div>`;return}
+  if(!dbReady&&!items.length){feed.innerHTML=`<div class="card empty loading"><div class="big">🔥</div>${T("emptyLoading")}</div>`;return}
   if(!list.length){feed.innerHTML=`<div class="card empty"><div class="big">${cat===HEAL&&!fq?"🌱":"🌙"}</div>${fq?T("noFound"):cat===HEAL?T("emptyHeal"):items.length?T("emptyCat"):T("emptyAll")}</div>`;return}
   /* home page in sections (4 Dec 2026, the editor): only for the plain home view; a category, a search, an animal or an open piece keep the list */
   if(cat==="الكل"&&!REGION&&!fq&&!byAnimal&&!openId){feed.innerHTML=homeHTML(list);return}
@@ -1909,7 +1915,7 @@ function renderFeed(force){
 }
 /* the home page (4 Dec 2026, the editor: "not an archive"): latest testimonies, then the Middle East, nature heals, the studio and earlier testimonies.
    No piece shows twice; an empty section is not shown; the sections are links (good for readers and for Google) */
-window.__m=4;function homeMedia(){let pool=[];try{pool=media||[]}catch(e){return []}const want=isEn()?"en":"ar";let l=pool.filter(m=>(m.lang||"ar")===want);if(!l.length)l=pool;
+function homeMedia(){let pool=[];try{pool=media||[]}catch(e){return []}const want=isEn()?"en":"ar";let l=pool.filter(m=>(m.lang||"ar")===want);if(!l.length)l=pool;
   /* light previews only, never the full files, so the home page stays fast on phones */
   const th=f=>{if(!f)return "";const m=/\/media\/([^/?#]+)\.(png|jpe?g|webp)$/i.exec(mSrc(f));return m&&THUMBS.has(m[1]+"."+m[2])?mView(f):""};
   const all=l.map(m=>{const fs=Array.isArray(m.files)?m.files:[];const src=th(fs.find(f=>!String(f.mime||"").startsWith("video/")))||th(m.poster);return src?{m,src}:null}).filter(Boolean);
@@ -2039,7 +2045,7 @@ $("#track").addEventListener("click",e=>{const b=e.target.closest("[data-tk]");i
   if(window.SHUHUD_STANDALONE&&!READER){const li=b.closest("li");const open=li.querySelector(".mk-menu");document.querySelectorAll("#track .mk-menu").forEach(m=>m.remove());if(open)return;
     li.insertAdjacentHTML("beforeend",`<div class="mk-menu"><button class="btn" type="button" data-mko="manual" data-id="${esc(t.id)}">${T("mkManual")}</button><button class="btn" type="button" data-mko="bridge" data-id="${esc(t.id)}">${T("mkBridge")}</button><button class="btn export" type="button" data-mko="queue" data-id="${esc(t.id)}">${T("mkQueue")}</button></div>`);return}
   trackToDesk(t,sample?"auto":"bridge")});
-function trackToDesk(t,how){
+window.__m=5;function trackToDesk(t,how){
   const ta=$("#d-text");ta.value=`${t.trAr?t.trAr+"\n\n":""}${t.text}${t.en&&t.en.text&&t.en.text!==t.text?"\n\n"+t.en.text:""}\n\n(${t.date})`;ta.dataset.touched="1";$("#d-src").value=t.source||"";$("#d-url").value=t.url||"";$("#d-angle").value="";
   fromTrack=t.id;chosen="auto";renderRoster();
   location.hash="desk";show("desk");
@@ -2062,7 +2068,7 @@ function pkText(x){return x.lang==="ar"?x.text:(x.trAr||x.text)}
 /* MENA weight (the editor, 20 Nov 2026): about a third of new pieces from the region, Yemen first */
 const MENA_RX=/اليمن|يمني|صنعاء|عدن|الحديدة|حضرموت|المهرة|سقطرى|السعودي|الرياض|جدة|الإمارات|إماراتي|دبي|أبوظبي|أبو ظبي|الشارقة|قطر|الدوحة|الكويت|البحرين|عُمان|مسقط|ظفار|العراق|عراقي|بغداد|البصرة|الأهوار|دجلة|الفرات|سوري|دمشق|لبنان|بيروت|الأردن|عمّان|فلسطين|غزة|الضفة|مصر|مصري|القاهرة|النيل|ليبيا|طرابلس|تونس|الجزائر|المغرب|مغربي|موريتانيا|السودان|الخرطوم|إيران|طهران|الخليج|البحر الأحمر|هرمز|\b(Yemen|Sanaa|Aden|Hodeidah|Socotra|Saudi|Riyadh|Jeddah|Emirat\w*|UAE|Dubai|Abu Dhabi|Qatar|Doha|Kuwait|Bahrain|Oman|Muscat|Iraq\w*|Baghdad|Basra|Tigris|Euphrates|Syria\w*|Damascus|Leban\w*|Beirut|Jordan\w*|Amman|Palestin\w*|Gaza|West Bank|Egypt\w*|Cairo|Nile|Libya\w*|Tripoli|Tunisia\w*|Algeria\w*|Morocc\w*|Mauritania|Sudan\w*|Khartoum|Iran\w*|Tehran|Gulf(?! of (?:Mexico|America|Alaska|Maine|Guinea|Thailand|California|Carpentaria|Finland|Bothnia|Riga|Saint Lawrence|St\.? Lawrence))|Red Sea|Hormuz|Liban|Égypte|Maroc|Algérie|Tunisie|Irak|Syrie|Soudan|Yémen|Arabie)\b/i;
 const YEMEN_RX=/اليمن|يمني|صنعاء|عدن|الحديدة|حضرموت|المهرة|سقطرى|\b(Yemen\w*|Yémen|Sanaa|Aden|Hodeidah|Socotra|Hadramaut)\b/i;
-window.__m=5;function pkMena(x){const t=(x.text||"")+" "+(x.trAr||"");return YEMEN_RX.test(t)?2:MENA_RX.test(t)?1:0}
+function pkMena(x){const t=(x.text||"")+" "+(x.trAr||"");return YEMEN_RX.test(t)?2:MENA_RX.test(t)?1:0}
 function pickList(){const cut=Date.now()-48*36e5,trusted=new Set([...RADAR_SRC.ar,...RADAR_SRC.en,...RADAR_SRC.fr]);
   const cand=radarAll.filter(x=>x&&x.url&&x.category&&Date.parse(x.at)>cut&&pkText(x)&&!reqIds.has(x.id)&&!radarPiece(x))
     .map(x=>({x,s:(x.good?3:0)+(trusted.has(x.source)?2:0)+[0,3,4][pkMena(x)]+(Date.parse(x.at)/36e5/48)})).sort((a,b)=>b.s-a.s).map(o=>o.x);
@@ -5858,7 +5864,11 @@ const CONF=[
 {id:"gulf",rev:"2026-11-19",ll:[26.4,55.2],r:2.6,
  ar:{"name": "الخليج ومضيق هرمز", "st": "حرب أمريكية إيرانية من فبراير إلى يونيو 2026، ثم هدنة هشة مع هجمات متقطعة على السفن (نوفمبر 2026)", "env": "بحر شبه مغلق تتجدد مياهه ببطء، فكل تسرّب فيه يبقى طويلاً، وتشرب دوله من تحلية مياهه.", "ax": [["🛢️", "النفط", "رصدت غرينبيس بالأقمار الصناعية أكثر من 500 حالة تسرب نفطي في الخليج ومضيق هرمز وبحر العرب منذ بدء الحرب، وبقعة شبه متصلة على سواحل الإمارات وعُمان، ووصل النفط إلى جزيرتي قشم وسيري."], ["🪸", "الشعاب والمانغروف", "شعاب الخليج تعيش أصلاً في أسخن مياه بحرية في العالم، ويقدّر خبراء أن نحو 90% من مرجانه ابيضّ. والنفط العالق في الرواسب قد يؤخر تعافي الشعاب والمانغروف عقوداً، ومنها محمية جزيرة شيدفار."], ["🐢", "الأطوم والسلاحف", "يؤوي الخليج من أكبر تجمعات الأطوم في العالم، وتعشّش السلاحف والطيور البحرية على جزره، وتلوث مراعي الأعشاب البحرية والشواطئ يضرب غذاءها وتكاثرها."], ["💧", "مياه الشرب", "تشرب دول الخليج من تحلية مياه البحر، فيهدد النفط محطات التحلية، واتهمت إيران الولايات المتحدة بضرب محطة تحلية في جزيرة قشم في مارس 2026."]], "figs": [["أكثر من 500 حالة تسرب نفطي", "رصدتها غرينبيس بالأقمار الصناعية منذ 28 فبراير 2026 (حتى أكتوبر 2026)"], ["4 أضعاف", "مساحة البقع النفطية في مارس 2026 مقارنة بالعام السابق (جامعة جنوب فلوريدا)"], ["نحو 90% من المرجان", "ابيضّ في الخليج (تقدير خبراء الشعاب، 2026)"], ["14 يونيو 2026", "اتفاق أعاد فتح مضيق هرمز"]]},
  en:{"name": "The Gulf and the Strait of Hormuz", "st": "US–Iran war from February to June 2026, then a fragile truce with sporadic attacks on ships (November 2026)", "env": "A semi-enclosed sea whose water renews slowly, so every spill lingers, and whose states drink desalinated seawater.", "ax": [["🛢️", "Oil", "Greenpeace has logged more than 500 oil-spill incidents by satellite across the Gulf, the Strait of Hormuz and the Arabian Sea since the war began, with a near-continuous slick along the UAE and Omani coasts; oil reached Iran's Qeshm and Siri islands."], ["🪸", "Reefs and mangroves", "Gulf reefs already live in the world's hottest seas, and experts estimate about 90% of its coral has bleached. Oil trapped in sediments could delay the recovery of reefs and mangroves for decades, including at the protected Shidvar Island."], ["🐢", "Dugongs and turtles", "The Gulf holds one of the world's largest dugong populations, and turtles and seabirds nest on its islands; fouled seagrass and beaches hit their food and breeding."], ["💧", "Drinking water", "Gulf states drink desalinated seawater, so oil threatens desalination plants; Iran accused the US of striking a desalination plant on Qeshm Island in March 2026."]], "figs": [["Over 500 oil spills", "logged by Greenpeace via satellite since 28 February 2026 (to October 2026)"], ["4 times", "the area of oil slicks in March 2026 versus a year earlier (University of South Florida)"], ["About 90% of coral", "bleached in the Gulf (reef experts' estimate, 2026)"], ["14 June 2026", "a deal reopened the Strait of Hormuz"]]},
- src:[["CNN, 23 Oct 2026", "https://edition.cnn.com/2026/10/23/climate/iran-war-persian-gulf-oil-spills-pollution"], ["Scientific American", "https://www.scientificamerican.com/article/the-war-in-iran-is-supercharging-an-ecological-crisis-in-the-persian-gulf/"], ["The National, 3 Oct 2026", "https://www.thenationalnews.com/news/uae/2026/10/03/gulf-nations-urged-to-form-ecological-union-as-study-suggest-iran-war-caused-unprecedented-damage/"], ["Al Jazeera, 9 Sep 2026", "https://www.aljazeera.com/news/2026/9/9/why-us-iran-war-over-hormuz-is-threatening-the-gulfs-waters"], ["Arab News: oil spills and Gulf marine life", "https://www.arabnews.com/middle-east/how-iran-war-oil-spills-are-threatening-gulf-marine-life-tourism-and-coastal-communities-3011394"], ["MEED: US–Iran deal", "https://www.meed.com/us-iran-deal-sets-hormuz-road-map"]]}
+ src:[["CNN, 23 Oct 2026", "https://edition.cnn.com/2026/10/23/climate/iran-war-persian-gulf-oil-spills-pollution"], ["Scientific American", "https://www.scientificamerican.com/article/the-war-in-iran-is-supercharging-an-ecological-crisis-in-the-persian-gulf/"], ["The National, 3 Oct 2026", "https://www.thenationalnews.com/news/uae/2026/10/03/gulf-nations-urged-to-form-ecological-union-as-study-suggest-iran-war-caused-unprecedented-damage/"], ["Al Jazeera, 9 Sep 2026", "https://www.aljazeera.com/news/2026/9/9/why-us-iran-war-over-hormuz-is-threatening-the-gulfs-waters"], ["Arab News: oil spills and Gulf marine life", "https://www.arabnews.com/middle-east/how-iran-war-oil-spills-are-threatening-gulf-marine-life-tourism-and-coastal-communities-3011394"], ["MEED: US–Iran deal", "https://www.meed.com/us-iran-deal-sets-hormuz-road-map"]]},
+{id:"cuba",rev:"2027-01-01",ll:[21.6,-78.6],r:4.5,
+ ar:{"name": "كوبا", "st": "ضربات أمريكية على هافانا في 28 ديسمبر 2026، بعد عام من حصار نفطي وانقطاعات شاملة للكهرباء", "env": "جزيرة بلا نفط كافٍ، فحين يُقطع عنها الوقود يعود ثمنه إلى أشجارها وشوارعها وموانئها.", "ax": [["🔥", "الحطب والفحم", "مع نفاد الوقود عاد الكوبيون والمخابز إلى الطبخ بالحطب والفحم، فيزداد الضغط على الأشجار والشجيرات."], ["🛢️", "النفط والموانئ", "اندلع حريق في مصفاة هافانا قرب ناقلتين راسيتين في فبراير 2026، ثم طالت الضربات الأمريكية حوض بناء السفن في ميناء هافانا في ديسمبر."], ["🗑️", "النفايات", "تتكدس القمامة في الشوارع لأن شاحنات جمعها بلا وقود."]], "figs": [["3 انقطاعات شاملة للكهرباء", "في ستة أشهر (حتى يوليو 2026، «الجزيرة»)"], ["نحو 35,000 برميل يومياً", "من النفط الفنزويلي خسرتها كوبا بعد الحصار (BBC، مارس 2026)"], ["28 ديسمبر 2026", "ضربات أمريكية على منشأة عسكرية وحوض سفن في هافانا («الجزيرة»)"]]},
+ en:{"name": "Cuba", "st": "US strikes on Havana on 28 December 2026, after a year of oil blockade and nationwide blackouts", "env": "An island without enough oil of its own: when its fuel is cut off, its trees, streets and ports pay the price.", "ax": [["🔥", "Firewood and charcoal", "With fuel gone, Cuban families and bakeries have gone back to cooking with firewood and charcoal, adding pressure on trees and shrubland."], ["🛢️", "Oil and ports", "A fire broke out at Havana's refinery near two moored tankers in February 2026; in December US strikes hit the naval shipyard in Havana's port."], ["🗑️", "Waste", "Rubbish piles up in the streets because the trucks that collect it have no fuel."]], "figs": [["3 nationwide blackouts", "in six months (to July 2026, Al Jazeera)"], ["About 35,000 barrels a day", "of Venezuelan oil lost to Cuba after the blockade (BBC, March 2026)"], ["28 December 2026", "US strikes on a military facility and a shipyard in Havana (Al Jazeera)"]]},
+ src:[["Al Jazeera, 28 Dec 2026", "https://www.aljazeera.com/news/2026/12/28/world-reacts-to-us-military-attack-on-cuba"], ["CNN, 28 Dec 2026", "https://edition.cnn.com/2026/12/28/politics/live-news/us-cuba-trump-strike-intl-hnk"], ["Al Jazeera, 7 Jul 2026", "https://www.aljazeera.com/news/2026/7/7/cuba-sees-nationwide-power-blackout-for-third-time-in-six-months"], ["Al Jazeera, 14 Feb 2026", "https://www.aljazeera.com/news/2026/2/14/fire-at-havana-oil-refinery-as-cubas-fuel-crisis-deepens"], ["ASIS (BBC), Mar 2026", "https://www.asisonline.org/security-management-magazine/latest-news/today-in-security/2026/march/cuba-blockout-oil-blockade/"], ["AFP via Yahoo: charcoal", "https://www.yahoo.com/news/cubans-turn-cooking-charcoal-energy-171319974.html"]]}
 ];
 const WAR_CAT="الحروب والبيئة";
 window.__m=26;function atWar(){return CONF.map(c=>({k:"w",id:c.id,lat:c.ll[0],lon:c.ll[1],c}))}
@@ -5873,7 +5883,7 @@ function atWarDraw(ctx,path,proj,t){AT.war=AT.layers.war?CONF:[];
   AT.war.forEach(c=>{const circ=d3.geoCircle().center([c.ll[1],c.ll[0]]).radius(c.r)();ctx.beginPath();path(circ);const on=AT.sel&&AT.sel.k==="w"&&AT.sel.id===c.id;ctx.fillStyle=`rgba(153,27,27,${(on?.34:.2)+.06*Math.sin(t*1.6)})`;ctx.fill();ctx.setLineDash([5,4]);ctx.strokeStyle=on?"#fff":"rgba(248,113,113,.85)";ctx.lineWidth=on?2:1.3;ctx.stroke();ctx.setLineDash([]);
 })}
 /* crisis names go on top of every dot; when two names would overlap, the next one shifts down or up, else waits for the globe to turn */
-const WAR_PRI=["gaza","gulf","yemen","ukraine","sudan","drc","sahel","myanmar"];
+const WAR_PRI=["gaza","gulf","yemen","ukraine","sudan","cuba","drc","sahel","myanmar"];
 function atWarLabels(ctx,proj){const boxes=[];AT.wlab=[];[...(AT.war||[])].sort((a,b)=>WAR_PRI.indexOf(a.id)-WAR_PRI.indexOf(b.id)).forEach(c=>{if(!atVisible(proj,c.ll[1],c.ll[0]))return;const xy=proj([c.ll[1],c.ll[0]]);if(!xy)return;
   const lab=`⚔️ ${(isEn()?c.en:c.ar).name}`;ctx.font="700 12px 'IBM Plex Sans Arabic',sans-serif";const tw=ctx.measureText(lab).width+16,hgt=21;
   const o=[[0,0],[0,23],[0,-23],[tw*.55,12],[-tw*.55,12],[0,46]].find(([dx,dy])=>!boxes.some(b=>Math.abs(b.x-(xy[0]+dx))<(b.w+tw)/2+2&&Math.abs(b.y-(xy[1]+dy))<hgt+2));if(!o)return;const x=xy[0]+o[0],y=xy[1]+o[1];boxes.push({x,y,w:tw});AT.wlab.push({id:c.id,x0:x-tw/2,x1:x+tw/2,y0:y-11,y1:y+12});
