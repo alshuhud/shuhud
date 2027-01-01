@@ -1144,7 +1144,7 @@ with open(WIKI_PATH, "w", encoding="utf8") as fh:
 # after ~50 KB instead of ~530 KB; local.js swaps in the full pieces.json as soon as it arrives (19 Dec 2026)
 try:
   _all=json.load(open('data/pieces.json',encoding='utf8'))
-  _drop={'en','dispatch','figures','sources','impacts','fact','question','cineText'}
+  _drop={'en','dispatch','figures','sources','impacts','fact','question','cineText','numText'}
   _lite=[{k:v for k,v in p.items() if k not in _drop and not (k=='publishAt' and p.get('id') in _LIVE0)} for p in _all if isinstance(p,dict) and not p.get('_del') and p.get('id') not in SCHEDULED]
   open('data/pieces-lite.json','w',encoding='utf8').write(json.dumps(_lite,ensure_ascii=False,separators=(',',':')))
   # every piece readers have ever seen (never shrinks): such a piece is never hidden again by a publish time

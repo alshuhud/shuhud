@@ -120,7 +120,7 @@ button{font-family:inherit;cursor:pointer}
 #st-cap .ss-h{scroll-margin-top:12px}.posts{margin-top:14px;padding:16px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(0,0,0,.22)}.posts-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.posts-lg{display:flex;gap:6px}.posts .btn.on{outline:2px solid var(--amber)}.posts-g{font-size:13.5px;opacity:.8;margin:8px 0 4px}.posts-row{margin-top:14px;display:grid;gap:6px}.posts-h{display:flex;gap:10px;align-items:baseline}.posts-row textarea{width:100%;box-sizing:border-box;font:14px/1.6 inherit;font-family:inherit;padding:10px;border-radius:10px;background:rgba(255,255,255,.06);color:inherit;border:1px solid rgba(255,255,255,.14);resize:vertical}.posts-row small{opacity:.7;font-size:12.5px}.posts-b{display:flex;gap:8px;flex-wrap:wrap}
 .cap-box.ss-flash{animation:ssFlash 1.6s ease-out}@keyframes ssFlash{0%{box-shadow:0 0 0 3px rgba(242,184,75,.75)}100%{box-shadow:0 0 0 3px rgba(242,184,75,0)}}
 .ss-imgs{display:flex;flex-wrap:wrap;gap:12px}.ss-imgs figure{margin:0;display:grid;gap:6px;flex:1 1 240px;max-width:420px}.ss-imgs img{width:100%;border-radius:8px;display:block;background:#0d1712;min-height:60px}.ss-imgs figcaption{font-size:12.5px;color:var(--dim);display:flex;align-items:center;gap:8px}
-.mp-wrap{position:relative;display:inline-block}#st-mlist{padding:4px 10px}
+.mp-wrap{position:relative;display:inline-block}#st-mlist{padding:4px 10px}.st-opts label{max-width:100%;min-width:0}.st-opts select{min-width:0;max-width:100%;flex:0 1 auto}
 #st-mpop{position:absolute;z-index:40;top:calc(100% + 6px);inset-inline-start:0;width:270px;max-height:min(420px,60vh);overflow:auto;background:#121a16;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.5)}
 #st-mpop .mp{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:14px}#st-mpop .mp:hover,#st-mpop .mp.on{background:rgba(156,199,122,.16)}#st-mpop .mp.sel{color:var(--amber)}
 #st-mpop .mp i{font-style:normal;opacity:.55;font-size:12px;margin-inline-start:auto}#st-mpop .hint{font-size:12px;color:var(--dim);padding:4px 10px 8px}
@@ -169,7 +169,8 @@ button{font-family:inherit;cursor:pointer}
 .cine-ed label{font-size:14px;padding-top:7px}.cine-ed textarea{width:100%;min-height:42px;resize:vertical;font:inherit;font-size:15px;padding:7px 9px;border-radius:8px;border:1px solid var(--line,rgba(255,255,255,.18));background:rgba(0,0,0,.18);color:inherit;box-sizing:border-box}
 .cine-ed .ce-n{font-size:12px;opacity:.7;padding-top:9px;text-align:center}.cine-ed .ce-n.over{color:#DA702C;opacity:1;font-weight:700}.cine-ed .ce-row.off textarea{opacity:.55;border-style:dashed}
 .cine-ed .ce-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-@media (max-width:640px){.cine-ed .ce-row{grid-template-columns:1fr 44px}.cine-ed label{grid-column:1/-1;padding:0}}
+.cine-ed .nm-row{grid-template-columns:150px 1fr}.nm-f{display:grid;gap:6px}.nm-f input[type=text]{width:100%;font:inherit;font-size:15px;padding:7px 9px;border-radius:8px;border:1px solid var(--line,rgba(255,255,255,.18));background:rgba(0,0,0,.18);color:inherit;box-sizing:border-box;min-width:0}.nm-row.off .nm-f{opacity:.5}.nm-o{display:flex;gap:6px;flex-wrap:wrap}.nm-o input{flex:1 1 220px;font-size:13px!important}
+@media (max-width:640px){.cine-ed .nm-row{grid-template-columns:1fr!important}.cine-ed .ce-row{grid-template-columns:1fr 44px}.cine-ed label{grid-column:1/-1;padding:0}}
 .st-strip figure{margin:0;flex:none;width:96px;display:grid;gap:4px}
 .st-strip img{width:100%;border-radius:8px;border:1px solid var(--line)}
 .st-strip figcaption{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--faint);flex-wrap:wrap;gap:3px}
@@ -973,7 +974,7 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
       <details><summary>٣. ما يستهلك رصيد Claude وما لا يستهلك</summary>
         <table class="g-t"><tr><th>يستهلك من رصيدك</th><th>مجاني تماماً</th></tr>
           <tr><td>«✨ اكتب قطع اليوم» (الأكبر)<br>«🔍 ارصد الآن»<br>«↻ زامن النسخة المستقلة»<br>الحديث معي في المحادثة (ومنه البحث عن الصور)<br>«✨ أكمل البطاقة» و«✍️ اكتب بلسانه» في بطاقات الكائنات</td>
-              <td>زيارة الموقع وتصفحه<br>كل ما تفعله في غرفة التحرير المستقلة (نشر يدوي، صور، ميديا، تعديل، حذف)<br>الرصد التلقائي من الوكالات كل ساعة (برنامج GitHub)<br>بناء صفحات القطع والروابط القصيرة وخريطة Google<br>تصدير البطاقات والفيديو من الاستوديو، ومنه «🎬 مقطع حي»<br>تجميع الرادار وتنقيته</td></tr>
+              <td>زيارة الموقع وتصفحه<br>كل ما تفعله في غرفة التحرير المستقلة (نشر يدوي، صور، ميديا، تعديل، حذف)<br>الرصد التلقائي من الوكالات كل ساعة (برنامج GitHub)<br>بناء صفحات القطع والروابط القصيرة وخريطة Google<br>تصدير البطاقات والفيديو من الاستوديو، ومنه «🎬 مقطع حي» و«🔢 أرقام متحركة» (فيديو ← الأسلوب: الأرقام تتصاعد أمام المشاهد)<br>تجميع الرادار وتنقيته</td></tr>
         </table>
         <p>القاعدة المتفق عليها: لا شيء يعمل بـClaude تلقائياً. كل تشغيل بضغطة منك فقط.</p>
       </details>
@@ -1265,7 +1266,7 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   <div class="st-panel">
     <div class="st-head"><h3 id="st-title" data-i18n="stTitle">استوديو التصدير</h3><button class="btn" id="st-close" type="button" data-i18n="close">إغلاق</button></div>
     <div class="st-tabs" role="tablist"><button type="button" role="tab" data-m="cards" aria-selected="true" data-i18n="tCards">بطاقات سوشيال</button><button type="button" role="tab" data-m="info" aria-selected="false" data-i18n="tInfo">إنفوجراف</button><button type="button" role="tab" data-m="video" aria-selected="false" data-i18n="tVideo">فيديو</button><button type="button" role="tab" data-m="ss" aria-selected="false" data-i18n="tSs">Substack / مقال</button><button type="button" role="tab" data-m="nl" aria-selected="false" data-i18n="tNl">أغلفة المنصات</button><button type="button" role="tab" data-m="story" aria-selected="false" data-i18n="tStory">🎨 فيديو قصصي</button><button type="button" role="tab" data-m="clip" aria-selected="false" data-i18n="tClip">🎬 مقطع حي</button></div>
-    <div class="st-opts"><label id="st-size-w"><span data-i18n="size">المقاس</span> <select id="st-size" class="mini"></select></label><label id="st-lay-w" hidden><span id="st-lay-l">الشكل</span> <select id="st-lay" class="mini"></select></label><label id="st-theme-w"><span data-i18n="themeLbl">الطابع</span> <select id="st-theme" class="mini"><option value="auto">auto</option><option value="forest">forest</option><option value="river">river</option><option value="fields">fields</option><option value="ocean">ocean</option><option value="desert">desert</option><option value="ice">ice</option><option value="war">war</option><option value="city">city</option><option value="cosmos">cosmos</option><option value="lab">lab</option></select></label><label id="st-style-w"><span data-i18n="styleLbl">الأسلوب</span> <select id="st-style" class="mini"><option value="panel">panel</option><option value="cine">cine</option><option value="pro">pro</option><option value="glass">glass</option><option value="classic">classic</option></select></label><label id="st-tone-w"><span data-i18n="toneLbl">الخلفية</span> <select id="st-tone" class="mini"><option value="auto">auto</option><option value="dark">dark</option><option value="light">light</option><option value="color">color</option></select></label><label id="st-res-w"><span data-i18n="res">الدقة</span> <select id="st-res" class="mini"><option value="2">×2</option><option value="1">×1</option><option value="3">×3</option></select></label><label id="st-audio-w" hidden><span data-i18n="music">الموسيقى</span> <select id="st-music" class="mini"></select><span class="mp-wrap"><button class="btn" type="button" id="st-mlist">🎧</button><div id="st-mpop" role="listbox" hidden></div></span></label><label id="st-amb-w" hidden><span data-i18n="ambLbl">أصوات الخلفية</span> <select id="st-amb" class="mini"></select><button class="btn" type="button" id="st-mprev" data-i18n="listen">استمع</button></label><label id="st-motion-w" hidden><span data-i18n="motionLbl">حركة الصور</span> <select id="st-motion" class="mini"></select></label><label id="st-dur-w" hidden><span data-i18n="durLbl">المدة</span> <select id="st-dur" class="mini"><option value="0">auto</option><option value="45">45</option><option value="60">60</option><option value="90">90</option><option value="120">120</option></select></label></div>
+    <div class="st-opts"><label id="st-size-w"><span data-i18n="size">المقاس</span> <select id="st-size" class="mini"></select></label><label id="st-lay-w" hidden><span id="st-lay-l">الشكل</span> <select id="st-lay" class="mini"></select></label><label id="st-theme-w"><span data-i18n="themeLbl">الطابع</span> <select id="st-theme" class="mini"><option value="auto">auto</option><option value="forest">forest</option><option value="river">river</option><option value="fields">fields</option><option value="ocean">ocean</option><option value="desert">desert</option><option value="ice">ice</option><option value="war">war</option><option value="city">city</option><option value="cosmos">cosmos</option><option value="lab">lab</option></select></label><label id="st-style-w"><span data-i18n="styleLbl">الأسلوب</span> <select id="st-style" class="mini"><option value="panel">panel</option><option value="nums">nums</option><option value="cine">cine</option><option value="pro">pro</option><option value="glass">glass</option><option value="classic">classic</option></select></label><label id="st-tone-w"><span data-i18n="toneLbl">الخلفية</span> <select id="st-tone" class="mini"><option value="auto">auto</option><option value="dark">dark</option><option value="light">light</option><option value="color">color</option></select></label><label id="st-res-w"><span data-i18n="res">الدقة</span> <select id="st-res" class="mini"><option value="2">×2</option><option value="1">×1</option><option value="3">×3</option></select></label><label id="st-audio-w" hidden><span data-i18n="music">الموسيقى</span> <select id="st-music" class="mini"></select><span class="mp-wrap"><button class="btn" type="button" id="st-mlist">🎧</button><div id="st-mpop" role="listbox" hidden></div></span></label><label id="st-amb-w" hidden><span data-i18n="ambLbl">أصوات الخلفية</span> <select id="st-amb" class="mini"></select><button class="btn" type="button" id="st-mprev" data-i18n="listen">استمع</button></label><label id="st-motion-w" hidden><span data-i18n="motionLbl">حركة الصور</span> <select id="st-motion" class="mini"></select></label><label id="st-dur-w" hidden><span data-i18n="durLbl">المدة</span> <select id="st-dur" class="mini"><option value="0">auto</option><option value="45">45</option><option value="60">60</option><option value="90">90</option><option value="120">120</option></select></label></div>
     <div class="st-photo" id="st-photo"></div>
     <div id="st-body"></div>
     <div class="st-actions" id="st-actions"></div>
@@ -1274,8 +1275,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1798808396"</script>
-<script src="local.js?v=1798808396"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1798825918"</script>
+<script src="local.js?v=1798825918"></script>
 <script>
 window.__m="start";const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
@@ -1337,7 +1338,7 @@ ar:{
   motionLbl:"حركة الصور",motions:{auto:"تلقائية حسب المشهد",calm:"اقتراب هادئ فقط",water:"ماء يتموّج",waterfall:"شلال",storm:"مطر وعاصفة",cyclone:"إعصار",birds:"طيور تعبر",fire:"نار ولهب",snow:"ثلج يتساقط",sand:"رمال وسراب",leaves:"أوراق وضوء",city:"أضواء ودخان مدينة"},
   ambLbl:"أصوات الخلفية",ambs:{none:"بلا أصوات إضافية",traffic:"زحمة سير وسيارات",market:"سوق وأصوات باعة",train:"قطار",factory:"مصنع وآلات",escape:"هروب: خطوات ونبض",sirens:"صفارات إنذار",storm:"عاصفة ورعد",birds:"عصافير",waves:"أمواج",wind:"ريح",rain:"مطر",fire:"نار"},durLbl:"المدة",durs:{0:"حسب المحتوى",45:"45 ثانية",60:"دقيقة",90:"دقيقة ونصف",120:"دقيقتان"},
   music:"الموسيقى",mtracks:{auto:"تلقائي حسب المادة",forest:"غابة الفجر",deep:"أعماق البحر",desert:"رمال الحجاز",ice:"الجليد الصامت",ash:"رماد الحرب",city:"نبض المدينة",nebula:"سديم",lab:"المختبر",rain:"مطر",elegy:"مرثية",hope:"أمل",tension:"توتر",tide:"المدّ",caravan:"قافلة",bayati:"ليل البياتي",rast:"صباح الراست",dusk:"غسق",docu:"وثائقي",report:"نشرة",drive:"اندفاع (إيقاع)",pulse2:"نبض سينمائي (إيقاع)",maqsum:"مقسوم (إيقاع شرقي)",nature:"أصوات الطبيعة فقط",none:"بلا صوت"},mstop:"أوقف",
-  toneLbl:"الخلفية",tones2:{auto:"تلقائي (داكنة موحدة)",dark:"داكنة",light:"فاتحة",color:"لون الموضوع"},styleLbl:"الأسلوب",styles:{panel:"اللوح الملوّن (مثل المنشورات)",cine:"مشاهد قصيرة (سينمائي، للفيديو)",pro:"صحفي حديث",glass:"زجاجي (تجريبي)",classic:"كلاسيكي (رسوم)"},
+  toneLbl:"الخلفية",tones2:{auto:"تلقائي (داكنة موحدة)",dark:"داكنة",light:"فاتحة",color:"لون الموضوع"},styleLbl:"الأسلوب",styles:{panel:"اللوح الملوّن (مثل المنشورات)",nums:"🔢 أرقام متحركة (تتصاعد)",cine:"مشاهد قصيرة (سينمائي، للفيديو)",pro:"صحفي حديث",glass:"زجاجي (تجريبي)",classic:"كلاسيكي (رسوم)"},
   themeLbl:"الطابع",themes:{auto:"تلقائي حسب الموضوع",river:"نهر وأراضٍ رطبة",fields:"حقول وزراعة",forest:"غابة",ocean:"بحر",desert:"صحراء",ice:"جليد",war:"حرب ونار",city:"مدينة",cosmos:"فضاء",lab:"مختبر"},
   manualBtn:"✍️ اكتب يدوياً",qBtn:"📨 أرسلها إلى Claude ليكتبها",qSaved:"حُفظت. يكتبها Claude أولاً حين تضغط «اكتب قطع اليوم» في نسخة Claude، ثم «زامن».",qNeedText:"الصق الخبر في خانة المادة الخام، أو رابطه في «رابط المصدر».",qBridgeHint:"أو اكتبها الآن: اضغط «١» فيُنسخ الطلب ويفتح Claude، الصق (Ctrl+V) وأرسل، ثم انسخ رده كاملاً وارجع واضغط «٢».",bridgeOpen:"١ · افتح Claude (الطلب منسوخ)",bridgeClip:"٢ · الصق رد Claude",advBtn:"⚙️ إعدادات متقدمة",clipFail:"لم أستطع قراءة الحافظة. الصق الرد في الخانة بنفسك (Ctrl+V) ثم «استعمل الرد».",bridgeBtn:"📋 عبر محادثة Claude",bridgeHelp:"انسخ الطلب، والصقه في أي محادثة مع Claude، ثم الصق رده هنا.",bridgeCopy:"انسخ الطلب",bridgePastePh:"الصق رد Claude هنا…",bridgeUse:"استعمل الرد",bridgeBad:"لم أجد في الرد مادة صالحة. الصق الرد كاملاً.",manualHelp:"اكتب المادة بنفسك. الحقول الفارغة لا تظهر في المادة.",mName:"اسم الكائن الراوي",mEmoji:"رمزه (إيموجي)",mHab:"موطنه",mHeadline:"العنوان",mPlace:"المكان",mCat:"الباب",mDispatch:"الرواية بلسان الكائن (افصل الفقرات بسطر فارغ)",mImpacts:"سلسلة الأثر (حلقة في كل سطر)",mFigures:"الأرقام (في كل سطر: الرقم | ماذا يقيس | المصدر)",mPreview:"اعرض المسودة",keyLbl:"مفتاح Anthropic API للكتابة الآلية (اختياري)",keySave:"احفظ",keyHelp:"يُحفظ في هذا المتصفح فقط. رصيده منفصل عن اشتراك Claude، والمادة الواحدة تكلّف سنتات قليلة.",needKey:"الكتابة الآلية هنا تحتاج مفتاح API (بالأسفل). أو اكتب يدوياً، أو استعمل «عبر محادثة Claude».",
   azLbl:"الأصوات الطبيعية (Azure Speech)",azSave:"احفظ وجرّب",azHelp:"المفتاح (Key 1) والمنطقة (Location/Region) من صفحة «Keys and Endpoint» في خدمة Speech على Azure. يُحفظان في هذا المتصفح فقط.",azTesting:"نجرّب الصوت…",azOk:"✓ تعمل. ستُقرأ المواد الآن بأصوات طبيعية.",azFail:"تعذّر الاتصال بـ Azure. تحقق من المفتاح والمنطقة.",azOff:"أُلغيت الأصوات الطبيعية، وعادت أصوات الجهاز.",
@@ -1403,7 +1404,7 @@ en:{
   motionLbl:"Photo motion",motions:{auto:"Auto, by scene",calm:"Slow push-in only",water:"Rippling water",waterfall:"Waterfall",storm:"Rain and storm",cyclone:"Cyclone",birds:"Birds flying past",fire:"Fire and flames",snow:"Falling snow",sand:"Sand and haze",leaves:"Leaves and light",city:"City lights and smoke"},
   ambLbl:"Background sounds",ambs:{none:"No extra sounds",traffic:"Traffic and cars",market:"Market and vendors",train:"Train",factory:"Factory and machines",escape:"Escape: footsteps and heartbeat",sirens:"Sirens",storm:"Storm and thunder",birds:"Birds",waves:"Waves",wind:"Wind",rain:"Rain",fire:"Fire"},durLbl:"Length",durs:{0:"Fits the content",45:"45 seconds",60:"1 minute",90:"1.5 minutes",120:"2 minutes"},
   music:"Music",mtracks:{auto:"Auto, by piece",forest:"Forest dawn",deep:"The deep",desert:"Hijaz sands",ice:"Silent ice",ash:"Ashes of war",city:"City pulse",nebula:"Nebula",lab:"The lab",rain:"Rain",elegy:"Elegy",hope:"Hope",tension:"Tension",tide:"The tide",caravan:"Caravan",bayati:"Bayati night",rast:"Rast morning",dusk:"Dusk",docu:"Documentary",report:"Bulletin",drive:"Drive (rhythm)",pulse2:"Cinematic pulse (rhythm)",maqsum:"Maqsum (Arabic rhythm)",nature:"Nature sounds only",none:"Silent"},mstop:"Stop",
-  toneLbl:"Background",tones2:{auto:"Auto (one dark tone)",dark:"Dark",light:"Light",color:"Subject colour"},styleLbl:"Style",styles:{panel:"Colour panel (like the posts)",cine:"Short scenes (cinematic, video)",pro:"Modern editorial",glass:"Glass (trial)",classic:"Classic (illustrated)"},
+  toneLbl:"Background",tones2:{auto:"Auto (one dark tone)",dark:"Dark",light:"Light",color:"Subject colour"},styleLbl:"Style",styles:{panel:"Colour panel (like the posts)",nums:"🔢 Moving numbers (counting up)",cine:"Short scenes (cinematic, video)",pro:"Modern editorial",glass:"Glass (trial)",classic:"Classic (illustrated)"},
   themeLbl:"Theme",themes:{auto:"Auto, by subject",river:"River & wetland",fields:"Fields & farming",forest:"Forest",ocean:"Sea",desert:"Desert",ice:"Ice",war:"War & fire",city:"City",cosmos:"Space",lab:"Lab"},
   manualBtn:"✍️ Write it myself",qBtn:"📨 Send it to Claude to write",qSaved:"Saved. Claude writes it first when you press “Write today's pieces” in the Claude copy, then “Sync”.",qNeedText:"Paste the news into the raw material box, or its link under «Source link».",qBridgeHint:"Or write it now: press “1” to copy the request and open Claude, paste (Ctrl+V) and send, then copy the whole reply, come back and press “2”.",bridgeOpen:"1 · Open Claude (request copied)",bridgeClip:"2 · Paste Claude's reply",advBtn:"⚙️ Advanced settings",clipFail:"Couldn't read the clipboard. Paste the reply into the box yourself (Ctrl+V), then “Use the reply”.",bridgeBtn:"📋 Via a Claude chat",bridgeHelp:"Copy the request, paste it into any Claude chat, then paste the reply here.",bridgeCopy:"Copy the request",bridgePastePh:"Paste Claude's reply here…",bridgeUse:"Use the reply",bridgeBad:"No usable piece found in the reply. Paste the whole reply.",manualHelp:"Write the piece yourself. Empty fields are left out.",mName:"Narrator species",mEmoji:"Its emoji",mHab:"Its habitat",mHeadline:"Headline",mPlace:"Place",mCat:"Section",mDispatch:"The story in the creature's voice (blank line between paragraphs)",mImpacts:"Chain of impact (one link per line)",mFigures:"Figures (each line: number | what it measures | source)",mPreview:"Show the draft",keyLbl:"Anthropic API key for automatic writing (optional)",keySave:"Save",keyHelp:"Stored in this browser only. Billed separately from the Claude plan; a piece costs a few cents.",needKey:"Automatic writing here needs an API key (below). Or write it yourself, or use “Via a Claude chat”.",
   azLbl:"Natural voices (Azure Speech)",azSave:"Save and test",azHelp:"Key 1 and Location/Region from the “Keys and Endpoint” page of your Speech resource on Azure. Stored in this browser only.",azTesting:"Testing the voice…",azOk:"✓ Working. Pieces will now be read with natural voices.",azFail:"Couldn't reach Azure. Check the key and region.",azOff:"Natural voices turned off; back to device voices.",
@@ -2592,10 +2593,161 @@ function panelSlides(i,W,H,target,forCover=false){const en=CL==="en",u=Math.min(
   if(forCover)return S;
   if(target){const tot=S.reduce((a,x)=>a+x.d,0),k=Math.min(1.6,Math.max(.85,target/tot));S.forEach(x=>x.d*=k)}
   return S}
-window.__m=8;function slidesFor(i,W,H,forVideo,target=0){
+/* ---------- «أرقام متحركة» video (1 Jan 2027, approved by the editor after the hammerhead and Puncak Jaya samples) ----------
+   The piece's own figures grow in front of the viewer, no AI: the photo and the title stay, one number per scene counts up with the
+   shape its meaning asks for. Two families: «rise» (counter with a bar, two bars, an axis, or a curve over years) and «dots».
+   Nothing is invented: a curve is drawn only from years and values the editor typed, or from two dated values in the figure itself
+   (dashed, because the path between them is unknown). The texts are edited under the preview (numText on the piece). */
+let NUM_AUTO={};
+const NUMSTY=()=>{const s=$("#st-style");return stMode==="video"&&!!s&&s.value==="nums"};
+const numOv=()=>((stItem&&stItem.numText)||{})[cLang()]||{};
+const NM_N="\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?(?!\\d)|\\d+(?:\\.\\d+)?",NM_V=s=>parseFloat(String(s).replace(/,/g,"")),NM_DIG=s=>String(s||"").replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/٪/g,"%").replace(/٫/g,".").replace(/[\u2066-\u2069\u200e\u200f]/g,"");
+const NM_MAG=m=>/تريليون|trillion/i.test(m)?1e12:/مليار|billion/i.test(m)?1e9:/مليون|ملايين|million/i.test(m)?1e6:/ألف|آلاف|thousand/i.test(m)?1e3:1;
+/* things a dot cannot stand for: measures, money, rates; and people who died are never turned into dots */
+const NM_NODOT=/^(ليرة|روبية|لتر|م³|م²|كم²|كم\b|كغ|رطل|أرطال|وحدة|ديسيبل|ضعف|فولت|غرام|قدم|أقدام|ميل|بالمئة|درهم|ريال|جنيه|يوان|بوصة|أسبوع|أسابيع|شهر|أشهر|شهراً|قرن|عقود|قرون|liters?|litres?|lira|rupees?|decibels?|index|pounds?|cubic|square|sq|weeks?|months?|decades?|centur|centimet|millimet|nautical|consecutive|times|riyal|dirham|yuan|°)/i;
+const NM_DEAD=/جثة|جثث|قتيل|قتلى|وفاة|وفيات|ضحية|ضحايا|مفقود|شهيد|شهداء|deaths?\b|dead\b|killed|victims?|missing|bodies|fatalit/i;
+const NM_DOWN=/تراجع|انخفا|انخفض|خفض|نقص|أقل|فقد|خسار|\bdeclin|\bdrop|\bfell\b|\bfalls?\b|\breduc|\bloss|\blost\b|\bless\b|\bfewer\b|\blower\b|\bdecreas|\bdown\b/i,NM_UP=/زيادة|ارتفاع|ارتفع|نمو|أعلى|أكثر|increase|rise|rose|growth|higher|more|surge|jump/i;
+window.__m=8;function numSeries(t){const out=[];for(const m of NM_DIG(t).matchAll(new RegExp("(\\d{3,4})\\s*[:=]\\s*("+NM_N+")","g")))out.push([+m[1],NM_V(m[2])]);out.sort((a,b)=>a[0]-b[0]);return out.length>1&&out[0][0]<out[out.length-1][0]?out:null}
+function numParse(f){const v=NM_DIG(f.value).trim(),lab=NM_DIG(f.label),flat=v.replace(/\([^)]*\)/g," ").replace(/\s+/g," ").trim(),N="("+NM_N+")",R=(s,t=flat)=>new RegExp(s,"i").exec(t);
+  const ser=numSeries(f.series);if(ser)return{k:"curve",pts:ser,to:ser[ser.length-1][1],txt:v};
+  const PRE="(?:(?:"+LAY_PRE+")\\s+)*",mg="\\s*(%|"+LAY_MAG+")?";let m;
+  /* from a to b: a change, drawn over its years when the label names them */
+  m=R("(?:^|\\s)(?:من|from)\\s+"+PRE+N+mg+"(?:\\s+[^\\s\\d]+){0,3}?\\s+(?:إلى|to)\\s+"+PRE+N+mg+"(?![\\d.])");
+  if(m){const a=NM_V(m[1])*(m[2]&&m[2]!=="%"?NM_MAG(m[2]):1),b=NM_V(m[3])*(m[4]&&m[4]!=="%"?NM_MAG(m[4]):1),ym=/(?:بين|من|between|from)?\s*\b(1[89]\d\d|20\d\d)\s*(?:[–—-]|و|إلى|and|to)\s*(20\d\d|1[89]\d\d)\b/i.exec(lab),y=ym&&+ym[2]>+ym[1]?[+ym[1],+ym[2]]:[];
+    if(a!==b&&!(!m[2]&&m[4]&&m[4]!=="%"))return y.length===2?{k:"curve",pts:[[y[0],a],[y[1],b]],two:1,to:b,pct:m[4]==="%",txt:v}:{k:"bars",a,b,pct:m[4]==="%",txt:v,chg:1}}
+  m=R(N+mg+"[^\\d]*?\\s(?:مقابل|بدلا[ًً]? من|بدلاً من|versus|vs\\.?|against|compared with|instead of)\\s+"+PRE+N+mg);
+  if(m){const a=NM_V(m[1])*NM_MAG(m[2]||""),b=NM_V(m[3])*NM_MAG(m[4]||"");if(a!==b)return{k:"bars",a,b,pct:m[2]==="%",txt:v}}
+  m=R("(?:^|\\s)"+N+"\\s*%?\\s*(?:[–—-]|إلى|و|to|and)\\s*"+N+"(\\s*%)?",flat.replace(/^(بين|between)\s+/i,""));
+  const isY=x=>/^(1[89]|20)\d\d$/.test(x);if(m&&NM_V(m[2])>NM_V(m[1])&&!(isY(m[1])&&isY(m[2]))&&!/[،,]\s*$/.test(flat.slice(0,flat.indexOf(m[2]))))return{k:"range",a:NM_V(m[1]),b:NM_V(m[2]),pct:!!m[3],txt:v};
+  /* a of b: only when both count the same thing (5 species from 27 specimens is no share) */
+  m=R("^"+PRE+N+"\\s+(?:([^\\s\\d]+)\\s+)?(?:من أصل|من بين|من|out of|of)\\s+(?:the\\s+)?"+N+"(?!\\s*%)(?:\\s+([^\\s\\d]+))?");
+  if(m){const a=NM_V(m[1]),b=NM_V(m[3]),st=w=>String(w||"").replace(/[^\p{L}]/gu,"").slice(0,3);if(b>a&&b<1800&&a%1===0&&b%1===0&&(!m[2]||!m[4]||st(m[2])===st(m[4])))return{k:"share",a,b,to:a,...numHead(v)}}
+  const h=numHead(v);if(!h||(flat.match(/%/g)||[]).length>1)return{k:"text",txt:v};
+  /* a date is not a quantity: it never counts up from zero */
+  if(!h.pct&&!h.mag&&/^(1[89]|20)\d\d$/.test(h.num)&&(!h.rest||/عام|سنة|موعد|تاريخ|\b(year|date|by|since|deadline)\b/i.test(h.rest)))return{k:"text",txt:v};
+  /* only the words of the value itself decide between a level, a rise and a loss; a label is too loose for that */
+  if(h.pct){const t=(" "+h.rest+" ").replace(new RegExp("(^|\\s)(أكثر من|more than|over|up to)(?=\\s)","gi")," "),own=/^\s*(من|of)\s/i.test(t),dn=!own&&NM_DOWN.test(t),up=!own&&!dn&&(NM_UP.test(t)||/^\+/.test(v));
+    if(up)return{k:"grow",...h};if(!own&&!dn&&NM_UP.test(lab)&&!h.rest)return{k:"axis",...h};return h.n<=100?{k:"pct",dn,...h}:{k:"axis",...h}}
+  const ow=h.lead&&!h.mag&&h.n%1===0&&new RegExp("^(?:من أصل|من بين|out of|of(?: the)?)\\s+"+N+"(?=[\\s،,])","i").exec(lab);if(ow&&NM_V(ow[1])>h.n&&NM_V(ow[1])<1800&&!NM_DEAD.test(v+" "+lab))return{k:"share",a:h.n,b:NM_V(ow[1]),...h};
+  const tot=h.n*NM_MAG(h.mag||""),noun=h.rest.replace(/^(of|من)\s+/i,"");
+  const dot=h.lead&&tot>=2&&(h.mag||h.n%1===0)&&noun&&!/[$€£]/.test(h.num)&&!LAY_NOUNIT.test(noun)&&!NM_NODOT.test(noun)&&!/\b(pounds?|lira|reais|rupees?|dollars?|euros?)\b|ليرة|روبية|دولار|يورو/i.test(noun)&&!NM_DEAD.test(v+" "+lab);
+  return{k:dot?"count":"axis",tot,...h}}
+/* «نحو 15 مليون بذرة» → the part that counts up, and the words around it */
+function numHead(v){const m=new RegExp("((?:US|A|C)?[$€£])?("+NM_N+")\\s*(%)?(?:\\s*("+LAY_MAG+")(?=[\\s،,.)]|$))?","i").exec(v);if(!m)return null;
+  const before=v.slice(0,m.index).trim(),after=v.slice(m.index+m[0].length).trim(),pre=new RegExp("^(?:(?:"+LAY_PRE+"|only|just|roughly|some|[≈~≥≤+])\\s*)+$","i").test(before)?before:"",cut=before.replace(/\s+(?:ب?نحو|بأكثر من|about|by|of|to|nearly|over)$/i,"");
+  return{pre,num:(m[1]||"")+m[2]+(m[3]||""),n:NM_V(m[2]),to:NM_V(m[2]),pct:!!m[3],mag:m[4]||"",lead:!before||!!pre,/* a number in the middle of the words: the whole phrase stays under it */rest:(pre||!before?after:after.replace(/[.،,]/g,"")?v:cut).replace(/\s+/g," ").trim()}}
+const numFmt=(x,dec=0)=>Number(x).toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+const numDec=x=>Math.min(3,(String(+Number(x).toFixed(3)).split(".")[1]||"").length);
+/* the two families and the automatic choice: what the figure says first, and never the same drawing twice running */
+function numKind(P,want,used){const can={curve:["curve"],bars:["bars"],range:["range"],share:["dots","bar"],pct:["bar","dots"],grow:["bars"],count:["dots","arc","axis"],axis:["axis","arc"],text:["text"]}[P.k],fam=k=>k==="dots"?"dots":"rise";
+  if(want==="dots"||want==="rise"){const c=can.find(k=>fam(k)===want);if(c)return c}
+  return can.find(k=>!used.includes(k))||can.find(k=>k!==used[used.length-1])||can[0]}
+function numItems(i){const O=numOv().n||{},F=(i.figures||[]).slice(0,6).map((f,k)=>({key:String(k),value:String((f&&f.value)||"").trim(),label:String((f&&f.label)||"").trim(),source:String((f&&f.source)||"").trim()}));F.push({key:"x",value:"",label:"",source:"",own:1});
+  let auto=0;return F.map(f=>{const o=O[f.key]||{},dig=/[\d٠-٩]/.test(f.value),dOn=dig&&auto<3;if(dOn)auto++;
+    return{...f,autoV:f.value,autoL:f.label,autoOn:dOn,on:"on" in o?!!o.on:dOn,...("value" in o?{value:o.value}:{}),...("label" in o?{label:o.label}:{}),kind:o.kind||"auto",series:o.series||""}})}
+function numSlides(i,W,H,target){const en=CL==="en",u=Math.min(W,H)/1080,wide=W/H>1.4,tall=H/W>1.7,sq=!wide&&H/W<1.1,col=PANEL_COL[i.category]||PANEL_COL[stItem&&stItem.category]||"#2F5D1D",O=numOv();
+  const pL=wide?0:(tall?110:64)*u,pR=wide?0:(tall?(en?190:220):64)*u,TOP=tall?130*u:0,BOT=tall?460*u:44*u,X0=wide?W/2-56*u:(en?W-pL:W-pR),MW=wide?W/2-112*u:W-pL-pR;
+  const PHH=wide?H:sq?H*.29:tall?H*.31:H*.375,LX=en?CWd-X0:X0-MW; /* LX: the left edge on screen, whatever the language */
+  const F=(w,px)=>`${en?Math.min(w,700):w} ${px}px ${FDf()}`,FS=(w,px)=>`${w} ${px}px ${FBf()}`,INK="#F6EFDD",DIM="rgba(246,239,221,.78)",OFF="rgba(246,239,221,.17)",ACC=["#8FD3F4","#F2B84B","#FF9478","#A8D99A"];
+  const mc=CMC||(CMC=document.createElement("canvas").getContext("2d")),cl=x=>Math.max(0,Math.min(1,x)),ez=x=>1-Math.pow(1-cl(x),3);
+  const ms=(t,fs,o)=>txt(mc,t,{x:X0,y:0,maxW:MW,font:o.font(fs),color:"#fff",lh:fs*(o.lh||1.4),maxLines:o.lines||3,measure:true});
+  const hook=("hook" in O?O.hook:(i.headline||""))||"",link=pLink(i.id?i:stItem),CP=coverPair(),main=CP.main||stNarr||stPhoto,other=[stPhoto,stNarr].find(x=>x&&x!==main)||null;
+  const credOf=img=>{let c=img===stPhoto?((en&&i.imageCredit)||(stItem&&stItem.imageCredit)||""):img===stNarr?(stItem.__narrCredit||""):"";return en?enCr(c):String(c||"")};
+  const photo=(ctx,img,a)=>{if(!img||a<=0)return;ctx.save();ctx.globalAlpha*=a;const x=wide&&!en?W/2:0,y=TOP,w=wide?W/2:W,h=PHH,iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+    ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+    /* fill the strip, but never cut more than about a third of the picture: a tall photo is shown smaller instead */
+    const cov=Math.max(w/iw,h/ih),fit=Math.min(w/iw,h/ih),sc=Math.min(cov,fit/.64),z=1+.04*Math.min(1,((MOTION&&MOTION.t)||0)/30),dw=iw*sc*z,dh=ih*sc*z;ctx.fillStyle="rgba(0,0,0,.25)";ctx.fillRect(x,y,w,h);if(dw<w-2){const E=edgeCols(img);if(E){const g0=ctx.createLinearGradient(x,0,x+w,0);g0.addColorStop(.3,E.left);g0.addColorStop(.7,E.right);ctx.fillStyle=g0;ctx.fillRect(x,y,w,h);ctx.fillStyle="rgba(5,12,16,.3)";ctx.fillRect(x,y,w,h)}}ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)*.28,dw,dh);
+    const g=ctx.createLinearGradient(0,y,0,y+110*u);g.addColorStop(0,"rgba(0,0,0,.6)");g.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=g;ctx.fillRect(x,y,w,110*u);
+    const c=credOf(img);if(c){ctx.direction="ltr";ctx.textAlign="left";ctx.textBaseline="alphabetic";let z=18*u,ls;/* the licence is never cut: a long credit gets smaller, then a second line */for(;;){ctx.font=FS(500,z);ls=wrap(ctx,"📷 "+c,w-60*u);if(ls.length===1||z<14*u)break;z*=.96}ls=ls.slice(0,3);const lh=z*1.5,tw=Math.max(...ls.map(t=>ctx.measureText(t).width)),bh=ls.length*lh+8*u;ctx.fillStyle="rgba(0,0,0,.62)";ctx.beginPath();ctx.roundRect(x+12*u,y+h-bh-10*u,tw+18*u,bh,4*u);ctx.fill();ctx.fillStyle="#fff";ls.forEach((t,n)=>ctx.fillText(t,x+21*u,y+h-bh-10*u+lh*(n+.82)))}ctx.restore()};
+  const line=(ctx,x1,y1,x2,y2,c,w,dash)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap="round";ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([])};
+  const lb=(ctx,t,x,y,fs,c,al,w=600)=>{ctx.font=FS(w,fs);ctx.fillStyle=c;ctx.direction=/[\u0600-\u06FF]/.test(t)?"rtl":"ltr";ctx.textAlign=al;ctx.textBaseline="alphabetic";ctx.fillText(t,x,y)};
+  const hfs0=(wide?46:tall?46:50)*u*(en?.86:1);
+  const base=(ctx,img,prev,tau)=>{ctx.fillStyle=col;ctx.fillRect(0,0,W,H);const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"rgba(5,12,16,.42)");g.addColorStop(1,"rgba(5,12,16,.72)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    const x=cl(tau/.7);if(prev&&prev!==img&&x<1)photo(ctx,prev,1);photo(ctx,img,prev&&prev!==img?x:1);panelLogo(ctx,wide&&!en?W-40*u:wide?W-40*u:X0,TOP+58*u,36*u,en)};
+  /* title and link stay through the whole video; only the number changes under them */
+  const hTop=wide?64*u:TOP+PHH+26*u,hOpt={font:f=>F(800,f),lh:en?1.24:1.38,lines:3};let hfs=hfs0;while(ms(hook,hfs,{...hOpt,lines:9})>hfs*hOpt.lh*(tall||wide?3.1:2.1)&&hfs>hfs0*.66)hfs*=.95;
+  const hH=hook?ms(hook,hfs,hOpt):0,yb=H-BOT,linkY=yb-14*u;
+  const chrome=ctx=>{if(hook)txt(ctx,hook,{x:X0,y:hTop+hfs*1.02,maxW:MW,font:F(800,hfs),color:INK,lh:hfs*hOpt.lh,maxLines:3});ctx.font=FS(600,28*u);ctx.direction="ltr";ctx.textAlign="center";ctx.fillStyle="#F2B84B";ctx.fillText(link,LX+MW/2,linkY)};
+  const body0=hTop+hH+18*u,body1=yb-64*u;
+  /* the shapes; all measured in the free box under the words */
+  const draw={
+    dots(ctx,P,q,c,bx){const[x,y,w,h]=bx;let N,on,leg="";if(P.k==="share"){const s=P.b<=240?1:Math.ceil(P.b/200);N=Math.round(P.b/s);on=Math.round(P.a/s);if(s>1)leg=s}else if(P.k==="pct"){N=100;on=Math.round(P.n);leg="%"}
+      else{let s=1;if(P.tot>120){const p=Math.pow(10,Math.floor(Math.log10(P.tot/120)));s=[1,2,5,10].map(k=>k*p).find(k=>P.tot/k<=120)||10*p}N=on=Math.max(1,Math.round(P.tot/s));if(s>1)leg=s}
+      const lh=leg?40*u:0,hh=h-lh;let s=Math.min(104*u,Math.sqrt(w*hh/N)*1.25),cols;for(;;){cols=Math.min(N,Math.floor(w/s));if(cols&&Math.ceil(N/cols)*s<=hh)break;s*=.97}
+      if(N===100&&P.k==="pct"){for(const k of [25,20,10])if(w/k*(100/k)<=hh){cols=k;s=Math.min(104*u,w/k);break}else{const s2=Math.min(w/k,hh/(100/k));if(k===25||s2>s){cols=k;s=s2}}}
+      const rows=Math.ceil(N/cols),ox=(w-cols*s)/2,oy=Math.max(0,(hh-rows*s)/2);
+      for(let k=0;k<N;k++){const r=Math.floor(k/cols),cc=k%cols,X=x+ox+(en?cc:cols-1-cc)*s+s/2,Y=y+oy+r*s+s/2,a=ez((q*on-k)/Math.max(1,on*.04)),lit=k<on&&a>0,full=P.k==="count";
+        if(!lit){if(full)continue;ctx.fillStyle=P.dn?"rgba(246,239,221,.62)":OFF;ctx.beginPath();ctx.arc(X,Y,s*.33,0,7);ctx.fill();continue}
+        ctx.save();ctx.fillStyle=c;ctx.beginPath();ctx.arc(X,Y,s*(full?.16+.17*a:.33),0,7);ctx.fill();ctx.restore()}
+      if(leg)lb(ctx,leg==="%"?(en?"Each dot is 1%":"كل نقطة = 1%"):(en?"Each dot is ":"كل نقطة = ")+numFmt(leg),x+w/2,y+h-6*u,24*u,DIM,"center",500)},
+    bar(ctx,P,q,c,bx){const[x,y,w,h]=bx,bh=Math.min(84*u,h*.4),by=y+(h-bh)/2-16*u,v=(P.k==="share"?P.a/P.b:P.n/100)*q,L=Math.max(0,w*v);ctx.fillStyle=OFF;ctx.beginPath();ctx.roundRect(x,by,w,bh,bh/2);ctx.fill();
+      ctx.save();ctx.beginPath();ctx.roundRect(x,by,w,bh,bh/2);ctx.clip();if(P.dn){/* a loss: the lost part is taken from the far end, in the colour of the number */ctx.fillStyle="rgba(246,239,221,.62)";ctx.fillRect(x,by,w,bh);ctx.fillStyle=c;ctx.fillRect(en?x+w-L:x,by,L,bh)}else{ctx.fillStyle=c;ctx.fillRect(en?x:x+w-L,by,L,bh)}ctx.restore();
+      const T=P.dn?[]:P.k==="share"?[0,P.b]:[0,50,100];T.forEach(t=>{const r=t/(P.k==="share"?P.b:100),X=en?x+w*r:x+w-w*r;lb(ctx,numFmt(t)+(P.k==="pct"?"%":""),X,by+bh+38*u,24*u,DIM,r===0?(en?"left":"right"):r===1?(en?"right":"left"):"center")})},
+    bars(ctx,P,q,c,bx){const[x,y,w,h]=bx;let a=P.a,b=P.b,ta,tb,sf=P.pct?"%":"";if(P.k==="grow"){a=100;b=100+P.n;ta=en?"Baseline":"الأصل";tb=en?"With the rise":"بعد الزيادة";sf="%"}else if(P.chg){ta=en?"Before":"من";tb=en?"After":"إلى"}
+      const bh=Math.min(74*u,h*.27),gp=Math.min(50*u,h*.16),y0=y+(h-2*bh-gp)/2+8*u,mx=Math.max(a,b),room=210*u,dec=Math.max(numDec(a),numDec(b));[[a,y0,1,"rgba(246,239,221,.62)",ta],[b,y0+bh+gp,2,c,tb]].forEach(([v,yy,n,cc,t])=>{
+        const qq=n===1?ez(q*2.6):ez((q-.3)/.7),cur=n===2&&P.chg?a+(b-a)*qq:v*qq,L=Math.max(6*u,(w-room)*cur/mx);if(n===2&&q<.28)return;ctx.fillStyle=cc;ctx.beginPath();ctx.roundRect(en?x:x+w-L,yy,L,bh,8*u);ctx.fill();
+        lb(ctx,numFmt(cur,qq<1&&mx>50?0:dec)+sf,en?x+L+16*u:x+w-L-16*u,yy+bh*.5+14*u,40*u,cc===c?c:INK,en?"left":"right",700);if(t)lb(ctx,t,en?x:x+w,yy-9*u,22*u,DIM,en?"left":"right",500)})},
+    axis(ctx,P,q,c,bx){const[x,y,w,h]=bx,Y=y+h*.5,x1=en?x+10*u:x+w-10*u,x2=en?x+w-30*u:x+30*u,X=x1+(x2-x1)*q;line(ctx,x1,Y,x2,Y,OFF,6*u);for(let k=0;k<=10;k++){const t=x1+(x2-x1)*k/10;line(ctx,t,Y+20*u,t,Y+(k%5?30:38)*u,"rgba(246,239,221,.4)",2*u)}
+      line(ctx,x1,Y,X,Y,c,14*u);ctx.fillStyle=c;ctx.strokeStyle=INK;ctx.lineWidth=4*u;ctx.beginPath();ctx.arc(X,Y,17*u,0,7);ctx.fill();ctx.stroke();lb(ctx,"0",x1,Y+72*u,24*u,DIM,"center");const d=numDec(P.n);if(q>.985)lb(ctx,numFmt(P.n,d)+(P.pct?"%":"")+(P.mag?" "+P.mag:""),x2+(P.mag?(en?30:-10)*u:0),Y+72*u,24*u,DIM,P.mag?(en?"right":"left"):"center")},
+    arc(ctx,P,q,c,bx){const[x,y,w,h]=bx,R=Math.min(w/2-60*u,h-70*u),X=x+w/2,Y=y+(h+R)/2-14*u,A=Math.PI,a0=en?A:2*A,a1=en?A+A*q:2*A-A*q,lw=Math.min(46*u,R*.24);ctx.lineCap="butt";ctx.lineWidth=lw;ctx.strokeStyle=OFF;ctx.beginPath();ctx.arc(X,Y,R-lw/2,A,2*A);ctx.stroke();
+      ctx.strokeStyle=c;ctx.beginPath();ctx.arc(X,Y,R-lw/2,a0,a1,!en);ctx.stroke();const nx=X+Math.cos(a1)*(R-lw*1.35),ny=Y+Math.sin(a1)*(R-lw*1.35);line(ctx,X,Y-4*u,nx,ny,INK,5*u);ctx.fillStyle=INK;ctx.beginPath();ctx.arc(X,Y-4*u,11*u,0,7);ctx.fill();
+      lb(ctx,"0",en?X-R+lw/2:X+R-lw/2,Y+32*u,24*u,DIM,"center");if(q>.985)lb(ctx,numFmt(P.n,numDec(P.n))+(P.pct?"%":"")+(P.mag?" "+P.mag:""),en?X+R-lw/2:X-R+lw/2,Y+32*u,24*u,DIM,"center")},
+    range(ctx,P,q,c,bx){const[x,y,w,h]=bx,Y=y+h*.5,top=P.b*1.12,at=v=>en?x+10*u+(w-20*u)*v/top:x+w-10*u-(w-20*u)*v/top,sf=P.pct?"%":"",q1=ez(q*2),q2=ez((q-.5)*2),d=Math.max(numDec(P.a),numDec(P.b)),B=P.a+(P.b-P.a)*q2;line(ctx,at(0),Y,at(top),Y,OFF,6*u);
+      line(ctx,at(0),Y,at(P.a*q1),Y,"rgba(246,239,221,.5)",6*u);if(q2>0)line(ctx,at(P.a),Y,at(B),Y,c,20*u);ctx.fillStyle=c;ctx.beginPath();ctx.arc(at(P.a*q1),Y,15*u,0,7);ctx.fill();if(q2>0){ctx.beginPath();ctx.arc(at(B),Y,15*u,0,7);ctx.fill()}
+      const far=Math.abs(at(P.a)-at(P.b))>130*u;lb(ctx,numFmt(P.a*q1,q1<1&&P.a>20?0:d)+sf,at(P.a*q1),Y+(far?66:-36)*u,38*u,INK,"center",700);if(q2>0)lb(ctx,numFmt(B,q2<1&&P.b>20?0:d)+sf,at(B),Y+66*u,38*u,c,"center",700);lb(ctx,"0",at(0),Y+62*u,24*u,DIM,"center")},
+    /* time always runs left to right, also in Arabic */
+    curve(ctx,P,q,c,bx){const[x,y,w,h]=bx,K=P.pts,ya=K[0][0],yz=K[K.length-1][0],mx=Math.max(...K.map(k=>k[1])),x0=x+84*u,x1=x+w-26*u,y0=y+h-44*u,y1=y+22*u,px=t=>x0+(x1-x0)*(t-ya)/(yz-ya),py=v=>y0-(y0-y1)*v/mx,now=ya+(yz-ya)*q,v=numAt(K,now),d=mx<10?1:0;
+      [0,.5,1].forEach(g=>{line(ctx,x0,py(mx*g),x1,py(mx*g),g?"rgba(246,239,221,.15)":"rgba(246,239,221,.5)",2*u);lb(ctx,numFmt(mx*g,d||(mx*g%1?1:0))+(P.pct?"%":""),x0-14*u,py(mx*g)+8*u,20*u,DIM,"right")});
+      const T=K.length<=3?K.map(k=>k[0]):[ya,Math.round((ya+yz)/2),yz];T.forEach((t,n)=>lb(ctx,String(t),px(t),y0+34*u,22*u,now>=t?INK:DIM,n===0?"center":n===T.length-1?"center":"center"));
+      const pts=[...K.filter(k=>k[0]<now),[now,v]].map(k=>[px(k[0]),py(k[1])]);ctx.save();ctx.globalAlpha*=P.two?.1:.2;ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x0,y0);pts.forEach(p=>ctx.lineTo(...p));ctx.lineTo(px(now),y0);ctx.fill();ctx.restore();
+      ctx.strokeStyle=c;ctx.lineWidth=7*u;ctx.lineJoin="round";ctx.lineCap="round";ctx.setLineDash(P.two?[4*u,16*u]:[]);ctx.beginPath();pts.forEach((p,n)=>n?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke();ctx.setLineDash([]);
+      K.forEach(k=>{if(k[0]<=now){ctx.fillStyle=INK;ctx.beginPath();ctx.arc(px(k[0]),py(k[1]),7*u,0,7);ctx.fill()}});ctx.fillStyle=c;ctx.strokeStyle=INK;ctx.lineWidth=3*u;ctx.beginPath();ctx.arc(px(now),py(v),13*u,0,7);ctx.fill();ctx.stroke()},
+    text(){}};
+  const numAt=(K,y)=>{for(let n=1;n<K.length;n++)if(y<=K[n][0]){const a=K[n-1],b=K[n];return a[1]+(b[1]-a[1])*(y-a[0])/((b[0]-a[0])||1)}return K[K.length-1][1]};
+  const S=[],its=numItems(i).filter(f=>f.on&&/[\d٠-٩]/.test(f.value+f.series)).slice(0,6),used=[];let pimg=null;
+  its.forEach((f,n)=>{const P=numParse(f),kind=numKind(P,f.kind,used),c=P.dn?ACC[2]:ACC[n%4],key="num"+n,img=sceneImgs[key]||(n%2&&other?other:main),pv=pimg;used.push(kind);pimg=img;
+    const big=P.num!=null?[P.pre,P.num,P.mag].filter(Boolean).join(" "):"",rest=P.num!=null?P.rest:P.txt||f.value,head=P.k==="curve";
+    const s={key,own:1,nums:1,d:Math.max(5.2,cWords(rest+" "+f.label)/2.6+3.2)+(head&&!P.two?4:0)};
+    s.draw=ctx=>{const still=!MOTION,tau=still?99:MOTION.pp*s.d,cnt=Math.min(s.d*.55,head&&!P.two?9:3.4),q=still?1:head?cl((tau-.35)/cnt):ez((tau-.25)/cnt),al=still?1:(n?cl(tau/.35):1)*cl((s.d-tau)/.3);
+      base(ctx,img,still?null:pv,still?9:tau);chrome(ctx);ctx.save();ctx.globalAlpha*=al;
+      /* the words shrink together until the drawing has its room */
+      const gMin=(kind==="text"?0:kind==="axis"?130:kind==="arc"?250:kind==="bar"?150:sq?170:210)*u;let k=1,hN,hR,hL,hS;const fN=()=>(head?100:118)*u*k,fR=()=>42*u*k,fL=()=>28*u*Math.max(.86,k),RO={font:x=>F(800,x),lh:1.32,lines:3},LO={font:x=>FS(400,x),lh:1.42,lines:3},src=f.source?(en?"Source: ":"المصدر: ")+f.source:"";
+      const lay=()=>{hN=big||head||kind==="range"?fN()*1.12:0;hR=rest?ms(rest,fR(),RO)+4*u:0;hL=f.label?ms(f.label,fL(),LO)+4*u:0;hS=src?34*u:0;return hN+hR+hL+hS};while(lay()>body1-body0-gMin&&k>.5)k*=.95;
+      let y=body0;if(kind==="text"||kind==="axis")y+=Math.max(0,(body1-body0-lay()-(kind==="axis"?230*u:0))*.35);
+      if(big){let t=countUp(P.num,still?1:q);if(!still&&q>=1)t=P.num;let fs=fN();const show=[P.pre,t,P.mag].filter(Boolean).join(" ");ctx.font=FS(700,fs);const fw=ctx.measureText(big).width;if(fw>MW)fs*=MW/fw;txt(ctx,show,{x:X0,y:y+fN()*.9,maxW:MW*2,font:FS(700,fs),color:c,lh:fs,maxLines:1})}
+      else if(head){const K=P.pts,now=K[0][0]+(K[K.length-1][0]-K[0][0])*q,v=q>=1?P.to:numAt(K,now),mx=Math.max(...K.map(z=>z[1])),d=q>=1?numDec(P.to):mx<20?1:0,fs=fN();lb(ctx,numFmt(v,d)+(P.pct?"%":""),en?LX:LX+MW,y+fs*.9,fs,c,en?"left":"right",700);lb(ctx,String(Math.round(now)),en?LX+MW:LX,y+fs*.9,fs*.62,INK,en?"right":"left",600)}
+      else if(kind==="range"){const fs=fN(),d=Math.max(numDec(P.a),numDec(P.b)),z=(x,w)=>numFmt(x,w&&q<1&&P.b>20?0:d),v=q<.5?z(P.a*ez(q*2),1):z(P.a)+"–"+z(P.a+(P.b-P.a)*ez((q-.5)*2),1);ctx.font=FS(700,fs);const fw=ctx.measureText(z(P.a)+"–"+z(P.b)+"%").width,f2=fw>MW?fs*MW/fw:fs;lb(ctx,v+(P.pct?"%":""),en?LX:LX+MW,y+fs*.9,f2,c,en?"left":"right",700)}
+      y+=hN;if(rest)txt(ctx,rest,{x:X0,y:y+fR()*1.0,maxW:MW,font:F(800,fR()),color:INK,lh:fR()*1.32,maxLines:3});y+=hR;if(f.label)txt(ctx,f.label,{x:X0,y:y+fL()*1.05,maxW:MW,font:FS(400,fL()),color:DIM,lh:fL()*1.42,maxLines:3});y+=hL;
+      if(src)txt(ctx,src,{x:X0,y:body1-4*u,maxW:MW,font:FS(500,21*u),color:"rgba(246,239,221,.66)",lh:28*u,maxLines:1});
+      const gy=y+14*u,gh=body1-hS-8*u-gy;if(gh>60*u)draw[kind](ctx,P,q,c,[LX,gy,MW,Math.min(gh,kind==="axis"?230*u:kind==="bar"?300*u:kind==="arc"?430*u:1e9)]);ctx.restore()};
+    S.push(s)});
+  const imps=(i.impacts||[]).filter(Boolean),/* the last words answer «and then?»: the last link of the chain, or the summary; a question only when there is nothing else */m0=stripMd(String(imps[imps.length-1]||i.angle||i.question||"")).trim(),mT=imps.length?(en?"What it means":"ماذا يعني هذا؟"):(en?"In short":"الخلاصة"),mean="mean" in O?O.mean:m0;NUM_AUTO={hook:i.headline||"",mean:m0};
+  if(mean||!S.length){const t=mean||i.angle||hook,im=other&&its.length%2?other:main,pv=pimg,s={key:"mean",own:1,nums:1,d:Math.max(4.5,cWords(t)/2.4+2)};s.draw=ctx=>{const still=!MOTION,tau=still?99:MOTION.pp*s.d,img=sceneImgs.mean||im;base(ctx,img,still?null:pv,still?9:tau);chrome(ctx);
+      const o={font:x=>F(800,x),lh:1.5,lines:9};let fs=56*u;while(ms(t,fs,o)>body1-body0-150*u&&fs>26*u)fs*=.95;const h=ms(t,fs,o)+76*u,y=body0+Math.max(0,(body1-body0-h)*.42);ctx.save();ctx.globalAlpha*=still?1:cl(tau/.35);
+      txt(ctx,mT,{x:X0,y:y+30*u,maxW:MW,font:FS(700,30*u),color:"#F2B84B",lh:40*u,maxLines:1});txt(ctx,t,{x:X0,y:y+76*u+fs*.95,maxW:MW,font:F(800,fs),color:INK,lh:fs*1.5,maxLines:9});ctx.restore()};S.push(s)}
+  {const keep=CINE_AUTO,ps=panelSlides(i,W,H,0);CINE_AUTO=keep;S.push(ps[ps.length-1])}
+  if(target){const tot=S.reduce((a,x)=>a+x.d,0),k=Math.min(1.6,Math.max(.85,target/tot));S.forEach(x=>x.d*=k)}
+  return S}
+/* the editor under the preview: title, each figure (on/off, number, line, shape, optional years), closing line */
+const NMT=k=>(isEn()?{t:"🔢 Numbers and texts",note:"Each number is one scene and counts up. Untick a number to drop it. «Shape» is chosen from what the number says; change it if you like. For a curve, type years and values from the source, like 1850:19.3, 1936:13.",hook:"Title (stays on screen)",mean:"Closing line (the outcome)",num:n=>"Number "+n,own:"Your own number",v:"12 million seeds",l:"What, where, when",ser:"Years and values (optional): 1850:19.3, 1936:13",auto:"Shape: auto",rise:"Rising",dots:"Dots",reset:"↺ Automatic text"}
+ :{t:"🔢 الأرقام والنصوص",note:"كل رقم مشهد يتصاعد فيه العدد. أزل العلامة لحذف رقم. «الشكل» يُختار من معنى الرقم، ويمكنك تغييره. وللمنحنى اكتب السنوات وقيمها من المصدر، مثل: 1850:19.3، 1936:13.",hook:"العنوان (يبقى ظاهراً)",mean:"جملة الختام (النتيجة)",num:n=>"الرقم "+n,own:"رقم من عندك",v:"نحو 15 مليون بذرة",l:"ماذا وأين ومتى",ser:"سنوات وقيم (اختياري): 1850:19.3، 1936:13",auto:"الشكل: تلقائي",rise:"تصاعد",dots:"نقاط",reset:"↺ النص الآلي"})[k];
+function numHTML(i){const O=numOv(),H=k=>k in O?O[k]:(NUM_AUTO[k]||""),row=(k,rows)=>`<div class="ce-row nm-row"><label for="nm-${k}">${NMT(k)}</label><textarea id="nm-${k}" data-nm="${k}" rows="${rows}" dir="auto">${esc(H(k))}</textarea></div>`;
+  return `<details class="cine-ed nm-ed" open><summary>${NMT("t")}</summary><p class="ce-note">${NMT("note")}</p>${row("hook",2)}${numItems(i).map((f,n)=>{const id="nm-"+f.key;return `<div class="ce-row nm-row${f.on?"":" off"}"><label for="${id}-on"><input type="checkbox" id="${id}-on" data-nf="${f.key}" data-p="on"${f.on?" checked":""}> ${f.own?NMT("own"):NMT("num")(n+1)}</label><div class="nm-f"><input type="text" id="${id}-value" data-nf="${f.key}" data-p="value" dir="auto" value="${esc(f.value)}" placeholder="${NMT("v")}" aria-label="${NMT("v")}"><textarea id="${id}-label" data-nf="${f.key}" data-p="label" rows="2" dir="auto" placeholder="${NMT("l")}" aria-label="${NMT("l")}">${esc(f.label)}</textarea><div class="nm-o"><select id="${id}-kind" class="mini" data-nf="${f.key}" data-p="kind" aria-label="${NMT("auto")}">${["auto","rise","dots"].map(v=>`<option value="${v}"${f.kind===v?" selected":""}>${NMT(v)}</option>`).join("")}</select><input type="text" id="${id}-series" data-nf="${f.key}" data-p="series" dir="ltr" value="${esc(f.series)}" placeholder="${NMT("ser")}" aria-label="${NMT("ser")}"></div></div></div>`}).join("")}${row("mean",3)}<div class="ce-act"><button class="btn" type="button" id="nm-reset">${NMT("reset")}</button></div></details>`}
+const nmKey=()=>"shuhud-nums:"+((stItem&&stItem.id)||"");
+function nmLoad(){if(!stItem||stItem.numText)return;try{const v=localStorage.getItem(nmKey());if(v)stItem={...stItem,numText:JSON.parse(v)}}catch(e){}}
+function nmPut(fn){const lg=cLang(),all={...(stItem.numText||{})},m={...(all[lg]||{}),n:{...((all[lg]||{}).n||{})}};fn(m);all[lg]=m;stItem={...stItem,numText:all}}
+async function nmPersist(){const m=stItem.numText||{};try{localStorage.setItem(nmKey(),JSON.stringify(m))}catch(e){}if(db&&stItem.id&&stItem.id!=="draft"){try{await db.collection("dispatches").doc(stItem.id).update({numText:m})}catch(e){}}}
+async function nmRefresh(){clearTimeout(ceT);nmPersist();const a=document.activeElement,id=a&&a.closest&&a.closest(".nm-ed")?a.id:"",s0=a&&a.selectionStart,s1=a&&a.selectionEnd,sc=[...document.querySelectorAll("#studio *")].filter(x=>x.scrollTop>0).map(x=>[x,x.scrollTop]);
+  await renderStudio();sc.forEach(([x,t])=>x.scrollTop=t);const t=id&&document.getElementById(id);if(t){t.focus({preventScroll:true});try{t.setSelectionRange(s0,s1)}catch(e){}}}
+function numWire(body,i){const ed=body.querySelector(".nm-ed");if(!ed)return;const auto={};numItems(i).forEach(f=>auto[f.key]={value:f.autoV,label:f.autoL,on:f.autoOn,kind:"auto",series:""});
+  ed.addEventListener("input",e=>{const t=e.target,k=t.dataset.nm,nf=t.dataset.nf;if(!k&&!nf)return;nmPut(m=>{if(k){const v=t.value.replace(/\s+/g," ").trim();if(v===String(NUM_AUTO[k]||"").trim())delete m[k];else m[k]=v;return}
+      const p=t.dataset.p,v=p==="on"?t.checked:t.value.replace(/\s+/g," ").trim(),o={...(m.n[nf]||{})};if(v===auto[nf][p])delete o[p];else o[p]=v;if(nf==="x"&&p==="value"&&!("on" in o)&&v){o.on=true}if(Object.keys(o).length)m.n[nf]=o;else delete m.n[nf]});
+    clearTimeout(ceT);ceT=setTimeout(nmRefresh,t.type==="checkbox"||t.tagName==="SELECT"?50:800)});
+  ed.querySelector("#nm-reset").onclick=async()=>{const all={...(stItem.numText||{})};delete all[cLang()];stItem={...stItem,numText:all};await nmRefresh()}}
+function slidesFor(i,W,H,forVideo,target=0){
   /* «Substack / مقال»: the video opens on its own thumbnail cover (the editor, 8 Dec 2026); the photo alone drifts in after the first frame */
   if(forVideo&&stMode==="ss"&&!slidesFor.inner){slidesFor.inner=1;let S;try{S=slidesFor(i,W,H,true,target)}finally{slidesFor.inner=0}S[0]={outro:true,noShift:1,d:Math.max(4,(S[0]&&S[0].d)||4),draw:ctx=>ssCover(ctx,i,W,H,1+.045*Math.min(1,((MOTION&&MOTION.t)||0)/5))};return S}
-  if(PRO()){proSetup(i);if(forVideo&&CINE())return PANELSTY()?panelSlides(i,W,H,target):cineSlides(i,W,H,target);return proSlides(i,W,H,forVideo,target)}
+  if(PRO()){proSetup(i);if(forVideo&&NUMSTY())return numSlides(i,W,H,target);if(forVideo&&CINE())return PANELSTY()?panelSlides(i,W,H,target):cineSlides(i,W,H,target);return proSlides(i,W,H,forVideo,target)}
   const u=W/1080,pad=72*u,cw=W-2*pad,r=whoC(i),ratio=H/W,S=[],FD=FDf(),FB=FBf(),en=CL==="en";
   const top=pad+120*u,bottom=H-W*.2;
   if(stPhoto)S.push({key:"cover",d:5.2,draw:(ctx,p)=>{
@@ -2692,7 +2844,7 @@ window.__m=8;function slidesFor(i,W,H,forVideo,target=0){
   if(forVideo&&target){const tot=S.reduce((a,x)=>a+x.d,0),f=Math.min(2.2,Math.max(.7,target/tot));S.forEach(x=>x.d*=f)}
   return S;
 }
-function drawStill(i,W,H,slide,idx,total,t=0,res=1){
+window.__m=9;function drawStill(i,W,H,slide,idx,total,t=0,res=1){
   const cv=document.createElement("canvas");cv.width=Math.round(W*res);cv.height=Math.round(H*res);const ctx=cv.getContext("2d"),u=W/1080;ctx.scale(res,res);
   if(PRO())return proStill(i,W,H,slide,idx,total,res);
   xbg(ctx,W,H,t);if(slide.key&&sceneImgs[slide.key])drawSceneBg(ctx,W,H,sceneImgs[slide.key]);brand.total=0;if(!slide.outro)brand(ctx,W,u,idx,total);slide.draw(ctx,1);if(!slide.outro)foot(ctx,W,H,u,i);return cv;
@@ -2771,7 +2923,7 @@ function animatePhoto(ctx,src,x,y,w,h,t,effect,pp,seedKey,part="all"){
 
 /* ---------- scene photos: graded into the theme, laid behind the scene ---------- */
 let sceneImgs={};const gradeCache=new Map();
-window.__m=9;function hexA(h,a){h=String(h).replace("#","");if(h.length<6)return `rgba(0,0,0,${a})`;return `rgba(${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)},${a})`}
+function hexA(h,a){h=String(h).replace("#","");if(h.length<6)return `rgba(0,0,0,${a})`;return `rgba(${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)},${a})`}
 function graded(img,W,H){
   const key=img.src+"|"+W+"x"+H+"|"+CTH.bg.join()+(CTH.light?"L":"D");if(gradeCache.has(key))return gradeCache.get(key);
   const sc=Math.min(2,Math.max(1,img.width/W)),gw=Math.round(W*sc),gh=Math.round(H*sc),c=document.createElement("canvas");c.width=gw;c.height=gh;const g=c.getContext("2d");
@@ -2886,7 +3038,7 @@ const LAY_PRE="نحو|حوالي|أكثر من|أقل من|حتى|قرابة|م�
 const LAY_MAG="تريليونات|تريليون|مليارات|مليار|ملايين|مليون|آلاف|ألف|trillion|billion|million|thousand";
 const LAY_RX=new RegExp("^((?:"+LAY_PRE+")\\s+)?([$€£]?\\d[\\d,.]*)\\s*([%٪])?(?:\\s*("+LAY_MAG+")(?=\\s|$))?\\s*(.*)$","i");
 /* «نحو 15 مليون بذرة» → {big:"نحو 15 مليون", n:15, rest:"بذرة"} */
-function layNum(v){const m=LAY_RX.exec(String(v||"").trim());if(!m)return null;const n=parseFloat(m[2].replace(/[^\d.]/g,""));if(!isFinite(n))return null;
+window.__m=10;function layNum(v){const m=LAY_RX.exec(String(v||"").trim());if(!m)return null;const n=parseFloat(m[2].replace(/[^\d.]/g,""));if(!isFinite(n))return null;
   return {pre:(m[1]||"").trim(),n,pct:!!m[3],mag:m[4]||"",big:[(m[1]||"").trim(),m[2].replace(/[.,]$/,"")+(m[3]?"%":""),m[4]].filter(Boolean).join(" "),rest:(m[5]||"").trim()}}
 const LAY_DIFF=/عجز|الفرق|فارق|انخفاض|انخفض|ارتفاع|ارتفع|زيادة|نقص|تراجع|أقل من المتوسط|deficit|below|above|difference|short of|drop|decline|increase|decrease|rise|fell|growth|higher|lower/i;
 /* things that are counted one by one; a dot for a kilometre or a year would say nothing */
@@ -2896,7 +3048,7 @@ function layForm(f){const v=String(f.value||""),all=v+" "+(f.label||""),p=layNum
   let m=/^(?:من|بين|from|between)?\s*([\d][\d,.]*)\s*(?:إلى|و|to|and)\s*([\d][\d,.]*)\s*(.*)$/i.exec(v);
   if(m){const a=parseFloat(m[1].replace(/,/g,"")),b=parseFloat(m[2].replace(/,/g,"")),yr=x=>x>=1800&&x<=2100&&x%1===0;if(a>0&&b>a&&b/a<=12&&!(yr(a)&&yr(b)))return {k:"range",a,b,ta:m[1],tb:m[2].replace(/[.,]$/,""),rest:m[3]}}
   m=/^([\d][\d,]*)\s+(?:[^\s\d]+\s+)?(?:من أصل|من بين|من|out of|of)\s+(?:the\s+)?([\d][\d,]*)(?![\d.]*\s*[%٪])(?:\s+(.*))?$/i.exec(v);
-  if(m){const a=+m[1].replace(/,/g,""),b=+m[2].replace(/,/g,"");if(a>0&&b>a&&!(b>=1800&&b<=2100))return {k:"share",a,b,p}}
+  if(m){const a=+m[1].replace(/,/g,""),b=+m[2].replace(/,/g,""),w1=(/^[\d,]+\s+([^\s\d]+)\s+(?:من|out|of)(?=\s)/.exec(v)||[])[1],w2=String(m[3]||"").split(/\s/)[0],same=!w1||/^(من|out|of)$/.test(w1)||!w2||w1.slice(0,3)===w2.slice(0,3);if(same&&a>0&&b>a&&!(b>=1800&&b<=2100))return {k:"share",a,b,p}}
   if(p&&p.pct&&p.n>0&&p.n<=100&&!LAY_DIFF.test(all))return {k:"ring",q:p.n/100,p};
   if(p&&!p.pct&&!p.mag&&!p.pre&&p.n>=3&&p.n<=60&&p.n%1===0&&!/^[$€£]/.test(v)&&p.rest&&!LAY_NOUNIT.test(p.rest))return {k:"dots",p};
   return {k:"",p}}
@@ -3045,7 +3197,7 @@ const THEME_KW=[
   ["city",/مدينة|مدن|حضري|مركز بيانات|مراكز البيانات|city|urban|data cent/i]
 ];
 const CAT_THEME={"البحار والمحيطات":"ocean","المياه":"river","الغابات":"forest","الانقراض":"forest","الكون":"cosmos","المدن":"city","الميكروبات والأوبئة":"lab","الهجرة والنزوح":"desert","الطبيعة تتعافى":"forest","الغذاء والزراعة":"fields","الحروب والبيئة":"war","كوارث بشرية":"war","التقنية والذكاء الاصطناعي":"city","التلوث":"city","الطاقة":"city","المناخ":"ice","كوارث طبيعية":"desert"};
-window.__m=10;function themeOf(raw){
+window.__m=11;function themeOf(raw){
   if(raw.theme&&THEMES[raw.theme])return raw.theme;
   const txt=[raw.animalHabitat,raw.crisis,raw.angle,raw.headline,raw.place,raw.en&&raw.en.animalHabitat,raw.en&&raw.en.angle].filter(Boolean).join(" ");
   /* the narrator's habitat says the most about where the story lives */
@@ -3270,7 +3422,7 @@ function startMusic0(ac,outs,name,total,extra){
   tick();const iv=setInterval(tick,100);stops.push(()=>clearInterval(iv));
   return()=>{stops.forEach(f=>f());try{master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(master.gain.value,ac.currentTime);master.gain.linearRampToValueAtTime(0,ac.currentTime+.4)}catch(e){}};
 }
-window.__m=11;function trackFor(raw){const v=$("#st-music")?$("#st-music").value:"auto";return v==="auto"?autoTrack(raw):v}
+window.__m=12;function trackFor(raw){const v=$("#st-music")?$("#st-music").value:"auto";return v==="auto"?autoTrack(raw):v}
 /* professional music library (13 Dec 2026, the editor): free tracks under CC BY 4.0 by Scott Buckley and Kevin MacLeod, their first 100 seconds,
    kept beside the page in audio/lib/ (the site, and the Claude copy's own files). "auto" picks one by the piece's mood; the credit the licence
    asks for goes into the post texts (YouTube needs it in the description). Each track is fetched only when chosen or picked, then kept */
@@ -3422,7 +3574,7 @@ function proSign(ctx,W,y,u,r,onPhoto,cimg=stNarr,line2){const pad=SZ?SZ.s:80*u,R
   ctx.direction=DIR();ctx.textAlign=AL("right");ctx.font=proFont(600,27*u);ctx.fillStyle=onPhoto?"#FFFFFF":PP.ink;
   ctx.fillText((CL==="en"?"Testimony: ":"شهادة: ")+r.n,MX(x),y-4*u);
   const b2=line2||r.b;if(b2){ctx.font=proFont(400,22*u);ctx.fillStyle=onPhoto?"rgba(255,255,255,.75)":PP.dim;ctx.fillText(b2,MX(x),y+30*u)}}
-window.__m=12;function proChrome(ctx,W,H,u,i,idx,total,onPhoto){const pad=SZ?SZ.s:80*u,pe=SZ?SZ.e:pad,ty=SZ?SZ.t-pad+20*u:0,fy=SZ?H-SZ.b+22*u:H,ink=onPhoto?"#FFFFFF":PP.ink,dim=onPhoto?"rgba(255,255,255,.72)":PP.dim;
+window.__m=13;function proChrome(ctx,W,H,u,i,idx,total,onPhoto){const pad=SZ?SZ.s:80*u,pe=SZ?SZ.e:pad,ty=SZ?SZ.t-pad+20*u:0,fy=SZ?H-SZ.b+22*u:H,ink=onPhoto?"#FFFFFF":PP.ink,dim=onPhoto?"rgba(255,255,255,.72)":PP.dim;
   paw(ctx,MX(W-pad-24*u),ty+pad-8*u,48*u,PP.color?"#FFFFFF":"#f2b84b");
   ctx.direction=DIR();ctx.textAlign=AL("right");ctx.font=`700 ${(CL==="en"?32:38)*u}px ${FLf()}`;ctx.fillStyle=ink;ctx.fillText(CT("brand"),MX(W-pad-62*u),ty+pad+32*u);
   const cat=CL==="en"?(CAT_EN[i.category]||i.category):i.category;
@@ -3548,7 +3700,7 @@ function renderFrame(ctx,i,W,H,S,time){
   const hasImg=n=>n>=0&&S[n]&&S[n].key&&sceneImgs[S[n].key],XF=(hasImg(k)||hasImg(k-1))?1.3:.6;
   const local=time-acc,p=Math.min(1,local/S[k].d);
   if(PRO()){const drawP=(idx,pp,alpha,ca)=>{MOTION={t:time,pp};proFrame(ctx,i,W,H,S[idx],idx+1,0,alpha,idx===0?1:Math.min(1,pp*1.6),pp)};
-    if(k>0&&local<1){const q=local/1;drawP(k-1,1,1-q);drawP(k,p,q)}else drawP(k,p,1);MOTION=null;
+    if(k>0&&local<(S[k-1].nums?.45:1)&&!S[k].nums){const q=local/(S[k-1].nums?.45:1);if(S[k-1].nums){/* an opaque scene under the one that arrives */drawP(k-1,.9,1);drawP(k,p,q)}else{drawP(k-1,1,1-q);drawP(k,p,q)}}else drawP(k,p,1);MOTION=null;
     const total=S.reduce((a,s)=>a+s.d,0),w=(time/total)*W;ctx.fillStyle=PP.acc;ctx.fillRect(CL==="en"?0:W-w,H-6*u,w,6*u);return}
   xbg(ctx,W,H,time);brand.total=0;
   const drawS=(idx,pp,alpha,ca=alpha)=>{const s=S[idx];MOTION={t:time,pp};if(hasImg(idx))drawSceneBg(ctx,W,H,sceneImgs[s.key],alpha,1,pp,s.key);ctx.save();ctx.globalAlpha=ca;const z=1+.025*pp;ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.translate(-W/2,-H/2);if(!s.outro)brand(ctx,W,u);s.draw(ctx,idx===0?1:Math.min(1,pp*1.6));if(!s.outro)foot(ctx,W,H,u,i);ctx.restore()};
@@ -3589,7 +3741,7 @@ async function recordOffline(cv,i,W,H,{music,amb,target,onProgress,draw,dur,pre}
   onProgress&&onProgress(1);muxer.finalize();
   return{blob:new Blob([muxer.target.buffer],{type:"video/mp4"}),ext:"mp4"}}
 async function playVideo(cv,i,W,H,o){await libLoad(o&&o.music);return playVideo0(cv,i,W,H,o)}
-window.__m=13;function playVideo0(cv,i,W,H,{record,music,amb,target,onProgress,draw,dur}){
+window.__m=14;function playVideo0(cv,i,W,H,{record,music,amb,target,onProgress,draw,dur}){
   return new Promise((resolve,reject)=>{
     const ctx=cv.getContext("2d"),S=draw?null:slidesFor(i,W,H,true,target),total=draw?dur:S.reduce((a,s)=>a+s.d,0);
     let rec=null,chunks=[],ac=null,stopAudio=null,mime=null;
@@ -3757,7 +3909,7 @@ $("#photo-in").onchange=async e=>{const f=e.target.files[0];e.target.value="";if
 /* 8 Dec 2026 (the editor: a Substack cover came out with no photos): the Claude copy may not load any picture from another site
    (Claude's own rule for artifact pages, no setting changes it), so the event photo and the narrator stay empty there.
    Say so plainly and point to the website newsroom, where the same studio loads them. */
-window.__m=14;function stBlockedNote(raw){if(window.SHUHUD_STANDALONE||raw.id==="draft")return "";let nw=false;try{const n=narrImg(raw);nw=!!(n&&n.img&&!/^(\/|data:|blob:)/.test(n.img))}catch(_){}
+window.__m=15;function stBlockedNote(raw){if(window.SHUHUD_STANDALONE||raw.id==="draft")return "";let nw=false;try{const n=narrImg(raw);nw=!!(n&&n.img&&!/^(\/|data:|blob:)/.test(n.img))}catch(_){}
   const ph=raw.imageUrl&&!raw._noPhoto&&!stPhoto&&!/^(\/_blob|data:|blob:)/.test(raw.imageUrl);if(!ph&&!(nw&&!stNarr))return "";
   const u="https://alshuhud.org/newsroom.html?p="+encodeURIComponent(raw.id)+(isEn()?"&lang=en":"");
   return `<span class="note" style="color:#f0b35a">${isEn()?"⚠️ Claude blocks pictures from other sites here, so this piece's photo and narrator can't appear. Export it from the website studio, where they show:":"⚠️ نسخة Claude تمنع الصور القادمة من مواقع أخرى، فلا تظهر صورة الحدث ولا صورة الراوي هنا. صدّرها من استوديو الموقع، والصور تظهر فيه:"} <a href="${u}" target="_blank" rel="noopener">${isEn()?"open in the website newsroom":"افتحها في غرفة تحرير الموقع"} ↗</a></span>`}
@@ -3846,7 +3998,7 @@ function pcDef(lg){const i=pcItem(lg),en=lg==="en",nm=String(i.animalName||"").t
 function pcState(p){if(!PC||PC.id!==stItem.id)PC={id:stItem.id,p:(PC&&PC.p)||"ig",s:{}};let s=PC.s[p];
   const lg=PCP[p].lg||(s&&s.lg)||(isEn()&&stItem.en?"en":"ar");if(!s||s.lg!==lg)s=PC.s[p]=pcDef(lg);if(!stNarr&&s.src==="narr"&&stPhoto)s.src="piece";return s}
 /* the English page shows the Latin parts of an Arabic-only credit (author, licence, source) and «Archive photo» (6 Dec 2026) */
-function enCr(c){c=String(c||"");if(!isEn()||!/[\u0600-\u06FF]/.test(c))return c;const arch=/أرشيفية/.test(c);c=c.replace(/تصوير:\s*/g,"Photo: ").replace(/،/g,",").split("·").map(x=>x.trim()).filter(x=>x&&!/[\u0600-\u06FF]/.test(x)).join(" · ");return arch?(c?c+" · ":"")+"Archive photo":c}
+function enCr(c){c=String(c||"");if(!isEn()||!/[\u0600-\u06FF]/.test(c))return c;const arch=/أرشيفية/.test(c);c=c.replace(/تصوير:\s*/g,"Photo: ").replace(/،/g,",").split("·").map(x=>x.replace(/ملكية عامة/g,"public domain").replace(/ناسا/g,"NASA").replace(/،/g,",")).map(x=>/[\u0600-\u06FF]/.test(x)?/* keep the author and the licence, drop only the Arabic words around them */x.replace(/[\u0600-\u06FF\u064b-\u0652«»]+/g," ").replace(/\(\s*\)/g," ").replace(/\s+/g," ").replace(/\s+([,)])/g,"$1").replace(/(,\s*)+/g,", ").replace(/^[\s,:;–-]+|[\s,:;–-]+$/g,""):x.trim()).filter(x=>/[A-Za-z]{2}/.test(x)).join(" · ");return arch?(c?c+" · ":"")+"Archive photo":c}
 function pcImg(s){return s.src==="narr"?(stNarr||stPhoto):(stPhoto||stNarr)}
 function pcCredit(s){if(s.credit!==null)return s.credit;const img=pcImg(s);if(!img)return"";const en=s.lg==="en";
   let c=img===stNarr?(stItem.__narrCredit||""):String((en&&stItem.en&&stItem.en.imageCredit)||stItem.imageCredit||"");
@@ -3926,7 +4078,7 @@ function ssCover(ctx,i,W,H,z=1){const u=H/1080,en=CL==="en",rtl=!en,pad=76*u,acc
   ctx.restore()}
 /* clean Substack issue cover (4 Dec 2026, the editor: Substack cropped the words off the sides): the photo fills the frame, no title (Substack prints it),
    and only a small brand mark and the credit, centred, inside the part that survives Substack's 3:2 and square crops */
-window.__m=15;function pcClean(W,H,res,s){const[cv,ctx]=pcCanvas(W,H,res),keep=CL;CL=s.lg;try{const u=W/1600,img=pcImg(s);
+window.__m=16;function pcClean(W,H,res,s){const[cv,ctx]=pcCanvas(W,H,res),keep=CL;CL=s.lg;try{const u=W/1600,img=pcImg(s);
   if(img)pcCrop(ctx,img,W,H,s.pos);else{ctx.fillStyle="#121a16";ctx.fillRect(0,0,W,H)}
   const g=ctx.createLinearGradient(0,H*.72,0,H);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.62)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   const ls=40*u;ctx.font=`700 ${34*u}px "Aref Ruqaa", "Amiri", serif`;ctx.direction="rtl";const lw=ctx.measureText("شهود").width,gap=12*u,tot=ls+gap+lw,x0=W/2-tot/2,by=H-78*u;
@@ -3975,13 +4127,13 @@ async function saveBlob(blob,filename){
 }
 const toBlob=cv=>new Promise(r=>cv.toBlob(r,"image/png"));
 function clearUrls(){stUrls.forEach(u=>URL.revokeObjectURL(u));stUrls=[]}
-function openStudio(raw){if(typeof stopNarration==="function")stopNarration();stItem=raw;$("#st-theme").value="auto";if($("#st-style"))$("#st-style").value="pro";STY_TOUCHED=false;if($("#st-tone"))$("#st-tone").value="auto";stPhoto=null;stPhotoLocal=false;ceLoad();$("#studio").hidden=false;document.body.style.overflow="hidden";setMode(stMode);setTimeout(()=>$("#st-close").focus(),30)}
+function openStudio(raw){if(typeof stopNarration==="function")stopNarration();stItem=raw;$("#st-theme").value="auto";if($("#st-style"))$("#st-style").value="pro";STY_TOUCHED=false;if($("#st-tone"))$("#st-tone").value="auto";stPhoto=null;stPhotoLocal=false;ceLoad();nmLoad();$("#studio").hidden=false;document.body.style.overflow="hidden";setMode(stMode);setTimeout(()=>$("#st-close").focus(),30)}
 function closeStudio(){if(stAbort)stAbort();try{mpClose()}catch(e){}if(typeof mPrev==="function"&&mPrev)mPrev();clearUrls();$("#studio").hidden=true;document.body.style.overflow=""}
 const ST_SIZE={};
 $("#st-size").addEventListener("change",e=>{ST_SIZE[stMode]=e.target.value});
 function setMode(m){
   if(stAbort)stAbort();stMode=m;
-  {const ss=$("#st-style");if(ss&&ss.options){const vm=m==="video"||m==="ss";[...ss.options].filter(o=>o.value==="cine"||o.value==="panel").forEach(o=>o.hidden=!vm);if(vm&&!STY_TOUCHED&&(ss.value==="pro"||ss.value==="cine"))ss.value="panel";if(!vm&&(ss.value==="cine"||ss.value==="panel"))ss.value="pro"}}document.querySelectorAll("#studio .st-tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.m===m));
+  {const ss=$("#st-style");if(ss&&ss.options){const vm=m==="video"||m==="ss";[...ss.options].filter(o=>o.value==="cine"||o.value==="panel").forEach(o=>o.hidden=!vm);{const no=[...ss.options].find(o=>o.value==="nums");if(no)no.hidden=m!=="video";if(ss.value==="nums"&&m!=="video")ss.value=m==="ss"?"panel":"pro"}if(vm&&!STY_TOUCHED&&(ss.value==="pro"||ss.value==="cine"))ss.value="panel";if(!vm&&(ss.value==="cine"||ss.value==="panel"))ss.value="pro"}}document.querySelectorAll("#studio .st-tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.m===m));
   const sel=$("#st-size");const vm=m==="video"||m==="ss";$("#st-audio-w").hidden=!vm&&m!=="clip"&&m!=="story";if(!$("#st-audio-w").hidden&&stItem)libLoad(trackFor(stItem));$("#studio").classList.toggle("clm",m==="clip");$("#st-amb-w").hidden=!vm&&m!=="story";$("#st-motion-w").hidden=!vm;$("#st-dur-w").hidden=!vm;$("#st-res-w").hidden=vm;$("#studio").classList.toggle("nlm",m==="nl");
   /* each tab opens on its own best size (4:5 cards, 9:16 video), and remembers what the editor picked in that tab (20 Nov 2026) */
   sel.innerHTML=sizeOpts(m);sel.value=(ST_SIZE[m]&&SIZES[m].some(s=>s[0]===ST_SIZE[m]))?ST_SIZE[m]:SIZES[m][0][0];
@@ -4085,7 +4237,7 @@ function renderCap(){const box=document.getElementById("st-cap");if(!box)return;
     ${ssCapHTML()}</div>`}
 /* «نص المنشور» → Substack (4 Dec 2026, the editor): English only. A Note, and the full article (title, subtitle, cover caption in its own box,
    body with the whole testimony, numbers and sources), with the 16:9 cover and the 1200×630 preview. Built from the piece itself: no AI */
-window.__m=16;function ssArticle(raw){if(!raw||!raw.en)return null;const i={...raw,...raw.en},t=capTexts(raw,"en"),link=t.link,nar=String(i.animalName||"").trim(),place=String(i.place||"").trim();
+window.__m=17;function ssArticle(raw){if(!raw||!raw.en)return null;const i={...raw,...raw.en},t=capTexts(raw,"en"),link=t.link,nar=String(i.animalName||"").trim(),place=String(i.place||"").trim();
   const head=String(i.headline||"").trim(),ang=String(i.angle||"").trim(),inl=x=>mdInline(esc(x)),h=[],tx=[];
   const by=nar?`Narrated by ${nar}${place?" · "+place:""}`:"";if(by){h.push(`<p><em>${esc(by)}</em></p>`);tx.push(by,"")}
   String(i.dispatch||"").split(/\n\s*\n/).map(x=>x.trim()).filter(x=>x&&!MD_IMG.test(x)).forEach(par=>{
@@ -4179,8 +4331,8 @@ async function renderStudio(){
     const [W,H]=curSize();setCanvasLang(stItem,W);const SS=stMode==="ss",S=slidesFor(i,W,H,true,+$("#st-dur").value||0);const total=S.reduce((a,s)=>a+s.d,0),vtag=tag+(SS?"-substack":"");
     const strip=[];for(let k=0;k<S.length;k++){const c=drawStill(i,W,H,S[k],k+1,S.length,0,.18);strip.push(`<figure><img src="${c.toDataURL("image/jpeg",.7)}" alt="${k+1}"><figcaption><span>${k+1}</span>${sceneCtl(S[k].key)}</figcaption></figure>`)}
     const vz=H/W>1.7;let ssBlob=null;if(SS){const c=document.createElement("canvas");c.width=W;c.height=H;setCanvasLang(stItem,W);ssCover(c.getContext("2d"),i,W,H,1);ssBlob=await new Promise(r=>c.toBlob(r,"image/jpeg",.92))}
-    body.innerHTML=`${SS?`<figure class="nl-pv ss-th"><figcaption>${T("ssThumb")} · <bdi dir="ltr">1920×1080</bdi></figcaption><img id="ss-th" alt="${T("ssThumb")}"></figure><p class="note">${T("ssHint")}</p>`:""}<div class="st-video"><div class="sz-wrap${vz&&SZ_SHOW?" on":""}${!SS&&IG_SHOW?" ig":""}"><canvas id="st-cv" width="${W}" height="${H}"></canvas>${SS?"":igBox(W,H)}${vz?`<div class="sz-ov" aria-hidden="true"><i class="sz-top"></i><i class="sz-btns"></i><i class="sz-bot"></i><i class="sz-l"></i><i class="sz-r"></i></div>`:""}</div></div><div class="st-prog"><div id="st-bar"></div></div><div class="st-strip">${strip.join("")}</div>${CINE()?ceHTML():""}<p class="note">${T("sceneHint")}</p>`;
-    if(CINE())ceWire(body);
+    body.innerHTML=`${SS?`<figure class="nl-pv ss-th"><figcaption>${T("ssThumb")} · <bdi dir="ltr">1920×1080</bdi></figcaption><img id="ss-th" alt="${T("ssThumb")}"></figure><p class="note">${T("ssHint")}</p>`:""}<div class="st-video"><div class="sz-wrap${vz&&SZ_SHOW?" on":""}${!SS&&IG_SHOW?" ig":""}"><canvas id="st-cv" width="${W}" height="${H}"></canvas>${SS?"":igBox(W,H)}${vz?`<div class="sz-ov" aria-hidden="true"><i class="sz-top"></i><i class="sz-btns"></i><i class="sz-bot"></i><i class="sz-l"></i><i class="sz-r"></i></div>`:""}</div></div><div class="st-prog"><div id="st-bar"></div></div><div class="st-strip">${strip.join("")}</div>${CINE()?ceHTML():NUMSTY()?numHTML(i):""}<p class="note">${T("sceneHint")}</p>`;
+    if(CINE())ceWire(body);else if(NUMSTY())numWire(body,i);
     const cv=$("#st-cv");renderFrame(cv.getContext("2d"),i,W,H,S,1.5);
     const mime=pickMime(),can=!!(mime&&cv.captureStream)||!!window.VideoEncoder;
     act.innerHTML=`<button class="btn" id="st-play" type="button">${T("preview")}</button>${vz?`<button class="btn" id="st-sz" type="button" aria-pressed="${SZ_SHOW}">${CT0("szBtn")}</button>`:""}${SS?"":`<button class="btn" id="st-ig" type="button" aria-pressed="${IG_SHOW}">${CT0("igBtn")}</button>`}${can?`<button class="btn primary" id="st-rec" type="button">${T("makeVideo")(Math.round(total))}</button>`:""}<button class="btn${SS?" primary":""}" id="st-cover" type="button">${SS?T("ssSave"):CE("cover")}</button><span class="note" id="st-vnote"></span>`;
@@ -4243,7 +4395,7 @@ function syBuild(raw){const en=isEn()&&raw.en,A=en?{...raw,...raw.en}:raw,B=raw.
   if((A.impacts||[]).length>=2)S.push({k:"chain",on:true,txt:"",t2:""});
   if(A.question)S.push({k:"q",on:true,txt:g(A,"question"),t2:g(B,"question")});
   S.push({k:"end",on:true,txt:"",t2:""});return S}
-window.__m=17;function syDur(s,raw){const L=(s.txt||"").length;const base={open:6.5,who:7,map:8,photo:6,fig:6.5,q:7,end:7}[s.k]||6;
+window.__m=18;function syDur(s,raw){const L=(s.txt||"").length;const base={open:6.5,who:7,map:8,photo:6,fig:6.5,q:7,end:7}[s.k]||6;
   if(s.k==="chain"){const n=Math.min(5,(raw.impacts||[]).length);return 3+1.5*n}
   return Math.max(base,Math.min(16,2.5+L/(CL==="en"?17:13)))}
 function syPlan(raw){let t=0;return SY.scenes.filter(s=>s.on).map(s=>{const d=syDur(s,raw),o={...s,t0:t,d};t+=d;return o})}
@@ -4410,7 +4562,7 @@ const SY_FISH={shad:{top:"#4d6a78",mid:"#9fb6bf",bel:"#e8eef0",len:1,h:.34,spot:
   pupfish:{top:"#2f5f9a",mid:"#5b8ed0",bel:"#cfe0f2",len:.6,h:.36},sable:{top:"#2e3438",mid:"#4f585e",bel:"#9aa3a6",len:1.1,h:.25},trout:{top:"#5e6a4a",mid:"#a49c78",bel:"#e7e0c6",len:1,h:.27,dots:1},
   catfish:{top:"#4f4a40",mid:"#77705f",bel:"#c9c1a8",len:1.1,h:.26,barbel:2,flat:1},shark:{top:"#5f6e7a",mid:"#8597a3",bel:"#e9eceb",len:1.3,h:.24,shark:1},whitetip:{top:"#7b7a6e",mid:"#9d9b8c",bel:"#eceae0",len:1.3,h:.25,shark:1,wt:1},
   whaleshark:{top:"#3b4c5c",mid:"#4f6273",bel:"#d7dde0",len:2.4,h:.22,shark:1,ws:1}};
-window.__m=18;function syFish(x,t,v,sw=1){const o=SY_FISH[v]||SY_FISH.shad,L=160,h=L*o.h*2,w=Math.sin(t*(o.ws?1.4:o.shark?2:4.5))*sw;
+window.__m=19;function syFish(x,t,v,sw=1){const o=SY_FISH[v]||SY_FISH.shad,L=160,h=L*o.h*2,w=Math.sin(t*(o.ws?1.4:o.shark?2:4.5))*sw;
   /* tail */
   x.save();x.translate(-L,0);x.rotate(w*.18);x.scale(1-Math.abs(w)*.25,1);x.fillStyle=o.top;x.beginPath();
   if(o.shark){x.moveTo(8,-4);x.lineTo(-40,-h*.95);x.quadraticCurveTo(-30,-h*.3,-28,0);x.lineTo(-34,h*.55);x.lineTo(8,6)}else{x.moveTo(6,0);x.lineTo(-38,-h*.6);x.quadraticCurveTo(-26,0,-38,h*.6);x.closePath()}
@@ -4600,7 +4752,7 @@ async function syMapPrep(raw,W,H){const ll=syLL(raw);if(!ll)return{err:"noMap"};
   const tcv=document.createElement("canvas");tcv.width=W;tcv.height=H;const tc=tcv.getContext("2d");let agree=0,n=0;
   for(let gx=1;gx<8;gx++)for(let gy=1;gy<6;gy++){const q=[W*gx/8,H*gy/6],g=pr.invert(q);if(!g)continue;n++;if(d3.geoContains(land,g)===tc.isPointInPath(path,q[0],q[1],"evenodd"))agree++}
   SY.map={path,pt:pr([lo,la]),landIn:agree>=n/2};SY.mapFor=key;return SY.map}
-window.__m=19;function syMap(x,W,H,t,u,lt,d,raw,label){const M=SY.map;if(!M||!M.path)return syBg(x,W,H,t,u,"",0);
+window.__m=20;function syMap(x,W,H,t,u,lt,d,raw,label){const M=SY.map;if(!M||!M.path)return syBg(x,W,H,t,u,"",0);
   const k=syS(0,d*.7,lt),z=syL(1,1.25,k),[px,py]=M.pt;
   x.fillStyle=M.landIn?"#0d2c35":"#cfc2a0";x.fillRect(0,0,W,H);x.save();x.translate(W/2,H/2);x.scale(z,z);x.translate(-syL(W/2,px,k),-syL(H/2,py,k));
   x.fillStyle=M.landIn?"#cfc2a0":"#0d2c35";x.fill(M.path,"evenodd");x.strokeStyle="rgba(90,75,50,.5)";x.lineWidth=1.6/z;x.stroke(M.path);x.restore();
@@ -4828,7 +4980,7 @@ const CX=k=>CLX[isEn()?"en":"ar"][k],CXc=k=>CLX[CL==="en"?"en":"ar"][k];
 const clipLen=s=>Math.max(0,s.b-s.a);
 const clipTotal=()=>CLIP.shots.reduce((t,s)=>t+clipLen(s),0);
 const clipOff=k=>CLIP.shots.slice(0,k).reduce((t,s)=>t+clipLen(s),0);
-window.__m=20;function clipAt(T){const sh=CLIP.shots;let o=0;for(let k=0;k<sh.length;k++){const l=clipLen(sh[k]);if(T<o+l||k===sh.length-1)return{k,lt:Math.max(0,Math.min(l,T-o))};o+=l}return{k:0,lt:0}}
+window.__m=21;function clipAt(T){const sh=CLIP.shots;let o=0;for(let k=0;k<sh.length;k++){const l=clipLen(sh[k]);if(T<o+l||k===sh.length-1)return{k,lt:Math.max(0,Math.min(l,T-o))};o+=l}return{k:0,lt:0}}
 /* the short fade (dip through black) near each join between shots */
 function clipDip(T){if(!CLIP.xf||CLIP.shots.length<2)return 0;const d=.3;let o=0,m=1e9;for(let k=0;k<CLIP.shots.length-1;k++){o+=clipLen(CLIP.shots[k]);m=Math.min(m,Math.abs(T-o))}return m<d?1-m/d:0}
 /* the texts, from the piece itself; times scale down for short videos */
@@ -4979,7 +5131,7 @@ function clipPlay(fromStart){if(CLIP.playing){clipPause();return}const sh=CLIP.s
         const ol=()=>{if(!CLIP.playing||!cv.isConnected)return;const q=(performance.now()-t0)/1000;setCanvasLang(stItem,W);clipOutro(cv.getContext("2d"),W,H,Math.min(1,q/.6));if(q<3)requestAnimationFrame(ol);else clipStopEnd()};ol()}
       else clipStopEnd();return}
     const T=clipOff(k)+Math.max(0,v.currentTime-s.a);clipPaint(T,k);clipTimeUI(T);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
-window.__m=21;function clipStopEnd(){clipPause();const s=clipSel();if(s){s.vid.currentTime=s.a}}
+window.__m=22;function clipStopEnd(){clipPause();const s=clipSel();if(s){s.vid.currentTime=s.a}}
 
 /* ---------- export: every video frame is drawn and encoded as it plays (WebCodecs H.264), the sound is mixed offline ---------- */
 const clipSeek=(v,t)=>new Promise(r=>{let ok=false;const f=()=>{if(!ok){ok=true;r()}};v.addEventListener("seeked",f,{once:true});setTimeout(f,4000);v.currentTime=t});
@@ -5193,7 +5345,7 @@ $("#st-size").onchange=renderStudio;$("#st-res").onchange=renderStudio;if($("#st
 /* hover to hear (1 Dec 2026, the editor): a list of the tracks; resting the pointer on one plays a few seconds of it, a click chooses it.
    The list is opened by a click, which lets the browser start sound. On touch screens ▶ plays and the name chooses */
 let MP={ac:null,stop:null,row:null,tm:0};
-window.__m=22;function mpStop(){clearTimeout(MP.tm);if(MP.stop){try{MP.stop()}catch(e){}MP.stop=null;/* each preview gets its own audio context, closed after its fade, so nothing piles up */const old=MP.ac;MP.ac=null;if(old&&old.close)setTimeout(()=>{try{old.close()}catch(e){}},500)}if(MP.row){MP.row.classList.remove("on");MP.row=null}}
+window.__m=23;function mpStop(){clearTimeout(MP.tm);if(MP.stop){try{MP.stop()}catch(e){}MP.stop=null;/* each preview gets its own audio context, closed after its fade, so nothing piles up */const old=MP.ac;MP.ac=null;if(old&&old.close)setTimeout(()=>{try{old.close()}catch(e){}},500)}if(MP.row){MP.row.classList.remove("on");MP.row=null}}
 function mpPlay(row){if(MP.row===row)return;mpStop();const k=row.dataset.k,name=k==="auto"?autoTrack(stItem):k;if(name==="none")return;
   try{if(MP.ac&&MP.ac.close)try{MP.ac.close()}catch(e){}const ac=MP.ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();MP.row=row;row.classList.add("on");
     /* a library track is fetched first (once); the pointer may have moved on meanwhile */
@@ -5382,7 +5534,7 @@ const spKey0=i=>{const n=String(i.animalName||"").trim();
 const spDocId=k=>k.startsWith("n:")?"c_"+spHash(k):k;
 let SPI=null,SPI_SRC=null;
 const spItems=k=>{if(SPI_SRC!==items||!SPI){SPI_SRC=items;SPI=new Map();for(const i of items){const kk=spKey(i);if(!SPI.has(kk))SPI.set(kk,[]);SPI.get(kk).push(i)}}return (SPI.get(k)||[]).slice()};
-window.__m=23;function spInfo(k){
+window.__m=24;function spInfo(k){
   let b;
   if(ROSTER[k]){const x=SPX[k]||[];b={e:ROSTER[k].e,name:rName(k),bio:rBio(k),sci:x[0],st:x[1],roster:true,r:ROSTER[k].r}}
   else if(EXTRA[k]){const x=EXTRA[k];b={e:x[0],name:isEn()?x[2]:x[1],bio:isEn()?x[4]:x[3],sci:x[5],st:x[6],r:x[7],threat:isEn()?x[9]:x[8]}}
@@ -5539,7 +5691,7 @@ function extMassHTML(x0){const x=extGet(x0);if(extEditId===x.id&&canEditCards())
     ${(y.gone||[]).length?`<div class="rs-lbl">${T("exGone")}</div><div class="rs-chips">${y.gone.map(n=>`<span>${esc(n)}</span>`).join("")}</div>`:""}
     ${y.survived?`<p class="ex-surv">🌱 ${esc(y.survived)}</p>`:""}${y.more?`<div class="voice rt">${richText(y.more)}</div>`:""}
     <div class="ex-ft">${extSrc(x)}${extEdBtn(x)}</div></div></li>`}
-window.__m=24;function extHumanHTML(x0){const x=extGet(x0);if(extEditId===x.id&&canEditCards())return `<article class="ex-h" id="ex-${x.id}">${extEditHTML(x)}</article>`;
+window.__m=25;function extHumanHTML(x0){const x=extGet(x0);if(extEditId===x.id&&canEditCards())return `<article class="ex-h" id="ex-${x.id}">${extEditHTML(x)}</article>`;
   const y=isEn()?x.en:x.ar;
   return `<article class="ex-h" id="ex-${x.id}">${x.img?`<figure class="ex-ph"><img src="${esc(x.img)}" alt="${esc(y.name)}" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;const i=this,u=i.src;setTimeout(()=>{i.src=u+(u.includes('?')?'&':'?')+'r=1'},2500)}else this.closest('figure').remove()"><figcaption>📷 ${esc(y.credit||"")}</figcaption></figure>`:""}<div class="ex-yr"><span>${x.emoji}</span><b>${esc(x.year)}</b></div>
     <h3>${esc(y.name)}</h3><div class="ex-where">📍 ${esc(y.where)}</div><p class="ex-wh">${esc(y.when)}</p>
@@ -5703,7 +5855,7 @@ const CONF=[
  src:[["CNN, 23 Oct 2026", "https://edition.cnn.com/2026/10/23/climate/iran-war-persian-gulf-oil-spills-pollution"], ["Scientific American", "https://www.scientificamerican.com/article/the-war-in-iran-is-supercharging-an-ecological-crisis-in-the-persian-gulf/"], ["The National, 3 Oct 2026", "https://www.thenationalnews.com/news/uae/2026/10/03/gulf-nations-urged-to-form-ecological-union-as-study-suggest-iran-war-caused-unprecedented-damage/"], ["Al Jazeera, 9 Sep 2026", "https://www.aljazeera.com/news/2026/9/9/why-us-iran-war-over-hormuz-is-threatening-the-gulfs-waters"], ["Arab News: oil spills and Gulf marine life", "https://www.arabnews.com/middle-east/how-iran-war-oil-spills-are-threatening-gulf-marine-life-tourism-and-coastal-communities-3011394"], ["MEED: US–Iran deal", "https://www.meed.com/us-iran-deal-sets-hormuz-road-map"]]}
 ];
 const WAR_CAT="الحروب والبيئة";
-window.__m=25;function atWar(){return CONF.map(c=>({k:"w",id:c.id,lat:c.ll[0],lon:c.ll[1],c}))}
+window.__m=26;function atWar(){return CONF.map(c=>({k:"w",id:c.id,lat:c.ll[0],lon:c.ll[1],c}))}
 function atWarCard(id){const c=CONF.find(x=>x.id===id);if(!c)return "";const en=isEn(),x=en?c.en:c.ar,near=atPieces().filter(p=>d3.geoDistance([c.ll[1],c.ll[0]],[p.lon,p.lat])*180/Math.PI<=c.r+1.5).sort((a,b)=>String(b.raw.createdAt).localeCompare(String(a.raw.createdAt))).slice(0,4);
   return `<div class="at-k">⚔️ ${T("atWarK")}</div><h3>${esc(x.name)}</h3><div class="at-meta">${esc(x.st)}</div>${atRevLine(c)}${c.img?`<figure class="at-wimg"><img src="${esc(c.img)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${c.credit?`<figcaption>📷 ${esc(c.credit)}</figcaption>`:""}</figure>`:""}<p class="at-wenv">${esc(x.env)}</p>
   ${x.ax?`<div class="at-ax"><b class="at-axh">${T("atWarAx")}</b>${x.ax.map(a=>`<div class="at-axi"><span class="at-axe">${a[0]}</span><div><b>${esc(a[1])}</b><p>${esc(a[2])}</p></div></div>`).join("")}</div>`:""}
@@ -5930,7 +6082,7 @@ const MIGR=[
 ];
 let MG_M=new Date().getMonth();
 const mgMonth=i=>{try{return new Intl.DateTimeFormat(isEn()?"en":"ar",{month:"long"}).format(new Date(2026,i,1))}catch(e){return String(i+1)}};
-window.__m=26;function mgStage(m,mo){let s=m.st[0];for(const x of m.st)if(x[0]<=mo)s=x;return s}
+window.__m=27;function mgStage(m,mo){let s=m.st[0];for(const x of m.st)if(x[0]<=mo)s=x;return s}
 function mgPos(m,mo){return m.at?m.path[m.at[mo]]:null}
 function mgPieces(m){const keys=m.match.map(k=>/[a-z]/i.test(k)?new RegExp("\\b"+k,"i"):rsNorm(k));
   return (items||[]).filter(raw=>{if(!raw||!raw.headline||raw._draft)return false;const t=[raw.headline,raw.angle,raw.dispatch,raw.en&&raw.en.headline,raw.en&&raw.en.angle].join(" "),n=rsNorm(t);return keys.some(k=>typeof k==="string"?n.includes(k):k.test(t))})}
@@ -6082,7 +6234,7 @@ async function spFill(k){
   catch(e){toast(e&&e.code==="not_granted"?T("notGranted"):T("spFillFail"))}
   finally{spBusy=null;renderSpecies()}
 }
-window.__m=27;function spClick(e){
+window.__m=28;function spClick(e){
   const b=e.target.closest("[data-sa]");if(!b)return;const k=b.closest(".sp").dataset.sk,a=b.dataset.sa;
   if(a==="pieces"){byAnimal=k;cat="الكل";renderCats();renderFeed();clearHash();show("live");window.scrollTo({top:$("nav.main").offsetTop,behavior:"smooth"})}
   if(a==="write"){chosen=k;renderRoster();location.hash="desk";show("desk");window.scrollTo({top:$("nav.main").offsetTop,behavior:"smooth"})}
@@ -6252,7 +6404,7 @@ function renderMedia(){
 }
 /* full-screen viewer: click any media image; arrows, keyboard and swipe move between cards */
 let lb=null;
-window.__m=28;function lbOpen(m,k){
+window.__m=29;function lbOpen(m,k){
   const files=(m.files||[]).filter(f=>!String(f.mime||"").startsWith("video/"));if(!files.length)return;
   const dir=m.lang==="en"?"ltr":m.lang==="ar"?"rtl":(isEn()?"ltr":"rtl");
   lb={files,k:Math.max(0,Math.min(files.length-1,k)),dir};
@@ -6422,7 +6574,7 @@ Object.assign(DICT.en,{subPh:"Your email",subT:"📬 The Shuhud weekly: one stor
 let sArmed=null,sBusy=false;
 const isSocial=p=>p&&p.type==="social";
 const sHref=p=>{let u=String(p.url||"").trim();if(p.platform==="email"&&!/^mailto:/i.test(u))u="mailto:"+u;else if(!/^(https?:|mailto:)/i.test(u))u="https://"+u;return u};
-window.__m=29;function renderSocials(){
+window.__m=30;function renderSocials(){
   const box=$("#socials");if(!box)return;const edit=canEditPartners();
   $("#s-add-btn").hidden=!edit;if(!edit)$("#s-form").hidden=true;
   const sel=$("#s-plat");if(sel&&!sel.options.length)sel.innerHTML=S_PLATS.map(t=>`<option value="${t}"></option>`).join("");if(sel)[...sel.options].forEach(o=>o.textContent=T("sNames")[o.value]);
