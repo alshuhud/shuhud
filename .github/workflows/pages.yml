@@ -36,10 +36,10 @@ jobs:
         run: |
           git config user.name "shuhud-bot"
           git config user.email "shuhud-bot@users.noreply.github.com"
-          git add -A p r x s en og tag privacy standards corrections sitemap.xml sitemap-news.xml index.html reader.html data/species-slugs.json data/pieces-lite.json data/tags.json data/wiki-img.json data/short-ids.json data/og-img.json
+          git add -A p r x s en og tag privacy standards corrections sitemap.xml sitemap-news.xml index.html reader.html data/species-slugs.json data/pieces-lite.json data/tags.json data/wiki-img.json data/short-ids.json data/og-img.json data/published.json
           git diff --cached --quiet && exit 0
           git commit -m "Piece pages: rebuild"
-          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          for i in 1 2 3; do git pull --rebase --autostash && git push && exit 0; sleep 5; done
           exit 1
       - name: Tell Bing (IndexNow)
         # a hiccup here (Bing busy, a push race) must not mark the pages run as failed: the next run sends what was missed
@@ -51,5 +51,5 @@ jobs:
           git add data/indexnow-sent.json
           git diff --cached --quiet && exit 0
           git commit -m "IndexNow: record sent URLs"
-          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          for i in 1 2 3; do git pull --rebase --autostash && git push && exit 0; sleep 5; done
           echo "IndexNow record not pushed this time; the next run will send again"
