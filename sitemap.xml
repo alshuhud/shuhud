@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://alshuhud.org/</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://alshuhud.org/p/</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alshuhud.org/p/flamingo-zima</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
+  <url><loc>https://alshuhud.org/en/p/flamingo-zima</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/p/giantdungbeetle-tai</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/en/p/giantdungbeetle-tai</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/p/zanzibartreehyrax-jozani</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
@@ -412,10 +414,10 @@
   <url><loc>https://alshuhud.org/tag/</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/tag/extinction</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/extinction</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
-  <url><loc>https://alshuhud.org/tag/climate</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
-  <url><loc>https://alshuhud.org/en/tag/climate</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/nature-recovers</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/nature-recovers</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/tag/climate</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
+  <url><loc>https://alshuhud.org/en/tag/climate</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/pollution</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/en/tag/pollution</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
   <url><loc>https://alshuhud.org/tag/oceans</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
@@ -573,6 +575,8 @@
   <url><loc>https://alshuhud.org/en/s/gharial</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/s/greater-bilby</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/en/s/greater-bilby</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
+  <url><loc>https://alshuhud.org/s/greater-flamingo</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
+  <url><loc>https://alshuhud.org/en/s/greater-flamingo</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/s/grey-wolf</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/en/s/grey-wolf</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://alshuhud.org/s/hoopoe</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
