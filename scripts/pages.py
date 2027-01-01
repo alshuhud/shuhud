@@ -181,10 +181,10 @@ def head(title, desc, url, img, extra="", lang="ar", alt=None):
 """
 
 SC = ('<div class="sc">' + "".join(f'<a href="{e(href(x))}" target="_blank" rel="noopener me" title="{e(x.get("name") or x.get("platform"))}" aria-label="{e(x.get("name") or x.get("platform"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS.get(x.get("platform"), ICONS["web"])}"/></svg></a>' for x in socials) + "</div>") if socials else ""
-FOOT_EN = f"""<footer><div class="wrap">{SC}<a href="https://alshuhud.substack.com/" target="_blank" rel="noopener" style="display:block;margin:0 auto 14px;padding:10px 14px;max-width:560px;border:1px solid #c9921f;border-radius:12px;text-decoration:none;color:inherit;text-align:center">📬 The Shuhud weekly: one story in your inbox every week, free · <b>Subscribe</b></a>Shuhud · شهود: Human crises, as the other species live them. <a href="{BASE}?lang=en">alshuhud.org</a> · <a href="{BASE}en/privacy/">Privacy</a> · <a href="{BASE}en/standards/">Editorial standards</a> · <a href="{BASE}en/corrections/">Corrections</a> · <a href="{BASE}en/2026/">2026 in review</a></div></footer>
+FOOT_EN = f"""<footer><div class="wrap">{SC}<a href="https://alshuhud.substack.com/" target="_blank" rel="noopener" style="display:block;margin:0 auto 14px;padding:10px 14px;max-width:560px;border:1px solid #c9921f;border-radius:12px;text-decoration:none;color:inherit;text-align:center">📬 The Shuhud weekly: one story in your inbox every week, free · <b>Subscribe</b></a>Shuhud · شهود: Human crises, as the other species live them. <a href="{BASE}?lang=en">alshuhud.org</a> · <a href="{BASE}en/privacy/">Privacy</a> · <a href="{BASE}en/standards/">Editorial standards</a> · <a href="{BASE}en/corrections/">Corrections</a> · <a href="{BASE}en/2026/">2026 in review</a> · <a href="{BASE}en/2027/">Agenda 2027</a></div></footer>
 </body></html>
 """
-FOOT = f"""<footer><div class="wrap">{SC}<a href="https://alshuhud.substack.com/" target="_blank" rel="noopener" style="display:block;margin:0 auto 14px;padding:10px 14px;max-width:560px;border:1px solid #c9921f;border-radius:12px;text-decoration:none;color:inherit;text-align:center">📬 نشرة شهود الأسبوعية بالإنجليزية: قصة واحدة كل أسبوع في بريدك، مجاناً · <b>اشترك</b></a>شهود · Shuhud — أزمات البشر كما تعيشها الكائنات الأخرى. <a href="{BASE}">alshuhud.org</a> · <a href="{BASE}privacy/">الخصوصية</a> · <a href="{BASE}standards/">معاييرنا التحريرية</a> · <a href="{BASE}corrections/">سياسة التصحيح</a> · <a href="{BASE}2026/">حصاد 2026 البيئي</a></div></footer>
+FOOT = f"""<footer><div class="wrap">{SC}<a href="https://alshuhud.substack.com/" target="_blank" rel="noopener" style="display:block;margin:0 auto 14px;padding:10px 14px;max-width:560px;border:1px solid #c9921f;border-radius:12px;text-decoration:none;color:inherit;text-align:center">📬 نشرة شهود الأسبوعية بالإنجليزية: قصة واحدة كل أسبوع في بريدك، مجاناً · <b>اشترك</b></a>شهود · Shuhud — أزمات البشر كما تعيشها الكائنات الأخرى. <a href="{BASE}">alshuhud.org</a> · <a href="{BASE}privacy/">الخصوصية</a> · <a href="{BASE}standards/">معاييرنا التحريرية</a> · <a href="{BASE}corrections/">سياسة التصحيح</a> · <a href="{BASE}2026/">حصاد 2026 البيئي</a> · <a href="{BASE}2027/">أجندة 2027</a></div></footer>
 </body></html>
 """
 
@@ -1088,8 +1088,8 @@ if sp_files:
 for slug_ in ("standards", "corrections"):
     urls.append(f"  <url><loc>{BASE}{slug_}/</loc><lastmod>2026-12-27</lastmod><priority>0.4</priority></url>")
     urls.append(f"  <url><loc>{BASE}en/{slug_}/</loc><lastmod>2026-12-27</lastmod><priority>0.4</priority></url>")
-# year in review (hand-made static pages in 2026/ and en/2026/; this script never writes or deletes them)
-for _yp in ("2026/", "en/2026/"):
+# year in review and agenda (hand-made static pages in 2026/, 2027/ and their en/ copies; this script never writes or deletes them)
+for _yp in ("2026/", "en/2026/", "2027/", "en/2027/"):
     if os.path.exists(_yp + "index.html"):
         urls.append(f"  <url><loc>{BASE}{_yp}</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>")
 urls.append(f"  <url><loc>{BASE}privacy/</loc><lastmod>2026-12-05</lastmod><priority>0.3</priority></url>")
