@@ -1295,8 +1295,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1798905893"</script>
-<script src="local.js?v=1798905893"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1798912868"</script>
+<script src="local.js?v=1798912868"></script>
 <script>
 window.__m="start";const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
@@ -1795,7 +1795,7 @@ function narrImg0(raw){if(raw&&raw.narrImg)return {img:pieceImg(raw.narrImg),cre
 /* a narrator with no card and no stored photo yet (a new species): its Wikipedia photo is fetched once, then the feed is drawn again */
 /* asked only after the site's own list (wiki-img.json) has arrived, so names already in it are never asked of Wikipedia (17 Dec 2026: dozens of asks per visit drew 429 refusals) */
 const wikiTried=new Set();let wikiNarrT=null;
-function wikiNarr(n){if(!WIKI_READY)return;if(wikiTried.has(n)||(typeof spWikiOff!=="undefined"&&spWikiOff))return;wikiTried.add(n);
+function wikiNarr(n){if(!WIKI_READY||!spLoaded)return;/* nor before the species cards, which hold many narrators' photos (2 Jan 2027) */if(wikiTried.has(n)||(typeof spWikiOff!=="undefined"&&spWikiOff))return;wikiTried.add(n);
   fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(n.replace(/ /g,"_"))).then(r=>r.ok?r.json():null).then(j=>{
     const src=j&&j.thumbnail&&j.thumbnail.source;if(!src)return;WIKIIMG[n]=src.replace("//thumb.wikimedia.org/","//upload.wikimedia.org/").replace(/\?.*$/,"");
     clearTimeout(wikiNarrT);wikiNarrT=setTimeout(()=>{try{if(!editId)renderFeed()}catch(_){}},400)}).catch(()=>{})}
