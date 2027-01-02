@@ -1126,7 +1126,7 @@ _lhtml = (f'<!--latest--><div class="fl-ar" lang="ar"><b>أحدث الشهادا
 # the site's own copies of Wikimedia photos (img/m/ and img/m/s/, made by imgmirror.py): listed in the page so it shows
 # them in place of Wikimedia (2 Jan 2027)
 try:
-    _mir = sorted(f for f in os.listdir("img/m/s") if f.endswith(".jpg") and os.path.exists("img/m/" + f))
+    _mir = sorted(f for f in os.listdir("img/m/s") if f.endswith(".jpg") and not f.startswith("_") and os.path.exists("img/m/" + f))  # GitHub Pages never serves names that start with "_"
 except Exception:
     _mir = []
 _mhtml = "<!--mir--><script>window.MIR=new Set(" + json.dumps(_mir, ensure_ascii=False) + ")</script><!--/mir-->"
