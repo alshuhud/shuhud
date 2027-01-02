@@ -1126,16 +1126,28 @@ _lhtml = (f'<!--latest--><div class="fl-ar" lang="ar"><b>أحدث الشهادا
 # the site's own copies of Wikimedia photos (img/m/ and img/m/s/, made by imgmirror.py): listed in the page so it shows
 # them in place of Wikimedia (2 Jan 2027)
 try:
-    _mir = sorted(f for f in os.listdir("img/m/s") if f.endswith(".jpg") and not f.startswith("_") and os.path.exists("img/m/" + f))  # GitHub Pages never serves names that start with "_"
+    _mir = sorted(f for f in os.listdir("img/m/s") if f.endswith(".jpg") and f[0] != "_" and all(os.path.exists(x) for x in ("img/m/" + f, f"img/m/w/640/{f[:-4]}.webp", f"img/m/w/1080/{f[:-4]}.webp")))
 except Exception:
     _mir = []
 _mhtml = "<!--mir--><script>window.MIR=new Set(" + json.dumps(_mir, ensure_ascii=False) + ")</script><!--/mir-->"
-for f in ("index.html", "reader.html"):
+# the home page's first large photo starts loading with the page itself, in the size that fits the screen (2 Jan 2027). Only on a
+# plain home page visit; the sizes are SZ_LEAD and the widths tSet() of the page
+_pre = ""
+_sec = lambda v: _ts(v).timestamp() if _ts(v) else 0
+_new = sorted(items, key=lambda p: (_sec(p.get("createdAt")) or _sec(p.get("eventDate")), _sec(p.get("eventDate"))), reverse=True)
+_m = re.fullmatch(r"/_blob/([\w-]+)", str((_new[0] if _new else {}).get("imageUrl") or ""))
+if _m and all(os.path.exists(x) for x in (f"media/{_m[1]}.jpg", f"media/t/640/{_m[1]}.webp", f"media/t/1080/{_m[1]}.webp")):
+    _pre = ('<script>if(!location.search&&!location.hash&&/^\\/(index\\.html|reader\\.html)?$/.test(location.pathname)){var l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";'
+            'l.imageSizes="(max-width:520px) 80vw, (max-width:899px) calc(100vw - 34px), 600px";'
+            f'l.imageSrcset="/media/t/640/{_m[1]}.webp 640w, /media/t/1080/{_m[1]}.webp 1080w, /media/{_m[1]}.jpg 2000w";document.head.appendChild(l)}}</script>')
+_phtml = "<!--lead-->" + _pre + "<!--/lead-->"
+for f in ("index.html", "reader.html", "newsroom.html"):
     try:
-        t = open(f, encoding="utf8").read()
-        t2 = re.sub(r"<!--latest-->.*?<!--/latest-->", lambda m: _lhtml, t, count=1, flags=re.S)
+        t = t0 = open(f, encoding="utf8").read()
+        if f != "newsroom.html": t = re.sub(r"<!--lead-->.*?<!--/lead-->", lambda m: _phtml, t, count=1, flags=re.S)
+        t2 = t if f == "newsroom.html" else re.sub(r"<!--latest-->.*?<!--/latest-->", lambda m: _lhtml, t, count=1, flags=re.S)
         t2 = re.sub(r"<!--mir-->.*?<!--/mir-->", lambda m: _mhtml, t2, count=1, flags=re.S)
-        if t2 != t:
+        if t2 != t0:
             open(f, "w", encoding="utf8").write(t2)
     except Exception as _e:
         print("latest list not written in", f, _e)

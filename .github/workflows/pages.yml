@@ -32,14 +32,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install --quiet pillow
-      - run: python3 scripts/pages.py
-      # light WebP copies of new photos for the cards (1 Jan 2027): the sync's pushes do not start the "Media previews" job
+      # light WebP copies of new photos for the cards (1 Jan 2027): the sync's pushes do not start the "Media previews" job;
+      # before the pages, which point at them
       - run: python3 scripts/thumbs.py
+      - run: python3 scripts/pages.py
       - name: Commit if changed
         run: |
           git config user.name "shuhud-bot"
           git config user.email "shuhud-bot@users.noreply.github.com"
-          git add -A p r x s en og tag privacy standards corrections sitemap.xml sitemap-news.xml index.html reader.html data/species-slugs.json data/pieces-lite.json data/tags.json data/wiki-img.json data/short-ids.json data/og-img.json data/published.json media/t data/thumbs.json
+          git add -A p r x s en og tag privacy standards corrections sitemap.xml sitemap-news.xml index.html reader.html newsroom.html data/species-slugs.json data/pieces-lite.json data/tags.json data/wiki-img.json data/short-ids.json data/og-img.json data/published.json media/t data/thumbs.json
           git diff --cached --quiet && exit 0
           git commit -m "Piece pages: rebuild"
           for i in 1 2 3; do git pull --rebase --autostash && git push && exit 0; sleep 5; done

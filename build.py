@@ -14,6 +14,13 @@ head='''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><me
 '''
 BUILD=str(int(time.time()))
 open('version.txt','w').write(BUILD)
+# the Wikimedia copies list and the first photo's early start are written by scripts/pages.py: a new build keeps the last ones (2 Jan 2027)
+def _keep(tag):
+  try:m=re.search(f'<!--{tag}-->.*?<!--/{tag}-->',open('index.html',encoding='utf8').read(),re.S);return m.group(0) if m else f'<!--{tag}--><!--/{tag}-->'
+  except OSError:return f'<!--{tag}--><!--/{tag}-->'
+LEAD,MIRB=_keep('lead'),_keep('mir')
+assert src.count('<!--mir--><!--/mir-->')==1
+src=src.replace('<!--mir--><!--/mir-->',MIRB)
 src=src.replace('\n<script>\n','\n<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="'+BUILD+'"</script>\n<script src="local.js?v='+BUILD+'"></script>\n<script>\n',1)
 _k=src.find('<script src="local.js');_a,_b=src[:_k],src[_k:].split('\n');_n=0;_last=-999
 for _i,_l in enumerate(_b):
@@ -38,7 +45,7 @@ seo=f'''<title>شهود · Shuhud | أزمات البشر كما تعيشها ا
 '''
 # Cloudflare Web Analytics (free, no cookies): public pages only, not newsroom.html
 CFWA="""<!-- Cloudflare Web Analytics (the editor's own devices skip it after visiting ?me=1 once; ?me=0 undoes it) --><script>(function(){try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem("shuhud-me","1");if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem("shuhud-me");if(localStorage.getItem("shuhud-me"))return}catch(e){}var s=document.createElement("script");s.defer=true;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token": "729a651c282448f48d9b144cfcefabd8"}');document.head.appendChild(s)})();</script><!-- End Cloudflare Web Analytics -->\n"""
-rhead=head.replace('href="manifest.webmanifest"','href="reader.webmanifest"').replace('</head>',seo+CFWA+'</head>')
+rhead=head.replace('href="manifest.webmanifest"','href="reader.webmanifest"').replace('</head>',LEAD+seo+CFWA+'</head>')
 rsrc=src.replace('<script>window.SHUHUD_BUILD=','<script>window.SHUHUD_READER=true;window.SHUHUD_BUILD=',1).replace('<title>شهود</title>','',1)
 # the public page carries none of the newsroom's tools: their markup is cut out, and lookups of the removed elements get a harmless stand-in
 CUT_IDS = set()
