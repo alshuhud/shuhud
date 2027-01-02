@@ -70,7 +70,23 @@ assert rsrc.count('const $=s=>document.querySelector(s);')==1
 rsrc = rsrc.replace('const $=s=>document.querySelector(s);', NIL.replace('%s', json.dumps(sorted(CUT_IDS))), 1)
 # and the wording of the newsroom-only labels (API key, GitHub token, studio, desk) is blanked in its translations
 rsrc = re.sub(r'\b((?:key|gh|st|desk|nav(?:Desk|Track|Guide)|run)[A-Z]\w*|keyLbl|ghLbl):"(?:[^"\\]|\\.)*"', r'\1:""', rsrc)
+# the atlas land map (~54 KB) is read only when the atlas opens: the public page loads it then from data/atlas-land.json (2 Jan 2027)
+_al=re.search(r'\nconst ATLAS_LAND=(\{.*?\});\n',rsrc,re.S)
+_ap='Promise.all([atLoadLibs(),atLoadAlerts(),atLoadWatch()])'
+if _al and rsrc.count(_ap)==1:
+  open('data/atlas-land.json','w',encoding='utf8').write(_al.group(1))
+  rsrc=rsrc.replace(_al.group(0),'\nlet ATLAS_LAND=null;\n',1).replace(_ap,'Promise.all([atLoadLibs().then(ok=>!ok||ATLAS_LAND?ok:fetch("/data/atlas-land.json?v="+window.SHUHUD_BUILD).then(r=>r.json()).then(j=>{ATLAS_LAND=j;return ok}).catch(()=>false)),atLoadAlerts(),atLoadWatch()])',1)
+else: print('WARNING: atlas land map left inline (pattern not found)')
+# code the public page can never reach (studio, newsroom) is replaced by empty stubs: scripts/strip_public.js (2 Jan 2027)
+import subprocess as _sp
+try:
+  _r=_sp.run(['node','scripts/strip_public.js'],input=rsrc,capture_output=True,text=True,timeout=120)
+  if _r.returncode==0 and len(_r.stdout)>len(rsrc)//2: rsrc=_r.stdout;print(_r.stderr.strip())
+  else: print('WARNING: strip_public failed, public page keeps all code:',_r.stderr[-400:])
+except Exception as _e: print('WARNING: strip_public not run:',_e)
 # the public page is the site's front page (alshuhud.org/); reader.html stays for old links
+# the «latest testimonies» block for search engines is written by scripts/pages.py: a new build keeps the last one too (2 Jan 2027)
+if rsrc.count('<!--latest--><!--/latest-->')==1: rsrc=rsrc.replace('<!--latest--><!--/latest-->',_keep('latest'))
 for f in ('index.html','reader.html'):open(f,'w',encoding='utf8').write(rhead+rsrc+'\n</body></html>\n')
 
 # reserves: the RESERVES list of the page is saved as data/reserves.json, from which scripts/pages.py
