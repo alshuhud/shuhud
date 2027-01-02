@@ -18,6 +18,19 @@ for n in sorted(os.listdir(SRC)):
             im.save(out,"WEBP",quality=78,method=5)
         done.append(n)
     except Exception as e:print("skip",n,e)
+# phone and screen sizes of the piece photos (2 Jan 2027): media/t/640/ and media/t/1080/<name>.webp; the page lets each device
+# take the one that fits it (tSet in the page). Newsroom uploads (g_…) keep the one preview above.
+for W in (640,1080):
+    os.makedirs(f"{DST}/{W}",exist_ok=True)
+    for n in done:
+        out=f"{DST}/{W}/{os.path.splitext(n)[0]}.webp"
+        if n.startswith("g_") or not n.lower().endswith((".png",".jpg",".jpeg")) or os.path.exists(out):continue
+        try:
+            im=Image.open(os.path.join(SRC,n))
+            if im.mode!="RGB":im=im.convert("RGBA");bg=Image.new("RGB",im.size,(7,18,13));bg.paste(im,mask=im.split()[3]);im=bg
+            if im.width>W:im=im.resize((W,round(im.height*W/im.width)),Image.LANCZOS)
+            im.save(out,"WEBP",quality=78,method=5)
+        except Exception as e:print("skip",W,n,e)
 import subprocess,shutil
 # video posters: a frame at 2 s when ffmpeg is there; a poster already in media/t is kept either way
 for n in sorted(os.listdir(SRC)):
