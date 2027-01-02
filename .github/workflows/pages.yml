@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - data/pieces.json
+      - img/m/s/**
       - data/pieces-gh.json
       - data/species.json
       - data/reserves.json

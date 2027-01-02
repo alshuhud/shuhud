@@ -50,3 +50,17 @@ for u in sorted(urls):
     except Exception as e: print("bad", name, e)
     time.sleep(1.5)
 print("new copies:", done, "of", len(urls))
+
+# small copies for the narrator circles and cards (2 Jan 2027): img/m/s/<same name>, 480 px wide; the public page uses them
+# in place of Wikimedia itself (no third-party cookie, no 429 in the browser); pages.py lists them in the page
+os.makedirs(DST + "/s", exist_ok=True)
+small = 0
+for f in sorted(os.listdir(DST)):
+    src, out = os.path.join(DST, f), os.path.join(DST, "s", f)
+    if not f.endswith(".jpg") or os.path.exists(out): continue
+    try:
+        im = Image.open(src).convert("RGB")
+        if im.width > 480: im = im.resize((480, round(im.height * 480 / im.width)), Image.LANCZOS)
+        im.save(out, "JPEG", quality=80, optimize=True, progressive=True); small += 1
+    except Exception as e: print("small copy failed", f, e)
+print("new small copies:", small)

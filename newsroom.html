@@ -27,7 +27,7 @@ body:not(.en) .voice{font-size:20px;line-height:2}body:not(.en) .angle{font-size
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
 <style>
 /* Layout: a living night forest on a fixed canvas behind everything; the news sits on bark-dark panels that float over it, one column, RTL. */
 :root{
@@ -1258,7 +1258,7 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
       </div>
       <div class="pt-grid" id="partners"></div>
     </div>
-    <nav class="foot-latest" aria-label="Latest"><!--latest--><!--/latest--></nav>
+    <nav class="foot-latest" aria-label="Latest"><!--latest--><!--/latest--></nav><!--mir--><!--/mir-->
     <p class="foot-arch"><a id="foot-arch" href="https://alshuhud.org/p/" data-i18n="footArch">📚 أرشيف الشهادات</a><a id="foot-arch-r" href="https://alshuhud.org/r/" data-i18n="footArchR">🏞️ المحميات</a><a id="foot-sp" href="https://alshuhud.org/s/" data-i18n="footSp">🐾 الكائنات</a><a id="foot-priv" href="https://alshuhud.org/privacy/" data-i18n="footPriv">🔒 الخصوصية</a><a id="foot-std" href="https://alshuhud.org/standards/" data-i18n="footStd">📐 معاييرنا التحريرية</a><a id="foot-cor" href="https://alshuhud.org/corrections/" data-i18n="footCor">✏️ سياسة التصحيح</a></p>
     <p class="foot-mail"><a href="mailto:contact@alshuhud.org" dir="ltr">✉️ contact@alshuhud.org</a></p>
     <p class="foot-rights" data-i18n="footRights">© 2026 شهود</p>
@@ -1279,8 +1279,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1798842284"</script>
-<script src="local.js?v=1798842284"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1798865272"</script>
+<script src="local.js?v=1798865272"></script>
 <script>
 window.__m="start";const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
@@ -1749,7 +1749,10 @@ const newTabClick=e=>e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button>0;
 /* Wikimedia thumbnails come at 330/500px: ask for 960px; if that size does not exist, fall back to the original link */
 /* speed (1 Jan 2027): a site photo in media/ has a light WebP copy in media/t/ (960 px): small screens take it, large sharp ones the full photo; if the copy is missing, imgFail falls back to the full photo */
 function tSet(u,w){const m=window.SHUHUD_STANDALONE&&/^\/media\/(?!g_)([\w-]+)\.(?:jpe?g|png)$/i.exec(String(u||""));return m?` srcset="/media/t/${m[1]}.webp 960w, ${esc(u)} 2000w" sizes="(max-width:760px) 100vw, ${w}px"`:""}
-function bigImg(u){u=String(u||"");const m=/^(https:\/\/upload\.wikimedia\.org\/.+\/thumb\/.+\/)(\d+)px-([^\/]+)$/.exec(u);return m&&+m[2]<960?m[1]+"960px-"+m[3]:u}
+function bigImg0(u){u=String(u||"");const m=/^(https:\/\/upload\.wikimedia\.org\/.+\/thumb\/.+\/)(\d+)px-([^\/]+)$/.exec(u);return m&&+m[2]<960?m[1]+"960px-"+m[3]:u}
+/* the site's own copy of a Wikimedia photo, when it has one (public site only; window.MIR is written by pages.py, 2 Jan 2027) */
+function wmir(u,small){u=String(u||"");if(!window.MIR||!/^https:\/\/upload\.wikimedia\.org\//.test(u))return u;const k=mirKey(u);return k&&MIR.has(k)?"/img/m/"+(small?"s/":"")+k:u}
+function bigImg(u){return wmir(bigImg0(u))}
 /* the original file behind a Wikimedia thumbnail (always there, even when Wikimedia refuses to render a new size) */
 function wikiOrig(u){const m=/^(https:\/\/upload\.wikimedia\.org\/wikipedia\/[\w-]+)\/thumb\/(.+?)\/\d+px-[^\/]+$/.exec(String(u||""));return m?m[1]+"/"+m[2]:""}
 function imgFail(el){
@@ -1761,7 +1764,8 @@ function imgFail(el){
   /* the event photo would not load: the narrator's photo takes the whole frame */
   const nr=el.parentNode&&el.parentNode.querySelector("img.narr");if(nr&&nr!==el){el.dataset.fb=nr.getAttribute("src");el.src=nr.dataset.full||nr.src;const nb=nr.previousElementSibling;if(nb&&nb.classList.contains("narr-bg"))nb.remove();nr.remove();return}const w=el.closest(".tz-img");if(w){w.classList.add("noimg");el.remove()}else{const a=el.closest(".att-wrap");if(a)a.hidden=true}}
 /* the narrator's own photo: its card photo, its reference photo, or Wikipedia (never another piece's event photo) */
-function narrImg(raw){if(raw&&raw.narrImg)return {img:pieceImg(raw.narrImg),credit:raw.narrCredit||""};/* a narrator photo set on the piece itself (8 Dec 2026) */let k="",d={};try{k=spKey(raw);d=spDocs[k]||{}}catch(e){}
+function narrImg(raw){const r=narrImg0(raw);if(r&&r.img)r.img=wmir(r.img);return r}
+function narrImg0(raw){if(raw&&raw.narrImg)return {img:pieceImg(raw.narrImg),credit:raw.narrCredit||""};/* a narrator photo set on the piece itself (8 Dec 2026) */let k="",d={};try{k=spKey(raw);d=spDocs[k]||{}}catch(e){}
   const own=pubImg(d.imageUrl)||d.extImg;if(own)return {img:own,credit:d.credit||""};
   const n=raw.en&&raw.en.animalName;if(n&&WIKIIMG[n])return {img:WIKIIMG[n],credit:"Wikipedia"};
   try{const s=spInfo(k);const w=spWiki[k];if(w&&w.img)return {img:w.img,credit:"Wikipedia"};if(s.img&&s.img!==pieceImg(raw.imageUrl)&&!items.some(x=>x.id!==raw.id&&pieceImg(x.imageUrl)===s.img))return {img:s.img,credit:s.credit||""}}catch(e){}
@@ -1813,7 +1817,7 @@ function habGrad(k,dir){const st=HAB[k];return st?`radial-gradient(ellipse 80% 5
 /* the whole creature on its habitat only where the piece asks for it (narrWhole: a small or unclear narrator photo, e.g. the Birmingham darter); every other narrator photo fills the circle as it is (the editor, 8 Dec 2026) */
 function narrWhole(i){return i&&(i.narrWhole||(i.raw&&i.raw.narrWhole))?(itemHab(i)||"edge"):""}
 function itemHab(i){const r=who(i);return habitatOf([i.animal,r.n,r.b,i.animalHabitat].join(" "))}
-function narrHTML(u,name,hab){return u?`<img class="narr" ${hab?`data-hab="${hab}" `:""}onload="narrFit(this)" data-full="${esc(bigImg(u))}" src="${esc(bigImg(u).replace("/960px-","/330px-"))}" alt="${esc(name||"")}" title="${esc(name||"")}" loading="lazy" onerror="const o=wikiOrig(this.src);if(o&&!this.dataset.orig){this.dataset.orig=1;this.src=o}else this.remove()">`:""}
+function narrHTML(u,name,hab){return u?`<img class="narr" ${hab?`data-hab="${hab}" `:""}onload="narrFit(this)" data-full="${esc(bigImg(u))}" src="${esc(bigImg(u).replace("/960px-","/330px-").replace(/^\/img\/m\/(?!s\/)/,"/img/m/s/"))}" alt="${esc(name||"")}" title="${esc(name||"")}" loading="lazy" onerror="const o=wikiOrig(this.src);if(o&&!this.dataset.orig){this.dataset.orig=1;this.src=o}else this.remove()">`:""}
 function teaserHTML(raw,lead){
   const i=L(raw),r=who(i);const sh=shownImg(raw),img=sh.img;
   return `<article class="tz${lead?" lead":""}" style="--th:${THEMES[themeOf(raw)].ui}" data-open="${esc(raw.id)}" tabindex="0" role="link" aria-label="${esc(i.headline)}"><a class="tz-link" href="${esc(pieceHref(raw.id))}" tabindex="-1" aria-hidden="true"><span class="tz-lt">${esc(i.headline)}</span></a>

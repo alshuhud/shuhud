@@ -1123,10 +1123,18 @@ _la = "".join(f'<li><a href="{BASE}p/{SHORT[p["id"]]}">{e(p["headline"])}</a></l
 _le = "".join(f'<li><a href="{BASE}en/p/{SHORT[p["id"]]}">{e((p.get("en") or {}).get("headline"))}</a></li>' for p in _lat if SHORT[p["id"]] in en_files and isinstance(p.get("en"), dict))
 _lhtml = (f'<!--latest--><div class="fl-ar" lang="ar"><b>أحدث الشهادات</b><ul>{_la}</ul><a href="{BASE}p/">كل الشهادات ←</a></div>'
           f'<div class="fl-en" lang="en" dir="ltr"><b>Latest testimonies</b><ul>{_le}</ul><a href="{BASE}en/p/">All testimonies →</a></div><!--/latest-->')
+# the site's own copies of Wikimedia photos (img/m/ and img/m/s/, made by imgmirror.py): listed in the page so it shows
+# them in place of Wikimedia (2 Jan 2027)
+try:
+    _mir = sorted(f for f in os.listdir("img/m/s") if f.endswith(".jpg") and os.path.exists("img/m/" + f))
+except Exception:
+    _mir = []
+_mhtml = "<!--mir--><script>window.MIR=new Set(" + json.dumps(_mir, ensure_ascii=False) + ")</script><!--/mir-->"
 for f in ("index.html", "reader.html"):
     try:
         t = open(f, encoding="utf8").read()
         t2 = re.sub(r"<!--latest-->.*?<!--/latest-->", lambda m: _lhtml, t, count=1, flags=re.S)
+        t2 = re.sub(r"<!--mir-->.*?<!--/mir-->", lambda m: _mhtml, t2, count=1, flags=re.S)
         if t2 != t:
             open(f, "w", encoding="utf8").write(t2)
     except Exception as _e:
