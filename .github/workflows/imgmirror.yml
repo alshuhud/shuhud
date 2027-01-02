@@ -1,14 +1,7 @@
 name: Photo copies
 # Free GitHub job (no Claude): keeps copies of the Wikimedia photos the studio draws, at img/m/, so exports never lose their photos.
+# The same script runs inside "Piece pages" on every change of the pieces (2 Jan 2027); this one is for a run by hand.
 on:
-  push:
-    branches: [main]
-    paths:
-      - data/pieces.json
-      - data/pieces-gh.json
-      - data/species.json
-      - data/wiki-img.json
-      - scripts/imgmirror.py
   workflow_dispatch:
 permissions:
   contents: write

@@ -27,11 +27,14 @@ def get(u):
     r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=60)
     return r.read()
 done = refused = 0
+PATIENCE = int(os.environ.get("MIRROR_PATIENCE", "8"))  # refusals to wait out (a minute each) before leaving the rest to the next run
 for u in sorted(urls):
+    if refused > PATIENCE: print("Wikimedia keeps refusing; the rest waits for the next run"); break
     m = RX.match(u)
     if not m: continue
     proj, a, ab, name = m.groups()
-    if name.lower().endswith((".svg", ".tif", ".tiff", ".pdf", ".webm", ".ogv", ".gif")): continue
+    tif = name.lower().endswith((".tif", ".tiff")) and "/thumb/" in u  # no browser shows a TIFF: its thumbnail is the photo
+    if name.lower().endswith((".svg", ".pdf", ".webm", ".ogv", ".gif")): continue
     out = os.path.join(DST, key(name, ab))
     old = os.path.join(DST, re.sub(r"^w..(?=_)", "", key(name, ab)))
     if old != out and os.path.exists(old) and not os.path.exists(out): os.rename(old, out)  # a copy kept under the old "_" name
@@ -39,12 +42,13 @@ for u in sorted(urls):
     base = f"https://upload.wikimedia.org/wikipedia/{proj}/thumb/{a}/{ab}/{name}/"
     data = None
     # the original first (made smaller here): Wikimedia limits how many new 1280 px thumbnails one asker may have made
-    for cand in [f"https://upload.wikimedia.org/wikipedia/{proj}/{a}/{ab}/{name}", base + "960px-" + name]:
+    for cand in [u] if tif else [f"https://upload.wikimedia.org/wikipedia/{proj}/{a}/{ab}/{name}", base + "960px-" + name]:
         try: data = get(cand); break
         except urllib.error.HTTPError as e:
             if e.code == 429:
-                refused += 1; time.sleep(60)
-                if refused > 8: print("Wikimedia keeps refusing; the rest waits for the next run"); sys.exit(0)
+                refused += 1
+                if refused > PATIENCE: break
+                time.sleep(60)
         except Exception: pass
         time.sleep(1)
     if not data: print("skip", name); continue

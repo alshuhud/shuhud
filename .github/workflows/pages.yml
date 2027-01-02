@@ -20,6 +20,7 @@ on:
       - scripts/pages.py
       - scripts/tags.py
       - scripts/indexnow.py
+      - scripts/imgmirror.py
   workflow_dispatch:
 permissions:
   contents: write
@@ -36,11 +37,20 @@ jobs:
       # before the pages, which point at them
       - run: python3 scripts/thumbs.py
       - run: python3 scripts/pages.py
+      # the site's own copies of any Wikimedia photo named for the first time in this build (2 Jan 2027): pages.py is what finds a new
+      # creature's photo, and its push starts no other job, so the copies are made here; then the pages again, to list them
+      - name: Photo copies
+        continue-on-error: true
+        env:
+          MIRROR_PATIENCE: "2"
+        run: |
+          python3 scripts/imgmirror.py
+          [ -z "$(git status --porcelain img/m)" ] || python3 scripts/pages.py
       - name: Commit if changed
         run: |
           git config user.name "shuhud-bot"
           git config user.email "shuhud-bot@users.noreply.github.com"
-          git add -A p r x s en og tag privacy standards corrections sitemap.xml sitemap-news.xml index.html reader.html newsroom.html data/species-slugs.json data/pieces-lite.json data/tags.json data/wiki-img.json data/short-ids.json data/og-img.json data/published.json media/t data/thumbs.json
+          git add -A img/m p r x s en og tag privacy standards corrections sitemap.xml sitemap-news.xml index.html reader.html newsroom.html data/species-slugs.json data/pieces-lite.json data/tags.json data/wiki-img.json data/short-ids.json data/og-img.json data/published.json media/t data/thumbs.json
           git diff --cached --quiet && exit 0
           git commit -m "Piece pages: rebuild"
           for i in 1 2 3; do git pull --rebase --autostash && git push && exit 0; sleep 5; done
